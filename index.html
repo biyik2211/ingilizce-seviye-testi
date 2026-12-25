@@ -66,7 +66,9 @@ label{display:block;font-weight:600;margin:22px 0 6px}
 .ok,.no{font-weight:600}.ok{color:light-dark(#1f3fc4,#a9bbff)}.no{color:light-dark(#a34700,#ffb36b)}
 #cards{display:grid;gap:12px}
 #cards button{display:grid;grid-template-columns:64px minmax(0,1fr);gap:2px 14px;align-items:center;text-align:left;background:#fff;color:#111a3a;padding:12px 14px;border-radius:18px}
-#cards svg{grid-row:1/4;width:64px;height:64px}
+#cards svg,#cards img{grid-row:1/4;width:64px;height:64px;border-radius:14px}
+.pic{display:block;width:100%;aspect-ratio:1024/524;object-fit:cover;border-radius:16px;background:var(--pick)}
+#fb .pic{margin-top:10px}
 #cards b{font-size:19px;line-height:1.2}
 #cards span{font-weight:400;font-size:15px;line-height:1.35}
 #cards em{font-style:normal;font-size:15px;color:#1f3fc4}
@@ -103,7 +105,7 @@ label{display:block;font-weight:600;margin:22px 0 6px}
 
 <section id="intro" class="blue" hidden><div class="blue"><div class="in">
 <div id="art"></div>
-<h1 id="tname" tabindex="-1"></h1>
+<h1 id="tname" lang="en" tabindex="-1"></h1>
 <p id="tinfo"></p>
 <ul id="rules"></ul>
 <button class="go" id="start">Başla</button>
@@ -238,7 +240,7 @@ const S3=[
 ];
 const svg=t=>`<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#cfdaff"/>${t}</svg>`;
 const ART={
-lion:svg('<circle cx="32" cy="31" r="25" fill="#8f4a16"/><circle cx="17" cy="17" r="6" fill="#f2a63c"/><circle cx="47" cy="17" r="6" fill="#f2a63c"/><circle cx="32" cy="33" r="17" fill="#f2a63c"/><path d="M20 24q4-4 8-1M44 24q-4-4-8-1" fill="none" stroke="#111a3a" stroke-width="2" stroke-linecap="round"/><circle cx="25" cy="30" r="4" fill="#fff"/><circle cx="39" cy="30" r="4" fill="#fff"/><circle cx="26.500" cy="30" r="2" fill="#111a3a"/><circle cx="40.500" cy="30" r="2" fill="#111a3a"/><path d="M28 36h8l-4 4z" fill="#111a3a"/><path d="M26 46q6-5 12 0" fill="none" stroke="#111a3a" stroke-width="2" stroke-linecap="round"/><path d="M18 64q0-11 14-11t14 11z" fill="#111a3a"/><path d="M27 53h10l-5 9z" fill="#fff"/>'),
+court:'<img src="img/forest-thumb.jpg" alt="">',
 level:svg('<path d="M8 56V44h12v12zM20 56V34h12v22zM32 56V24h12v32z" fill="#1f3fc4"/><path d="M44 56V14h12v42z" fill="#ffc933"/>'),
 cake:svg('<ellipse cx="32" cy="52" rx="25" ry="5" fill="#fff"/><path d="M12 32h40v17a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3z" fill="#7a4528"/><path d="M12 41h40v4H12z" fill="#ffe9c9"/><path d="M12 28a4 4 0 0 1 4-4h32a4 4 0 0 1 4 4v7a4 4 0 0 1-8 0 4 4 0 0 1-8 0 4 4 0 0 1-8 0 4 4 0 0 1-8 0 4 4 0 0 1-8 0z" fill="#ff9fb8"/><path d="M30 13h4v11h-4z" fill="#1f3fc4"/><path d="M32 4c4 5 3 8 0 8s-4-3 0-8z" fill="#ffc933"/>'),
 cat:svg('<path d="M13 30 15 10l13 10zM51 30 49 10 36 20z" fill="#e87a1d"/><circle cx="32" cy="35" r="20" fill="#f7973a"/><path d="M29 16h6l-3 9z" fill="#d9680f"/><path d="M20 33q4 4 8 0M36 33q4 4 8 0" fill="none" stroke="#111a3a" stroke-width="2.5" stroke-linecap="round"/><path d="M29 40h6l-3 4z" fill="#111a3a"/><path d="M32 44q-4 5-7 1M32 44q4 5 7 1M6 38l11 2M6 46l11-2M58 38l-11 2M58 46l-11-2" fill="none" stroke="#111a3a" stroke-width="1.8" stroke-linecap="round"/>'),
@@ -247,11 +249,11 @@ bus:svg('<path d="M0 46 18 14l10 16 9-13 27 29v4a14 14 0 0 1-14 14H14A14 14 0 0 
 const story=(id,name,art,info,qs)=>({id,key:'en-test-'+id.toLowerCase(),name,art,info,fun:true,chunk:4,Q:qs.map(q=>({...q,h:H})),K:qs.map(q=>[q.a,q.e]),
 rules:['Önce hikâyeyi oku, sonra soruyu cevapla. Her soruda hikâye ekranda kalır.','Bilmediğin kelime için <b>Kelime yardımı</b> butonuna, sesli duymak için <b>Dinle</b> butonuna dokun.','Cevabının doğru olup olmadığını hemen göreceksin. Acele yok, keyfini çıkar.']});
 const T=[
-story('OK4','Orman mahkemesi','lion','Sürpriz hikâye · senin videondan · 8 soru',S0),
-story('OK1','Kayıp pasta','cake','Okuma 1 · çok kolay · 8 soru',S1),
-story('OK2','Tembel kedi Limon','cat','Okuma 2 · kolay · 8 soru',S2),
-story('OK3','Yanlış otobüs','bus','Okuma 3 · biraz daha zor · 8 soru',S3),
-{id:'SV1',key:'en-level-test-sv1',name:'Seviye testi',art:'level',info:'20 soru, yaklaşık 10 dakika',chunk:5,Q,K,
+{...story('OK4','The Forest Court','court','Hikâye · kolay · 8 soru',S0),img:'img/forest-intro.jpg',pics:[1,2,3,4,5,6,7,8].map(n=>`img/forest-${n}.jpg`)},
+story('OK1','The Missing Cake','cake','Hikâye · çok kolay · 8 soru',S1),
+story('OK2','Limon the Lazy Cat','cat','Hikâye · kolay · 8 soru',S2),
+story('OK3','The Wrong Bus','bus','Hikâye · biraz daha zor · 8 soru',S3),
+{id:'SV1',key:'en-level-test-sv1',name:'Level Test',art:'level',info:'20 soru, yaklaşık 10 dakika',chunk:5,Q,K,
 rules:['Sorular giderek zorlaşıyor, sonlara doğru zorlanman normal.','Sözlük, çeviri ya da yardım kullanma.','Emin değilsen tahmin etme, <b>Bilmiyorum</b> seçeneğine dokun. Sonuç böyle daha doğru çıkar.','Her sorunun altına düşünceni yazabilirsin: neden o cevabı seçtin, nerede takıldın? Türkçe yaz.','Bitince doğru ve yanlışlarını göreceksin. Anlamadıklarını işaretle, hepsini tek mesajla WhatsApp\'tan gönder.']}
 ];
 const $=i=>document.getElementById(i),NAV='en-nav',BOOK='en-notebook';
@@ -282,10 +284,10 @@ const hello=()=>{$('hello').textContent=`Merhaba${b.name?' '+b.name:''}, bugün 
 function cards(){
   hello();$('book').value=b.text;$('name').value=b.name;links();
   $('cards').innerHTML=T.map((x,i)=>{const o=load(x),n=o.a.filter(has).length;
-    return `<button data-i="${i}">${ART[x.art]}<b>${x.name}</b><span>${x.info}</span><em>${o.f?`✓ Bitti: ${score(x,o)} / ${x.Q.length} doğru`:n?`Devam et: ${n} / ${x.Q.length}`:'Başla'}</em></button>`}).join('');
+    return `<button data-i="${i}">${ART[x.art]}<b lang="en">${x.name}</b><span>${x.info}</span><em>${o.f?`✓ Bitti: ${score(x,o)} / ${x.Q.length} doğru`:n?`Devam et: ${n} / ${x.Q.length}`:'Başla'}</em></button>`}).join('');
 }
 function intro(){
-  $('art').innerHTML=ART[t.art];$('tname').textContent=t.name;$('tinfo').textContent=t.info;
+  $('art').innerHTML=t.img?`<img class="pic" src="${t.img}" alt="">`:ART[t.art];$('tname').textContent=t.name;$('tinfo').textContent=t.info;
   $('rules').innerHTML=t.rules.map(r=>`<li>${r}</li>`).join('');
 }
 function done(){
@@ -341,7 +343,7 @@ function mark(){
   $('next').disabled=!has(s.a[s.i]);
   $('next').textContent=t.fun&&!open?'Kontrol et':s.i===t.Q.length-1?'Testi bitir':'Sonraki';
   $('fb').hidden=!open;
-  if(open){const ok=right(t,s,s.i);$('fb').innerHTML=`<b class="${ok?'ok':'no'}">${ok?'✓ Doğru!':`${s.a[s.i]==='X'?'Sorun değil.':'✗ Olmadı.'} Doğru cevap: <span lang="en">${esc(say(q,t.K[s.i][0]))}</span>`}</b>${esc(t.K[s.i][1])}`}
+  if(open){const ok=right(t,s,s.i);$('fb').innerHTML=`<b class="${ok?'ok':'no'}">${ok?'✓ Doğru!':`${s.a[s.i]==='X'?'Sorun değil.':'✗ Olmadı.'} Doğru cevap: <span lang="en">${esc(say(q,t.K[s.i][0]))}</span>`}</b>${esc(t.K[s.i][1])}${t.pics?`<img class="pic" src="${t.pics[s.i]}" alt="">`:''}`}
 }
 function go(){
   if($('next').disabled)return;
