@@ -5,14 +5,17 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1f3fc4" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#2b4bd2" media="(prefers-color-scheme: dark)">
 <meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="img/forest-thumb.jpg"><meta name="apple-mobile-web-app-title" content="English">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1530);--ink:light-dark(#111a3a,#f1f3fc);--soft:light-dark(#53597a,#b3bbdc);--line:light-dark(#bcc3dd,#46528a);--blue:light-dark(#1f3fc4,#2b4bd2);--pick:light-dark(#e3e9ff,#24367f);--sun:#ffc933}
+:root{color-scheme:light dark;--bg:#fff;--ink:#111a3a;--soft:#53597a;--line:#bcc3dd;--blue:#1f3fc4;--pick:#e3e9ff;--good:#1f3fc4;--bad:#a34700;--act:#1f3fc4;--tab:#111a3a;--sun:#ffc933}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1530;--ink:#f1f3fc;--soft:#b3bbdc;--line:#46528a;--blue:#2b4bd2;--pick:#24367f;--good:#a9bbff;--bad:#ffb36b;--act:#ffd666;--tab:#ffc933}}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-tap-highlight-color:transparent}
 button:active,.go:active{opacity:.75}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 [hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 h1,h2,p{margin:0}
 h1{font-size:clamp(34px,9vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}
 h1:focus,#q:focus{outline:0}
@@ -63,20 +66,37 @@ label{display:block;font-weight:600;margin:22px 0 6px}
 #list li{padding:16px 0;border-top:1px solid var(--line);display:grid;gap:4px}
 #list h3{margin:0;font-size:18px;line-height:1.35}
 #list small{font-size:15px;color:var(--soft)}
-.ok,.no{font-weight:600}.ok{color:light-dark(#1f3fc4,#a9bbff)}.no{color:light-dark(#a34700,#ffb36b)}
-#cards{display:grid;gap:12px}
-#cards button{display:grid;grid-template-columns:64px minmax(0,1fr);gap:2px 14px;align-items:center;text-align:left;background:#fff;color:#111a3a;padding:12px 14px;border-radius:18px}
-#cards svg,#cards img{grid-row:1/4;width:64px;height:64px;border-radius:14px}
+.ok,.no{font-weight:600}.ok{color:var(--good)}.no{color:var(--bad)}
+.cards{display:grid;gap:10px}
+.cards button{display:grid;grid-template-columns:60px minmax(0,1fr);gap:1px 14px;align-items:center;text-align:left;background:var(--pick);padding:10px 12px;border-radius:18px}
+.cards svg,.cards img{grid-row:1/4;width:60px;height:60px;border-radius:14px}
 .pic{display:block;width:100%;aspect-ratio:1024/524;object-fit:cover;border-radius:16px;background:var(--pick)}
 #fb .pic{margin-top:10px}
-#cards b{font-size:19px;line-height:1.2}
-#cards span{font-weight:400;font-size:15px;line-height:1.35}
-#cards em{font-style:normal;font-size:15px;color:#1f3fc4}
+.cards b{font-size:18px;line-height:1.2}
+.cards span{font-weight:400;font-size:15px;line-height:1.35}
+.cards em{font-style:normal;font-size:15px;line-height:1.35;color:var(--act)}
 #intro{min-height:100dvh}
 #art svg{display:block;width:150px;height:150px;margin:0 auto}
-#hub .blue .in{padding-block:28px;display:grid;gap:16px}
-#hub main{padding-block:28px 48px;margin:0 auto;display:grid;gap:12px}
-#hub main label{margin:14px 0 -6px}
+/* Ana ekran: üstte ad, ortada yana kaydırılan paneller, altta sekmeler. Her panel kendi içinde kayar. */
+#hub{height:100dvh;display:flex;flex-direction:column}
+#hub .blue .in{padding-block:14px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px}
+#hello{font-size:22px;line-height:1.2}
+#sync{font-size:15px}
+#pager{flex:1;min-height:0;display:flex;overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+#pager::-webkit-scrollbar{display:none}
+.pane{flex:0 0 100%;height:100%;overflow:hidden auto;scroll-snap-align:start;scroll-snap-stop:always;overscroll-behavior-y:contain}
+.pane>.in{padding-block:18px 28px;display:grid;gap:12px}
+.pane label{margin:14px 0 -6px}
+#tabs{display:flex;border-top:1px solid var(--line);background:var(--bg);padding-bottom:env(safe-area-inset-bottom,0px)}
+#tabs button{flex:1;position:relative;display:grid;justify-items:center;gap:2px;min-height:60px;padding:8px 2px 6px;border-radius:0;background:none;color:var(--soft);font-size:14px;line-height:1.2}
+#tabs svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tabs button[aria-current]{color:var(--ink)}
+#tabs button[aria-current] svg{fill:var(--sun);stroke:var(--tab)}
+#tabs button:focus-visible{outline-offset:-3px}
+#tabs i{position:absolute;top:4px;left:calc(50% + 8px);min-width:20px;padding:0 5px;border-radius:10px;background:var(--sun);color:#111a3a;font:800 13px/20px Figtree,system-ui,sans-serif;text-align:center}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;border-radius:18px;padding:14px 16px;gap:0 10px}
+.vs strong{font-size:44px;line-height:1.1;font-weight:800}
+.vs p{grid-column:1/-1;font-size:15px}
 #hub h2{font-size:24px;line-height:1.2}
 .out{border:2px solid #ffffff8c;background:none;min-height:44px;padding:6px 14px;font-size:15px}
 #aid{margin:-8px 0 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:start}
@@ -120,22 +140,29 @@ label{display:block;font-weight:600;margin:22px 0 6px}
 </style></head><body>
 
 <section id="hub" hidden><div class="blue"><div class="in">
-<h1 id="hello">Merhaba, bugün hangisini çözelim?</h1>
-<button class="out" id="fresh" hidden></button>
-<div id="cards"></div>
+<h1 id="hello">Merhaba</h1>
 <p id="sync" role="status" hidden></p>
 </div></div>
-<main class="in">
+<main id="pager">
+<section class="pane" id="ptest"><div class="in"><h2>Bugün hangisini çözelim?</h2>
 <div id="claim" hidden><b>Bu telefonda daha önce çözülmüş testler var. Senin mi?</b><div class="row"><button class="go" id="claimyes">Evet, profilime ekle</button><button class="ghost" id="claimno">Hayır, benim değil</button></div></div>
-<section id="duo" hidden><h2>Birlikte</h2><table><thead></thead><tbody></tbody></table><div id="duoitems"></div></section>
-<h2>Defterim</h2>
-<p class="soft">Test dışında aklına takılanları buraya yaz: anlamadığın bir kelime, bir kural, duyduğun bir cümle.</p>
+<div id="cards" class="cards"></div></div></section>
+<section class="pane" id="pch" hidden><div class="in"><h2>Challenge</h2><div class="vs blue" id="vs"></div><div id="chcards" class="cards"></div></div></section>
+<section class="pane" id="pduo" hidden><div class="in"><h2>Birlikte</h2><div id="duo"><table><thead></thead><tbody></tbody></table><div id="duoitems"></div></div></div></section>
+<section class="pane" id="pbook"><div class="in"><h2>Defterim</h2>
+<p class="soft">Aklına takılanları buraya yaz: anlamadığın bir kelime, bir kural, duyduğun bir cümle.</p>
+<button class="go" id="addnote">Yeni not ekle</button>
 <div id="notes"></div>
-<button class="ghost" id="addnote">Yeni not ekle</button>
 <a class="go" id="bookwa" target="_blank" rel="noopener">Defterimi WhatsApp ile gönder</a>
 <button class="ghost" id="bookcopy">Defterimi kopyala</button>
 <div id="namebox"><label for="name">Adın (sadece bu telefonda görünür)</label><input id="name" maxlength="30" autocomplete="off"></div>
-<p class="soft" id="priv">Yazdıkların sadece bu telefonda durur, sen göndermeden kimse görmez.</p></main></section>
+<p class="soft" id="priv">Yazdıkların sadece bu telefonda durur, sen göndermeden kimse görmez.</p></div></section></main>
+<nav id="tabs" aria-label="Bölümler">
+<button data-p="ptest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C10 4.500 7 4 3 4v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/></svg>Testler</button>
+<button data-p="pch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 5H3v2a4 4 0 0 0 4 4M17 5h4v2a4 4 0 0 1-4 4M12 15v4M8 20h8"/></svg>Challenge<i id="bch" hidden></i></button>
+<button data-p="pduo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.500" cy="8" r="3.500"/><path d="M2 20c0-4 3-6.500 6.500-6.500S15 16 15 20z"/><circle cx="17" cy="9" r="2.500"/><path d="M17.500 20H22c0-3.500-2-5.500-5-5.500"/></svg>Birlikte<i id="bduo" hidden></i></button>
+<button data-p="pbook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></svg>Defter</button>
+</nav></section>
 
 <section id="intro" class="blue" hidden><div class="blue"><div class="in">
 <div id="art"></div>
@@ -143,7 +170,7 @@ label{display:block;font-weight:600;margin:22px 0 6px}
 <p id="tinfo"></p>
 <ul id="rules"></ul>
 <button class="go" id="start">Başla</button>
-<button class="out" id="leave">Testlere dön</button>
+<button class="out" id="leave">Geri dön</button>
 </div></div></section>
 
 <section id="test" hidden>
@@ -163,7 +190,7 @@ label{display:block;font-weight:600;margin:22px 0 6px}
 <p id="sum"></p>
 <p id="how">Açıklamaları oku, anlamadıklarını işaretle, sonra aşağıdaki butonla gönder. Bu kod, düşüncelerin ve soruların tek mesajda gider.</p>
 <p id="code" translate="no"></p>
-<button class="ghost" id="home">Testlere ve defterime dön</button>
+<button class="ghost" id="home">Ana ekrana dön</button>
 </div></div>
 <main class="in"><h2>Cevapların ve açıklamaları</h2><ol id="list"></ol></main>
 <div class="foot" id="sendbar"><div class="in"><button class="ghost" id="copy">Kopyala</button><a class="go" id="wa" target="_blank" rel="noopener">WhatsApp ile gönder</a></div></div></section>
@@ -334,7 +361,7 @@ bus:svg('<path d="M0 46 18 14l10 16 9-13 27 29v4a14 14 0 0 1-14 14H14A14 14 0 0 
 const story=(id,name,art,info,qs)=>({id,key:'en-test-'+id.toLowerCase(),name,art,info,fun:true,chunk:4,Q:qs.map(q=>({...q,h:H})),K:qs.map(q=>[q.a,q.e]),
 rules:['Önce hikâyeyi oku, sonra soruyu cevapla. Her soruda hikâye ekranda kalır.','Bilmediğin kelime için <b>Kelime yardımı</b> butonuna, sesli duymak için <b>Dinle</b> butonuna dokun.','Cevabının doğru olup olmadığını hemen göreceksin. Acele yok, keyfini çıkar.']});
 // ch: süreli ve puanlı, sadece profille görünür. lv: canlı oynanır, sonucu normal test gibi saklanır.
-const duel=(n,qs,lv)=>({id:(lv?'LV':'CH')+n,key:`en-test-${lv?'lv':'ch'}${n}`,name:`${lv?'Live ':''}Challenge ${n}`,art:lv?'live':'cup',info:'10 soru, her soru 30 saniye',ch:true,lv,lim:lv?20000:30000,chunk:5,Q:qs,K:qs.map(q=>[q.a,q.e]),
+const duel=(n,qs,lv)=>({id:(lv?'LV':'CH')+n,key:`en-test-${lv?'lv':'ch'}${n}`,name:`${lv?'Live ':''}Challenge ${n}`,art:lv?'live':'cup',info:lv?'Canlı oynandı, sonucu gör':'10 soru, her soru 30 saniye',ch:true,lv,lim:lv?20000:30000,chunk:5,Q:qs,K:qs.map(q=>[q.a,q.e]),
 rules:['İkiniz de aynı 10 soruyu çözersiniz, istediğiniz saatte.','Her soru için 30 saniyen var. Doğru cevap 10 puan, hızlı doğruya en fazla 5 puan ek.','Bir şıkka dokunduğun an cevabın verilmiş olur, geri dönüş yok.','Başlayınca ara verme: çıksan bile açık sorunun süresi işler.','Karşılaştırma ikiniz de bitirince açılır.']});
 const T=[
 {...story('OK4','The Forest Court','court','Hikâye · 8 soru',S0),img:'img/forest-intro.jpg',pics:[1,2,3,4,5,6,7,8].map(n=>`img/forest-${n}.jpg`)},
@@ -383,13 +410,38 @@ function show(focus){
   const v=lv?'live':hub?'hub':s.v;quiet();clearInterval(clock);if(v!=='hub')markSeen();
   for(const x of['hub','intro','test','done','live'])$(x).hidden=x!==v;
   ({hub:cards,intro,test:ask,done,live:liveView})[v](focus);
+  if(v==='hub')place();
   if(focus){scrollTo(0,0);const e={intro:'tname',done:'end'}[v];if(e)$(e).focus({preventScroll:true})}
 }
-const hello=()=>{const n=KEY?me.name:b.name;$('hello').textContent=`Merhaba${n?' '+n:''}, bugün hangisini çözelim?`};
+const hello=()=>{const n=KEY?me.name:b.name;$('hello').textContent=`Merhaba${n?' '+n:''}`};
+// Paneller: parmakla kaydırınca ya da sekmeye dokununca değişir, son açık panel hatırlanır
+let tab=read('en-tab')||'ptest',aim='';
+const panes=()=>[...$('pager').children].filter(p=>!p.hidden);
+function tabs(){
+  for(const x of $('tabs').children){const p=$(x.dataset.p);x.hidden=p.hidden;p.inert=p.id!==tab;if(p.id===tab)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')}
+}
+function place(smooth){
+  const l=panes();if(!l.some(p=>p.id===tab))tab='ptest';
+  const left=l.findIndex(p=>p.id===tab)*$('pager').clientWidth;
+  $('pager').scrollTo({left,behavior:smooth&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'instant'});tabs();
+}
+$('pager').onscroll=()=>{
+  const w=$('pager').clientWidth;if(!hub||lv||!w)return;
+  const id=panes()[Math.round($('pager').scrollLeft/w)]?.id;if(!id)return;
+  if(aim){if(id===aim)aim='';return}
+  if(id!==tab){tab=id;write('en-tab',tab);tabs()}
+};
+$('pager').addEventListener('pointerdown',()=>{aim=''});
+$('tabs').onclick=e=>{
+  const x=e.target.closest('button');if(!x)return;
+  if(x.dataset.p===tab){$(tab).scrollTo({top:0,behavior:'smooth'});return}
+  tab=aim=x.dataset.p;write('en-tab',tab);place(true);
+};
+addEventListener('resize',()=>{if(hub&&!lv)place()});
 const shText=on=>on?'Paylaşıldı ✓':`${pa.with} paylaş`;
 const shBtn=(k,i,on,show)=>pa?`<button class="ghost un" data-sh="${k}" data-i="${i}" aria-pressed="${!!on}" ${show?'':'hidden'}>${esc(shText(on))}</button>`:'';
 function notes(){
-  $('notes').innerHTML=(b.notes.length?b.notes:[{id:'',t:''}]).map(n=>`<div class="card" data-id="${n.id}"><textarea rows="3" aria-label="Defter notu" placeholder="Örneğin: for ile since farkını karıştırıyorum">${esc(n.t)}</textarea><div class="row">${shBtn('b',n.id,n.sh,n.t.trim())}${n.id?'<button class="ghost un" data-del>Sil</button>':''}</div></div>`).join('');
+  $('notes').innerHTML=(b.notes.length?[...b.notes].reverse():[{id:'',t:''}]).map(n=>`<div class="card" data-id="${n.id}"><textarea rows="3" aria-label="Defter notu" placeholder="Örneğin: for ile since farkını karıştırıyorum">${esc(n.t)}</textarea><div class="row">${shBtn('b',n.id,n.sh,n.t.trim())}${n.id?'<button class="ghost un" data-del>Sil</button>':''}</div></div>`).join('');
 }
 const legacy=()=>[...T.filter(x=>{const o=raw(x.key);return Array.isArray(o?.a)&&o.a.some(has)}),...(toBook(raw(BOOK)).notes.length?[BOOK]:[])];
 // "Birlikte": karşı tarafın durumu, paylaştıkları ve bana yazdığı cevaplar
@@ -406,15 +458,15 @@ function answersToMe(){
     return mine===undefined?null:{k:'r:'+k,text:String(text),mine,head:id==='b'?'<small>Defterindeki not</small>':about(id,kind,+i).replace(' · anlamadı',' · anlamadığın yer').replace(' · düşüncesi',' · düşüncen')}}).filter(Boolean);
 }
 function duo(){
-  $('duo').hidden=$('fresh').hidden=!pa;shown=[];if(!pa)return;
+  shown=[];$('bduo').hidden=true;if(!pa)return;
   const cell=(o,x)=>!o||!o.f&&!o.n?'başlamadı':o.f?x.ch?`✓ ${o.r} puan`:`✓ ${o.r} / ${x.Q.length}`:`${o.n} / ${x.Q.length} çözdü`;
   const last=Math.max(b.ts,...T.map(x=>read(x.key)?.ts||0));
   $('duo').querySelector('thead').innerHTML=`<tr><th></th><th>Sen</th><th>${esc(pa.name)}</th></tr>`;
-  $('duo').querySelector('tbody').innerHTML=T.map(x=>{const o=load(x);if(x.lv&&!o.f&&!pa.tests[x.id])return'';return`<tr><th lang="en">${x.name}</th><td>${cell({f:o.f,n:o.a.filter(has).length,r:total(x,o)},x)}</td><td>${cell(pa.tests[x.id],x)}</td></tr>`}).join('')+(wins=>wins.length?`<tr><th>Kazanılan challenge</th><td>${wins.filter(w=>w>0).length}</td><td>${wins.filter(w=>w<0).length}</td></tr>`:'')(T.filter(x=>x.ch).map(x=>versus(x,load(x))).filter(Boolean).map(v=>v.d))+`<tr><th>Son çalışma</th><td>${ago(last)}</td><td>${ago(pa.last)}</td></tr>`;
+  $('duo').querySelector('tbody').innerHTML=T.filter(x=>!x.ch).map(x=>{const o=load(x);return`<tr><th lang="en">${x.name}</th><td>${cell({f:o.f,n:o.a.filter(has).length,r:total(x,o)},x)}</td><td>${cell(pa.tests[x.id],x)}</td></tr>`}).join('')+`<tr><th>Son çalışma</th><td>${ago(last)}</td><td>${ago(pa.last)}</td></tr>`;
   const back=answersToMe(),badge=x=>isNew(x)?'<span class="new">Yeni</span>':'';
   shown=[...back,...pa.items];const n=shown.filter(isNew).length;
-  $('fresh').hidden=!n;$('fresh').textContent=`${n} yeni paylaşım var`;
-  $('duoitems').innerHTML=(shown.length?'':`<p class="soft">Paylaşılan notlar burada görünür. Bir notunu göndermek için altındaki "${esc(pa.with)} paylaş" butonuna dokun.</p>`)
+  $('bduo').hidden=!n;$('bduo').innerHTML=`${n}<span class="sr"> yeni</span>`;
+  $('duoitems').innerHTML=(shown.length?'':`<p class="soft">Paylaşılan notlar burada görünür. Defterindeki bir notu göndermek için altındaki "${esc(pa.with)} paylaş" butonuna dokun.</p>`)
     +back.map(x=>`<div class="card"><div>${badge(x)}${x.head}</div>${flat(x.mine)?`<p class="mine">${esc(flat(x.mine))}</p>`:''}<p><b>${esc(pa.name)}:</b> ${esc(flat(x.text))}</p></div>`).join('')
     +pa.items.map(x=>`<div class="card"><div>${badge(x)}${x.kind==='b'?`<small>${esc(pa.name)}, defterinden</small>`:about(x.test,x.kind,x.i)}</div><p class="mine">${flat(x.text)?esc(flat(x.text)):'Sadece işaretledi, not yazmadı.'}</p><textarea rows="2" data-k="${esc(x.k)}" aria-label="Cevabın" placeholder="Cevap yaz (isteğe bağlı)">${esc(rep.m[x.k]||'')}</textarea></div>`).join('');
 }
@@ -463,9 +515,17 @@ async function sync(){
 function cards(){
   hello();notes();$('name').value=b.name;status();links();duo();
   $('claim').hidden=!(KEY&&pa&&!fail&&!raw('en-legacy-done')&&!read('en-legacy-no')&&legacy().length);
-  $('cards').innerHTML=(canLive&&pa?`<button data-live>${ART.live}<b lang="en">Live Challenge</b><span>10 soru, ikiniz aynı anda</span><em>${pwait?`${esc(pa.name)} seni bekliyor, hemen gir!`:'Canlı oyna'}</em></button>`:'')+T.map((x,i)=>{
-    if(x.lv||x.ch&&!pa)return'';const o=load(x),n=o.a.filter(has).length;
-    return `<button data-i="${i}">${ART[x.art]}<b lang="en">${x.name}</b><span>${x.info}</span><em>${o.f?x.ch?duelText(x,o):`✓ Bitti: ${score(x,o)} / ${x.Q.length} doğru`:n?`Devam et: ${n} / ${x.Q.length}`:x.ch&&pa.tests[x.id]?.f?`${esc(pa.name)} bitirdi, sıra sende`:'Başla'}</em></button>`}).join('');
+  const was=panes().length;$('pch').hidden=$('pduo').hidden=!pa;if(panes().length!==was)place();
+  // Canlı oyunların sadece oynanmış olanları listelenir, dokununca sonucu açılır
+  const card=(x,i)=>{const o=load(x),n=o.a.filter(has).length;if(x.lv&&!o.f)return'';
+    return `<button data-i="${i}">${ART[x.art]}<b lang="en">${x.name}</b><span>${x.info}</span><em>${o.f?x.ch?duelText(x,o):`✓ Bitti: ${score(x,o)} / ${x.Q.length} doğru`:n?`Devam et: ${n} / ${x.Q.length}`:x.ch&&pa.tests[x.id]?.f?`${esc(pa.name)} bitirdi, sıra sende`:'Başla'}</em></button>`};
+  $('cards').innerHTML=T.map((x,i)=>x.ch?'':card(x,i)).join('');
+  if(!pa)return;
+  const wins=T.filter(x=>x.ch).map(x=>versus(x,load(x))).filter(Boolean),count=d=>wins.filter(v=>v.d===d).length;
+  $('vs').innerHTML=`<b>Sen</b><span></span><b>${esc(pa.name)}</b><strong>${count(1)}</strong><span>-</span><strong>${count(-1)}</strong><p>${wins.length?`Kazanılan challenge${count(0)?`, ${count(0)} berabere`:''}. Takım puanınız: ${wins.reduce((n,v)=>n+v.m+v.p,0)}`:'İlk challenge\'ı ikiniz de bitirince skor burada başlar.'}</p>`;
+  $('chcards').innerHTML=(canLive?`<button data-live>${ART.live}<b lang="en">Live Challenge</b><span>10 soru, ikiniz aynı anda</span><em>${pwait?`${esc(pa.name)} seni bekliyor, hemen gir!`:'Canlı oyna'}</em></button>`:'')+T.map((x,i)=>x.ch?card(x,i):'').join('');
+  const turn=T.filter(x=>x.ch&&!x.lv&&pa.tests[x.id]?.f&&!load(x).f).length+(pwait?1:0);
+  $('bch').hidden=!turn;$('bch').innerHTML=`${turn}<span class="sr"> oyun seni bekliyor</span>`;
 }
 // İkisi de bitirdiyse karşılaştırma: m benim, p onun puanı, d: 1 kazandım, 0 berabere, -1 kaybettim
 const versus=(x,o)=>{const p=pa?.tests[x.id];if(!o.f||!p?.f)return null;const m=total(x,o);return{m,p:p.r||0,d:Math.sign(m-(p.r||0))}};
@@ -645,7 +705,7 @@ setInterval(async()=>{
   if(!canLive||!pa||!hub||lv||document.hidden)return;
   try{const d=await lcall({op:'peek'});if(!!d.wait!==pwait){pwait=!!d.wait;if(hub&&!lv&&!/TEXTAREA|INPUT/.test(document.activeElement?.tagName))cards()}}catch{}
 },10000);
-$('cards').onclick=e=>{const c=e.target.closest('button');if(!c)return;if('live'in c.dataset){liveStart();return}t=T[+c.dataset.i];s=load(t);if(s.f)s.v='done';else if(s.a.some(has))s.v='test';hub=false;nav();show(true)};
+$('cards').onclick=$('chcards').onclick=e=>{const c=e.target.closest('button');if(!c)return;if('live'in c.dataset){liveStart();return}t=T[+c.dataset.i];s=load(t);if(s.f)s.v='done';else if(s.a.some(has))s.v='test';hub=false;nav();show(true)};
 $('start').onclick=()=>{s.v='test';save();show(true)};
 for(const i of['leave','quit','home'])$(i).onclick=toHub;
 $('hear').onclick=()=>{
@@ -677,10 +737,9 @@ $('notes').onclick=e=>{
 };
 $('addnote').onclick=()=>{
   if(b.notes.length&&b.notes.at(-1).t.trim()){b.notes.push(newNote());notes()}
-  [...$('notes').querySelectorAll('textarea')].at(-1).focus();
+  [...$('notes').querySelectorAll('textarea')][0].focus();
 };
 $('duoitems').oninput=e=>{rep.m[e.target.dataset.k]=e.target.value;rep.ts=Date.now();write('en-rep',rep);queue()};
-$('fresh').onclick=()=>$('duoitems').scrollIntoView({block:'start'});
 $('claimno').onclick=()=>{write('en-legacy-no',1);cards()};
 $('claimyes').onclick=()=>{
   for(const x of legacy()){
