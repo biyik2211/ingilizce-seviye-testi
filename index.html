@@ -64,17 +64,34 @@ label{display:block;font-weight:600;margin:22px 0 6px}
 #list h3{margin:0;font-size:18px;line-height:1.35}
 #list small{font-size:15px;color:var(--soft)}
 .ok,.no{font-weight:600}.ok{color:light-dark(#1f3fc4,#a9bbff)}.no{color:light-dark(#a34700,#ffb36b)}
+#cards{display:grid;gap:12px}
+#cards button{display:grid;grid-template-columns:64px minmax(0,1fr);gap:2px 14px;align-items:center;text-align:left;background:#fff;color:#111a3a;padding:12px 14px;border-radius:18px}
+#cards svg{grid-row:1/4;width:64px;height:64px}
+#cards b{font-size:19px;line-height:1.2}
+#cards span{font-weight:400;font-size:15px;line-height:1.35}
+#cards em{font-style:normal;font-size:15px;color:#1f3fc4}
+#intro{min-height:100dvh}
+#art svg{display:block;width:150px;height:150px;margin:0 auto}
+#hub .blue .in{padding-block:28px;display:grid;gap:16px}
+#hub main{padding-block:28px 48px;margin:0 auto;display:grid;gap:12px}
+#hub main label{margin:14px 0 -6px}
+#hub h2{font-size:24px;line-height:1.2}
+.out{border:2px solid #ffffff8c;background:none;min-height:44px;padding:6px 14px;font-size:15px}
+#aid{margin:-8px 0 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:start}
+#aid button,#aid summary{min-height:44px;padding:8px 16px;font-size:15px;font-weight:600;border:2px solid var(--line);border-radius:14px;background:none;cursor:pointer;list-style:none}
+#aid summary::-webkit-details-marker{display:none}
+#aid details[open]{flex-basis:100%}
+#aid ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:4px}
+#fb{margin-top:14px;border:2px solid var(--sun);border-radius:14px;padding:12px 16px}
+#fb b{display:block}
+#opts button:disabled{cursor:default;color:inherit}
 @media(max-width:480px){.in{padding-inline:16px}.steps{height:120px}.steps div{font-size:18px;padding:6px 10px}#intro .blue .in{padding-block:24px;gap:14px}h1{font-size:32px}#q{font-size:22px;margin-bottom:16px}#test main{padding-block:18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 
-<section id="intro"><div class="blue"><div class="in">
-<h1 id="hello">Merhaba, İngilizcen hangi basamakta?</h1>
-<div class="steps" aria-hidden="true"><div style="height:34%">A1</div><div style="height:56%">A2</div><div style="height:78%">B1</div><div style="height:100%">B2</div></div>
-<p>20 soru, yaklaşık 10 dakika. Sorular giderek zorlaşıyor, sonlara doğru zorlanman normal.</p>
-<ul><li>Sözlük, çeviri ya da yardım kullanma.</li><li>Emin değilsen tahmin etme, <b>Bilmiyorum</b> seçeneğine dokun. Sonuç böyle daha doğru çıkar.</li><li>Her sorunun altına düşünceni yazabilirsin: neden o cevabı seçtin, nerede takıldın? Türkçe yaz.</li><li>Bitince doğru ve yanlışlarını göreceksin. Anlamadıklarını işaretle, hepsini tek mesajla WhatsApp'tan gönder.</li></ul>
-<p id="status" hidden></p>
-<button class="go" id="start">Teste başla</button>
+<section id="hub" hidden><div class="blue"><div class="in">
+<h1 id="hello">Merhaba, bugün hangisini çözelim?</h1>
+<div id="cards"></div>
 </div></div>
 <main class="in"><h2>Defterim</h2>
 <p class="soft">Test dışında aklına takılanları buraya yaz: anlamadığın bir kelime, bir kural, duyduğun bir cümle.</p>
@@ -84,9 +101,20 @@ label{display:block;font-weight:600;margin:22px 0 6px}
 <label for="name">Adın (sadece bu telefonda görünür)</label><input id="name" maxlength="30" autocomplete="off">
 <p class="soft">Yazdıkların sadece bu telefonda durur, sen göndermeden kimse görmez.</p></main></section>
 
+<section id="intro" class="blue" hidden><div class="blue"><div class="in">
+<div id="art"></div>
+<h1 id="tname" tabindex="-1"></h1>
+<p id="tinfo"></p>
+<ul id="rules"></ul>
+<button class="go" id="start">Başla</button>
+<button class="out" id="leave">Testlere dön</button>
+</div></div></section>
+
 <section id="test" hidden>
-<header class="blue"><div class="in"><span id="num"></span><div id="track"><div id="bar"></div></div></div></header>
-<main class="in"><p id="text" lang="en"></p><p id="hint"></p><h2 id="q" lang="en" tabindex="-1"></h2><div id="opts"></div>
+<header class="blue"><div class="in"><span id="num"></span><div id="track"><div id="bar"></div></div><button class="out" id="quit">Çık</button></div></header>
+<main class="in"><p id="text" lang="en"></p><div id="aid"><button id="hear">Dinle</button><details id="words"><summary>Kelime yardımı</summary><ul></ul></details></div>
+<p id="hint"></p><h2 id="q" lang="en" tabindex="-1"></h2><div id="opts"></div>
+<div id="fb" role="status" hidden></div>
 <label for="note">Düşüncen (isteğe bağlı)</label><textarea id="note" rows="3" placeholder="Neden bunu seçtin? Nerede takıldın?"></textarea></main>
 <div id="nav" class="foot"><div class="in"><button class="ghost" id="back">Geri</button><button class="go" id="next">Sonraki</button></div></div>
 </section>
@@ -96,15 +124,15 @@ label{display:block;font-weight:600;margin:22px 0 6px}
 <p id="sum"></p>
 <p>Açıklamaları oku, anlamadıklarını işaretle, sonra aşağıdaki butonla gönder. Bu kod, düşüncelerin ve soruların tek mesajda gider.</p>
 <p id="code" translate="no"></p>
-<button class="ghost" id="home">Ana sayfa ve defterim</button>
+<button class="ghost" id="home">Testlere ve defterime dön</button>
 </div></div>
 <main class="in"><h2>Cevapların ve açıklamaları</h2><ol id="list"></ol></main>
 <div class="foot"><div class="in"><button class="ghost" id="copy">Kopyala</button><a class="go" id="wa" target="_blank" rel="noopener">WhatsApp ile gönder</a></div></div></section>
 
 <script>
 {
-// Şıkların sırası değişirse kodun anlamı da değişir; VER artırılıp anahtar güncellenmeli.
-const VER='SV1',C='Boşluğa hangisi gelir?',W='Parantezdeki kelimeyi doğru biçimde yaz.',R='Metne göre hangisi doğru?';
+// Şıkların sırası değişirse kodun anlamı da değişir; testin id'si değiştirilip anahtar güncellenmeli.
+const C='Boşluğa hangisi gelir?',W='Parantezdeki kelimeyi doğru biçimde yaz.',R='Metne göre hangisi doğru?',H='Hikâyeye göre cevapla.';
 const Q=[
 {h:C,q:'She ___ a teacher.',o:['are','is','am','be']},
 {h:C,q:'___ you like coffee?',o:['Are','Does','Do','Is']},
@@ -150,36 +178,125 @@ const K=[
 ['B','Geçmişteki iki olaydan daha önce olanı "had" + fiilin 3. hali ile anlatılır.'],
 ['D','Geçmişte olmamış bir durumu hayal ederken "if" tarafında "had" + fiilin 3. hali kullanılır.']
 ];
-const KEY='en-level-test-sv1',$=i=>document.getElementById(i);
+
+const A1='Today is Emma\'s birthday. She is ten years old. There is a big chocolate cake on the kitchen table. Emma is very happy. Her brother Tom is in the garden. Her mother is at the shop. Coco the dog is under the table.';
+const A2='Emma goes to her room for five minutes. Then she comes back to the kitchen. Oh no! The plate is empty! Tom comes in from the garden. His hands and his face are clean. Emma looks under the table. Coco is sleeping there. There is chocolate on his nose!';
+const B1='Limon is a big orange cat. He lives with Mrs. Brown in a small house near the sea. Every morning, Limon gets up at eleven o\'clock. He doesn\'t like milk, but he loves fish. After breakfast, he sits by the window and watches the birds.';
+const B2='In the evening, Mrs. Brown watches TV. Limon sits on the remote control, so she can\'t change the channel. Every Friday, she cooks fish. On Fridays, Limon waits in the kitchen from four o\'clock. At night, Mrs. Brown sleeps on the sofa, because Limon sleeps in her bed!';
+const D1='Last Saturday, Ali wanted to go to the beach. The weather was hot and sunny. He took his towel, his sunglasses and a sandwich. He got on the bus at nine o\'clock. He was very tired, so he slept on the bus.';
+const D2='Ali woke up at eleven o\'clock and looked out of the window. There was no sea. There was snow! He was on a mountain, because he was on the wrong bus. He was cold in his T-shirt. A kind old woman gave him a warm coat and a cup of tea. Ali laughed and ate his sandwich in the snow. It was a very funny day.';
+const VA1=[['birthday','doğum günü'],['kitchen','mutfak'],['garden','bahçe'],['shop','dükkân, market'],['under','altında']];
+const VA2=[['come back','geri gelmek'],['plate','tabak'],['empty','boş'],['clean','temiz'],['nose','burun'],['thief','hırsız']];
+const VB1=[['near the sea','denize yakın'],['every morning','her sabah'],['get up','kalkmak'],['window','pencere'],['bird','kuş']];
+const VB2=[['remote control','kumanda'],['channel','kanal'],['cook','pişirmek'],['wait','beklemek'],['because','çünkü']];
+const VD1=[['last Saturday','geçen cumartesi'],['beach','plaj'],['towel','havlu'],['took','aldı (take)'],['got on','bindi (get on)'],['slept','uyudu (sleep)'],['tired','yorgun'],['umbrella','şemsiye']];
+const VD2=[['woke up','uyandı (wake up)'],['snow','kar'],['mountain','dağ'],['wrong','yanlış'],['gave','verdi (give)'],['coat','mont, palto'],['laughed','güldü (laugh)'],['ate','yedi (eat)']];
+const F1='Welcome to the court in the forest! The judge is a big tiger. Mrs. Rabbit is in a pink dress, and she is very angry. Her husband, Mr. Lion, is in a black suit. "Mr. Lion, where were you last night?" asks the judge. "I was on a quiet evening walk," says the lion. "A walk?" says the rabbit. "Look at this video!"';
+const F2='In the video, the lion is dancing with a zebra in a purple skirt! "The music was very good!" says the zebra. The judge looks at the video again. "I can\'t believe it!" he says. "That zebra is my wife\'s sister!" "Wait!" says the lion. "It was only a salsa lesson!" "Silence!" says the tiger. There is no justice in this forest. There are only family problems!';
+const VF1=[['court','mahkeme'],['forest','orman'],['judge','hâkim'],['angry','kızgın'],['husband','koca, eş'],['suit','takım elbise'],['quiet','sakin, sessiz'],['walk','yürüyüş']];
+const VF2=[['skirt','etek'],['I can\'t believe it','inanamıyorum'],['wife','eş, karı'],['only','sadece'],['lesson','ders'],['silence','sessizlik'],['justice','adalet'],['family problems','aile meseleleri']];
+const S0=[
+{x:F1,v:VF1,q:'Who is the judge?',o:['The lion','The tiger','The rabbit','The zebra'],a:'B',e:'"The judge is a big tiger" hâkim büyük bir kaplan demektir.'},
+{x:F1,v:VF1,q:'What is Mrs. Rabbit wearing?',o:['A black suit','A purple skirt','A white shirt','A pink dress'],a:'D',e:'"In a pink dress" pembe elbiseli demektir. İngilizcede üstündeki kıyafeti "in" ile de söyleyebilirsin.'},
+{x:F1,v:VF1,q:'What does the lion say about last night?',o:['He was on a walk.','He was at home.','He was at work.','He was in bed.'],a:'A',e:'"I was on a quiet evening walk" sakin bir akşam yürüyüşündeydim diyor. İnanan var mı, o ayrı!'},
+{x:F1,v:VF1,q:'What does the rabbit have?',o:['A letter','A photo','A video','A ticket'],a:'C',e:'"Look at this video!" Bu videoya bak! Tavşanın kanıtı var.'},
+{x:F2,v:VF2,q:'What is the lion doing in the video?',o:['Walking alone','Sleeping','Eating dinner','Dancing with a zebra'],a:'D',e:'"The lion is dancing with a zebra" zebrayla dans ediyor. Yürüyüş yalanmış!'},
+{x:F2,v:VF2,q:'What colour is the zebra\'s skirt?',o:['Purple','Pink','Black','Yellow'],a:'A',e:'"A zebra in a purple skirt" mor etekli bir zebra demektir. Pembe olan tavşanın elbisesiydi.'},
+{x:F2,v:VF2,q:'Who is the zebra?',o:['The lion\'s mother','The rabbit\'s friend','The judge\'s wife\'s sister','The lion\'s teacher'],a:'C',e:'"My wife\'s sister" eşimin kız kardeşi, yani baldızım demektir. \'s "-in, -ın" anlamı verir.'},
+{x:F2,v:VF2,q:'What does the lion say about the dance?',o:['It was a wedding.','It was a salsa lesson.','It was a game.','It was a film.'],a:'B',e:'"It was only a salsa lesson!" sadece salsa dersiydi diyor. Kaplan hâkim pek ikna olmadı.'}
+];
+// v: kelime yardımı, a: doğru şık, e: açıklama
+const S1=[
+{x:A1,v:VA1,q:'How old is Emma?',o:['Eight','Ten','Twelve','Twenty'],a:'B',e:'"She is ten years old" on yaşında demektir. Yaş söylerken "have" değil "is" kullanılır.'},
+{x:A1,v:VA1,q:'Where is the cake?',o:['In the garden','At the shop','Under the table','On the kitchen table'],a:'D',e:'"On the kitchen table" mutfak masasının üstünde demektir. On üstünde, under altında.'},
+{x:A1,v:VA1,q:'Who is at the shop?',o:['Emma\'s mother','Tom','Emma','Coco'],a:'A',e:'"Her mother is at the shop." Buradaki "her" Emma\'nın demektir. Tom ise bahçede.'},
+{x:A1,v:VA1,q:'What is Coco?',o:['A cat','A boy','A dog','A cake'],a:'C',e:'"Coco the dog" köpek Coco demektir.'},
+{x:A2,v:VA2,q:'How long is Emma in her room?',o:['Five minutes','Ten minutes','One hour','All day'],a:'A',e:'"For five minutes" beş dakikalığına demektir. "How long" ne kadar süre diye sorar.'},
+{x:A2,v:VA2,q:'What is on the plate now?',o:['A big cake','A small cake','Nothing','Chocolate milk'],a:'C',e:'"The plate is empty" tabak boş demektir. "Nothing" hiçbir şey anlamına gelir.'},
+{x:A2,v:VA2,q:'What is Coco doing?',o:['Eating','Sleeping','Playing','Running'],a:'B',e:'"Coco is sleeping there" orada uyuyor demektir. Şu anda olan iş: is + -ing.'},
+{x:A2,v:VA2,q:'Who is the cake thief?',o:['Tom','Emma','Emma\'s mother','Coco'],a:'D',e:'Hikâye bunu doğrudan söylemez, ipucu verir: Coco\'nun burnunda çikolata var! Tom\'un elleri ve yüzü ise temiz.'}
+];
+const S2=[
+{x:B1,v:VB1,q:'What colour is Limon?',o:['Yellow','Black','Orange','White'],a:'C',e:'"A big orange cat" büyük turuncu bir kedi. Adı Limon ama kendisi sarı değil!'},
+{x:B1,v:VB1,q:'Where is the house?',o:['Near the sea','In a big city','On a mountain','Near a school'],a:'A',e:'"A small house near the sea" denize yakın küçük bir ev demektir.'},
+{x:B1,v:VB1,q:'What does Limon love?',o:['Milk','Cake','Chicken','Fish'],a:'D',e:'"He doesn\'t like milk, but he loves fish." Sütü sevmez ama balığa bayılır.'},
+{x:B1,v:VB1,q:'What does Limon do after breakfast?',o:['He sleeps.','He watches the birds.','He goes to the sea.','He watches TV.'],a:'B',e:'"After breakfast" kahvaltıdan sonra demektir. Pencerenin yanında oturup kuşları izler.'},
+{x:B2,v:VB2,q:'Why can\'t Mrs. Brown change the channel?',o:['The TV is old.','She is sleeping.','Limon sits on the remote control.','She doesn\'t like TV.'],a:'C',e:'"So" bu yüzden demektir: Limon kumandanın üstünde oturur, bu yüzden kanalı değiştiremez.'},
+{x:B2,v:VB2,q:'When does Mrs. Brown cook fish?',o:['Every day','Every Friday','Every Sunday','Every morning'],a:'B',e:'"Every Friday, she cooks fish." Every Friday her cuma demektir.'},
+{x:B2,v:VB2,q:'Where does Limon wait on Fridays?',o:['In the kitchen','In the garden','By the window','In the bed'],a:'A',e:'"Limon waits in the kitchen." Balık günü olduğu için mutfakta bekler.'},
+{x:B2,v:VB2,q:'Who sleeps in the bed?',o:['Mrs. Brown','The birds','Nobody','Limon'],a:'D',e:'"Because Limon sleeps in her bed": yatakta Limon uyur, zavallı Mrs. Brown koltukta kalır.'}
+];
+const S3=[
+{x:D1,v:VD1,q:'Where did Ali want to go?',o:['To the mountains','To the beach','To school','To the cinema'],a:'B',e:'"Ali wanted to go to the beach" plaja gitmek istedi demektir.'},
+{x:D1,v:VD1,q:'How was the weather in the morning?',o:['Cold','Rainy','Windy','Hot and sunny'],a:'D',e:'"The weather was hot and sunny" hava sıcak ve güneşliydi.'},
+{x:D1,v:VD1,q:'Which one did Ali NOT take?',o:['An umbrella','A towel','A sandwich','His sunglasses'],a:'A',e:'Havlu, güneş gözlüğü ve sandviç aldı. Metinde şemsiye geçmiyor. Sorudaki NOT kelimesine dikkat!'},
+{x:D1,v:VD1,q:'Why did Ali sleep on the bus?',o:['He was sad.','He was hungry.','He was tired.','He was cold.'],a:'C',e:'"He was very tired, so he slept" çok yorgundu, bu yüzden uyudu.'},
+{x:D2,v:VD2,q:'What did Ali see from the window?',o:['The sea','Snow','His house','A beach'],a:'B',e:'"There was no sea. There was snow!" Deniz yoktu, kar vardı.'},
+{x:D2,v:VD2,q:'Why was Ali on a mountain?',o:['He was on the wrong bus.','He likes snow.','His friend lives there.','He wanted to ski.'],a:'A',e:'"Because he was on the wrong bus": çünkü yanlış otobüsteydi.'},
+{x:D2,v:VD2,q:'What did the old woman give him?',o:['A sandwich and tea','A coat and a towel','A T-shirt and a hat','A coat and tea'],a:'D',e:'"A warm coat and a cup of tea" sıcak tutan bir mont ve bir bardak çay. Sandviç zaten Ali\'nindi.'},
+{x:D2,v:VD2,q:'How was Ali at the end of the story?',o:['Angry','Sad','Happy','Afraid'],a:'C',e:'"Ali laughed" güldü ve "a very funny day" çok komik bir gündü. Demek ki sonunda keyfi yerindeydi.'}
+];
+const svg=t=>`<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#cfdaff"/>${t}</svg>`;
+const ART={
+lion:svg('<circle cx="32" cy="31" r="25" fill="#8f4a16"/><circle cx="17" cy="17" r="6" fill="#f2a63c"/><circle cx="47" cy="17" r="6" fill="#f2a63c"/><circle cx="32" cy="33" r="17" fill="#f2a63c"/><path d="M20 24q4-4 8-1M44 24q-4-4-8-1" fill="none" stroke="#111a3a" stroke-width="2" stroke-linecap="round"/><circle cx="25" cy="30" r="4" fill="#fff"/><circle cx="39" cy="30" r="4" fill="#fff"/><circle cx="26.500" cy="30" r="2" fill="#111a3a"/><circle cx="40.500" cy="30" r="2" fill="#111a3a"/><path d="M28 36h8l-4 4z" fill="#111a3a"/><path d="M26 46q6-5 12 0" fill="none" stroke="#111a3a" stroke-width="2" stroke-linecap="round"/><path d="M18 64q0-11 14-11t14 11z" fill="#111a3a"/><path d="M27 53h10l-5 9z" fill="#fff"/>'),
+level:svg('<path d="M8 56V44h12v12zM20 56V34h12v22zM32 56V24h12v32z" fill="#1f3fc4"/><path d="M44 56V14h12v42z" fill="#ffc933"/>'),
+cake:svg('<ellipse cx="32" cy="52" rx="25" ry="5" fill="#fff"/><path d="M12 32h40v17a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3z" fill="#7a4528"/><path d="M12 41h40v4H12z" fill="#ffe9c9"/><path d="M12 28a4 4 0 0 1 4-4h32a4 4 0 0 1 4 4v7a4 4 0 0 1-8 0 4 4 0 0 1-8 0 4 4 0 0 1-8 0 4 4 0 0 1-8 0 4 4 0 0 1-8 0z" fill="#ff9fb8"/><path d="M30 13h4v11h-4z" fill="#1f3fc4"/><path d="M32 4c4 5 3 8 0 8s-4-3 0-8z" fill="#ffc933"/>'),
+cat:svg('<path d="M13 30 15 10l13 10zM51 30 49 10 36 20z" fill="#e87a1d"/><circle cx="32" cy="35" r="20" fill="#f7973a"/><path d="M29 16h6l-3 9z" fill="#d9680f"/><path d="M20 33q4 4 8 0M36 33q4 4 8 0" fill="none" stroke="#111a3a" stroke-width="2.5" stroke-linecap="round"/><path d="M29 40h6l-3 4z" fill="#111a3a"/><path d="M32 44q-4 5-7 1M32 44q4 5 7 1M6 38l11 2M6 46l11-2M58 38l-11 2M58 46l-11-2" fill="none" stroke="#111a3a" stroke-width="1.8" stroke-linecap="round"/>'),
+bus:svg('<path d="M0 46 18 14l10 16 9-13 27 29v4a14 14 0 0 1-14 14H14A14 14 0 0 1 0 50z" fill="#7f97ec"/><path d="M18 14l6 10-5 3-6-3zM37 17l9 10-6 2-6-7z" fill="#fff"/><rect x="8" y="30" width="48" height="22" rx="5" fill="#ffc933"/><path d="M13 35h9v8h-9zM25 35h9v8h-9zM37 35h14v8H37z" fill="#fff"/><path d="M8 46h48v3H8z" fill="#1f3fc4"/><circle cx="19" cy="52" r="5" fill="#111a3a"/><circle cx="45" cy="52" r="5" fill="#111a3a"/>')
+};
+const story=(id,name,art,info,qs)=>({id,key:'en-test-'+id.toLowerCase(),name,art,info,fun:true,chunk:4,Q:qs.map(q=>({...q,h:H})),K:qs.map(q=>[q.a,q.e]),
+rules:['Önce hikâyeyi oku, sonra soruyu cevapla. Her soruda hikâye ekranda kalır.','Bilmediğin kelime için <b>Kelime yardımı</b> butonuna, sesli duymak için <b>Dinle</b> butonuna dokun.','Cevabının doğru olup olmadığını hemen göreceksin. Acele yok, keyfini çıkar.']});
+const T=[
+story('OK4','Orman mahkemesi','lion','Sürpriz hikâye · senin videondan · 8 soru',S0),
+story('OK1','Kayıp pasta','cake','Okuma 1 · çok kolay · 8 soru',S1),
+story('OK2','Tembel kedi Limon','cat','Okuma 2 · kolay · 8 soru',S2),
+story('OK3','Yanlış otobüs','bus','Okuma 3 · biraz daha zor · 8 soru',S3),
+{id:'SV1',key:'en-level-test-sv1',name:'Seviye testi',art:'level',info:'20 soru, yaklaşık 10 dakika',chunk:5,Q,K,
+rules:['Sorular giderek zorlaşıyor, sonlara doğru zorlanman normal.','Sözlük, çeviri ya da yardım kullanma.','Emin değilsen tahmin etme, <b>Bilmiyorum</b> seçeneğine dokun. Sonuç böyle daha doğru çıkar.','Her sorunun altına düşünceni yazabilirsin: neden o cevabı seçtin, nerede takıldın? Türkçe yaz.','Bitince doğru ve yanlışlarını göreceksin. Anlamadıklarını işaretle, hepsini tek mesajla WhatsApp\'tan gönder.']}
+];
+const $=i=>document.getElementById(i),NAV='en-nav',BOOK='en-notebook';
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-// a[i]: şıklı soruda 'A'-'D' ya da 'X' (bilmiyorum), yazmalı soruda {w:'...'} ya da 'X'
-// n: soruya yazılan düşünce, u: "anlamadım" işareti ve sorusu, f: test bitti
-let s={v:'intro',i:0,a:[],n:{},u:{},f:false},b={text:'',name:''};
-const BOOK='en-notebook',saveBook=()=>{try{localStorage.setItem(BOOK,JSON.stringify(b))}catch{}};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}};
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+// Her testin durumu ayrı saklanır. a[i]: 'A'-'D', 'X' (bilmiyorum) ya da yazmalı soruda {w}
+// n: soruya yazılan düşünce, u: "anlamadım" işareti ve sorusu, c: cevabı gösterilen sorular, f: test bitti
+const load=t=>{const o=read(t.key),ok=o&&['intro','test','done'].includes(o.v)&&Array.isArray(o.a)&&t.Q[o.i];return{v:'intro',i:0,a:[],n:{},u:{},c:{},...(ok?{f:o.v==='done',...o}:{f:false})}};
+let t=T[0],s=load(t),b={text:'',name:''},hub=true;
+const save=()=>write(t.key,s),nav=()=>write(NAV,{id:hub?'':t.id}),saveBook=()=>write(BOOK,b);
 const word=x=>x&&x.w?x.w.trim().toLowerCase().replace(/[\s-]+/g,'_'):'';
 const has=x=>typeof x==='string'||!!word(x);
+const right=(T,S,i)=>T.Q[i].o?S.a[i]===T.K[i][0]:word(S.a[i])===T.K[i][0];
+const say=(q,c)=>q.o?q.o['ABCD'.indexOf(c)]:c;
+const score=(T,S)=>T.Q.filter((q,i)=>right(T,S,i)).length;
 function code(){
-  const l=Q.map((q,i)=>q.o?s.a[i]:s.a[i]==='X'?'X':'Y').join('').match(/.{5}/g);
-  return[VER,...l,...Q.flatMap((q,i)=>q.o?[]:[word(s.a[i])||'x'])].join('-');
+  const l=t.Q.map((q,i)=>q.o?s.a[i]:s.a[i]==='X'?'X':'Y').join('').match(new RegExp(`.{1,${t.chunk}}`,'g'));
+  return[t.id,...l,...t.Q.flatMap((q,i)=>q.o?[]:[word(s.a[i])||'x'])].join('-');
 }
+const quiet=()=>{try{speechSynthesis.cancel()}catch{}};
 function show(focus){
-  for(const v of['intro','test','done'])$(v).hidden=s.v!==v;
-  if(s.v==='test')ask(focus);
-  if(s.v==='intro')home();
-  if(s.v==='done'){review();$('code').textContent=code();links()}
-  if(focus){scrollTo(0,0);if(s.v==='done')$('end').focus({preventScroll:true})}
+  const v=hub?'hub':s.v;quiet();
+  for(const x of['hub','intro','test','done'])$(x).hidden=x!==v;
+  ({hub:cards,intro,test:ask,done})[v](focus);
+  if(focus){scrollTo(0,0);const e={intro:'tname',done:'end'}[v];if(e)$(e).focus({preventScroll:true})}
 }
-function home(){
-  const n=s.a.filter(has).length;
-  $('hello').textContent=`Merhaba${b.name?' '+b.name:''}, İngilizcen hangi basamakta?`;
-  $('start').textContent=s.f?'Sonuçlarımı aç':n?'Teste devam et':'Teste başla';
-  $('status').hidden=!s.f&&!n;$('status').textContent=s.f?'Bu testi bitirdin. Sonuçların ve notların duruyor.':`${n} soruyu cevapladın, kaldığın yerden devam edebilirsin.`;
-  $('book').value=b.text;$('name').value=b.name;links();
+const hello=()=>{$('hello').textContent=`Merhaba${b.name?' '+b.name:''}, bugün hangisini çözelim?`};
+function cards(){
+  hello();$('book').value=b.text;$('name').value=b.name;links();
+  $('cards').innerHTML=T.map((x,i)=>{const o=load(x),n=o.a.filter(has).length;
+    return `<button data-i="${i}">${ART[x.art]}<b>${x.name}</b><span>${x.info}</span><em>${o.f?`✓ Bitti: ${score(x,o)} / ${x.Q.length} doğru`:n?`Devam et: ${n} / ${x.Q.length}`:'Başla'}</em></button>`}).join('');
 }
-const flat=t=>String(t||'').trim().replace(/\s*\n\s*/g,' / ');
+function intro(){
+  $('art').innerHTML=ART[t.art];$('tname').textContent=t.name;$('tinfo').textContent=t.info;
+  $('rules').innerHTML=t.rules.map(r=>`<li>${r}</li>`).join('');
+}
+function done(){
+  const n=score(t,s),all=t.Q.length;
+  $('end').textContent=!t.fun?'Bitti, eline sağlık!':n===all?'Harika, hepsi doğru!':n>=all*.6?'Çok iyi gidiyorsun!':'Eline sağlık, güzel başlangıç!';
+  review();$('sum').textContent=`${all} sorudan ${n} doğru. Hangilerini bildiğin aşağıda, açıklamalarıyla birlikte.`;
+  $('code').textContent=code();links();
+}
+const flat=x=>String(x||'').trim().replace(/\s*\n\s*/g,' / ');
 function message(){
-  const pick=o=>Q.map((q,i)=>i in o?`S${i+1}: ${flat(o[i])||'(sadece işaretledi)'}`:'').filter(Boolean);
+  const pick=o=>t.Q.map((q,i)=>i in o?`S${i+1}: ${flat(o[i])||'(sadece işaretledi)'}`:'').filter(Boolean);
   const th=pick(Object.fromEntries(Object.entries(s.n).filter(e=>flat(e[1])))),un=pick(s.u);
   return['İngilizce testi kodum: '+code(),...(th.length?['','Düşüncelerim:',...th]:[]),...(un.length?['','Anlamadıklarım:',...un]:[])].join('\n');
 }
@@ -191,7 +308,7 @@ function link(a,copy,text,label){
   copy.textContent=long?'Mesaj uzun: kopyala, WhatsApp\'a yapıştır':'Kopyala';
 }
 function links(){
-  if(s.v==='done')link($('wa'),$('copy'),message(),'WhatsApp ile gönder');
+  if(!hub){link($('wa'),$('copy'),message(),'WhatsApp ile gönder');return}
   const e=!b.text.trim();link($('bookwa'),$('bookcopy'),bookMessage(),'Defterimi WhatsApp ile gönder');
   if(e)$('bookwa').hidden=true;$('bookcopy').hidden=e;
 }
@@ -200,58 +317,69 @@ async function copy(btn,text){
   catch{btn.textContent='Kopyalanamadı, WhatsApp butonunu dene'}
 }
 function review(){
-  let n=0;
-  $('list').innerHTML=Q.map((q,i)=>{
-    const x=s.a[i],[k,why]=K[i],ok=q.o?x===k:word(x)===k,say=c=>q.o?q.o['ABCD'.indexOf(c)]:c;
-    if(ok)n++;
-    const mine=x==='X'?'':q.o?say(x):x.w.trim();
-    return `<li><small>Soru ${i+1}</small>${q.x?`<span lang="en">${esc(q.x)}</span>`:''}<h3 lang="en">${esc(q.q.replace('___','_____'))}</h3><span class="${ok?'ok':'no'}">${ok?'✓ Doğru: ':x==='X'?'? Bilmiyorum dedin':'✗ Yanlış: '}<span lang="en">${esc(mine)}</span></span>${ok?'':`<span>Doğru cevap: <b lang="en">${esc(say(k))}</b></span>`}<span>${esc(why)}</span>${flat(s.n[i])?`<p class="mine">Düşüncen: ${esc(flat(s.n[i]))}</p>`:''}<button class="ghost un" data-i="${i}" aria-pressed="${i in s.u}">${i in s.u?'? Anlamadım, işaretli':'Burayı anlamadım'}</button><textarea data-i="${i}" rows="2" aria-label="Soru ${i+1}: neyi anlamadın?" placeholder="Neyi anlamadın? Türkçe yaz (isteğe bağlı)" ${i in s.u?'':'hidden'}>${esc(s.u[i]||'')}</textarea></li>`}).join('');
-  $('sum').textContent=`20 sorudan ${n} doğru. Hangilerini bildiğin aşağıda, açıklamalarıyla birlikte.`;
+  $('list').innerHTML=t.Q.map((q,i)=>{
+    const x=s.a[i],[k,why]=t.K[i],ok=right(t,s,i),mine=x==='X'?'':q.o?say(q,x):x.w.trim(),first=q.x&&q.x!==t.Q[i-1]?.x;
+    return `<li><small>Soru ${i+1}</small>${first?`<span lang="en">${esc(q.x)}</span>`:''}<h3 lang="en">${esc(q.q.replace('___','_____'))}</h3><span class="${ok?'ok':'no'}">${ok?'✓ Doğru: ':x==='X'?'? Bilmiyorum dedin':'✗ Yanlış: '}<span lang="en">${esc(mine)}</span></span>${ok?'':`<span>Doğru cevap: <b lang="en">${esc(say(q,k))}</b></span>`}<span>${esc(why)}</span>${flat(s.n[i])?`<p class="mine">Düşüncen: ${esc(flat(s.n[i]))}</p>`:''}<button class="ghost un" data-i="${i}" aria-pressed="${i in s.u}">${i in s.u?'? Anlamadım, işaretli':'Burayı anlamadım'}</button><textarea data-i="${i}" rows="2" aria-label="Soru ${i+1}: neyi anlamadın?" placeholder="Neyi anlamadın? Türkçe yaz (isteğe bağlı)" ${i in s.u?'':'hidden'}>${esc(s.u[i]||'')}</textarea></li>`}).join('');
 }
 function ask(focus){
-  const q=Q[s.i];
-  $('num').textContent=`${s.i+1} / ${Q.length}`;$('bar').style.width=(s.i+1)/Q.length*100+'%';
+  const q=t.Q[s.i];
+  $('num').textContent=`${s.i+1} / ${t.Q.length}`;$('bar').style.width=(s.i+1)/t.Q.length*100+'%';
   $('text').hidden=!q.x;$('text').textContent=q.x||'';
+  $('aid').hidden=!q.v;$('words').open=false;$('hear').hidden=!window.speechSynthesis||!window.SpeechSynthesisUtterance;$('hear').textContent='Dinle';
+  $('words').querySelector('ul').innerHTML=(q.v||[]).map(([e,r])=>`<li><b lang="en">${esc(e)}</b>: ${esc(r)}</li>`).join('');
   $('hint').textContent=q.h;$('q').textContent=q.q.replace('___','_____');
   $('opts').innerHTML=(q.o?q.o.map((o,i)=>`<button lang="en" data-o="${'ABCD'[i]}">${esc(o)}</button>`).join(''):'<input id="word" lang="en" maxlength="30" aria-label="Cevabın" placeholder="Cevabını yaz" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next">')+'<button class="dk" data-o="X">Bilmiyorum</button>';
   if(!q.o)$('word').value=s.a[s.i]?.w||'';
   $('note').value=s.n[s.i]||'';
-  $('back').hidden=s.i===0;$('next').textContent=s.i===Q.length-1?'Testi bitir':'Sonraki';
+  $('back').hidden=s.i===0;
   mark();
   if(focus)$('q').focus({preventScroll:true});
 }
 function mark(){
-  document.querySelectorAll('#opts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===s.a[s.i]));
+  const q=t.Q[s.i],open=t.fun&&!!s.c[s.i];
+  document.querySelectorAll('#opts button').forEach(e=>{e.setAttribute('aria-pressed',e.dataset.o===s.a[s.i]);e.disabled=open});
   $('next').disabled=!has(s.a[s.i]);
+  $('next').textContent=t.fun&&!open?'Kontrol et':s.i===t.Q.length-1?'Testi bitir':'Sonraki';
+  $('fb').hidden=!open;
+  if(open){const ok=right(t,s,s.i);$('fb').innerHTML=`<b class="${ok?'ok':'no'}">${ok?'✓ Doğru!':`${s.a[s.i]==='X'?'Sorun değil.':'✗ Olmadı.'} Doğru cevap: <span lang="en">${esc(say(q,t.K[s.i][0]))}</span>`}</b>${esc(t.K[s.i][1])}`}
 }
 function go(){
   if($('next').disabled)return;
-  if(s.i<Q.length-1)s.i++;else{s.v='done';s.f=true}
+  if(t.fun&&!s.c[s.i]){s.c[s.i]=1;save();mark();$('fb').scrollIntoView({block:'center'});return}
+  if(s.i<t.Q.length-1)s.i++;else{s.v='done';s.f=true}
   save();show(true);
 }
-$('start').onclick=()=>{s.v=s.f?'done':'test';save();show(true)};
-$('home').onclick=()=>{s.v='intro';save();show(true)};
+const toHub=()=>{hub=true;nav();show(true)};
+$('cards').onclick=e=>{const c=e.target.closest('button');if(!c)return;t=T[+c.dataset.i];s=load(t);if(s.f)s.v='done';else if(s.a.some(has))s.v='test';hub=false;nav();show(true)};
+$('start').onclick=()=>{s.v='test';save();show(true)};
+for(const i of['leave','quit','home'])$(i).onclick=toHub;
+$('hear').onclick=()=>{
+  if(speechSynthesis.speaking){quiet();$('hear').textContent='Dinle';return}
+  const u=new SpeechSynthesisUtterance(t.Q[s.i].x);u.lang='en-GB';u.rate=.85;u.onend=u.onerror=()=>{$('hear').textContent='Dinle'};
+  $('hear').textContent='Durdur';speechSynthesis.speak(u);
+};
 $('note').oninput=e=>{s.n[s.i]=e.target.value;save()};
 $('book').oninput=e=>{b.text=e.target.value;saveBook();links()};
-$('name').oninput=e=>{b.name=e.target.value.trim();saveBook();$('hello').textContent=`Merhaba${b.name?' '+b.name:''}, İngilizcen hangi basamakta?`};
+$('name').oninput=e=>{b.name=e.target.value.trim();saveBook();hello()};
 $('bookcopy').onclick=e=>copy(e.target,bookMessage());
 $('list').onclick=e=>{
-  const t=e.target.closest('.un');if(!t)return;
-  const i=t.dataset.i,on=!(i in s.u),area=t.nextElementSibling;
+  const x=e.target.closest('.un');if(!x)return;
+  const i=x.dataset.i,on=!(i in s.u),area=x.nextElementSibling;
   // İşaret kalkınca yazılan silinmesin: metin kutuda durur, tekrar işaretlenirse geri gelir
   if(on)s.u[i]=area.value;else delete s.u[i];
-  t.setAttribute('aria-pressed',on);t.textContent=on?'? Anlamadım, işaretli':'Burayı anlamadım';area.hidden=!on;save();links();
+  x.setAttribute('aria-pressed',on);x.textContent=on?'? Anlamadım, işaretli':'Burayı anlamadım';area.hidden=!on;save();links();
 };
 $('list').oninput=e=>{s.u[e.target.dataset.i]=e.target.value;save();links()};
-$('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;s.a[s.i]=b.dataset.o;if($('word'))$('word').value='';save();mark()};
+$('opts').onclick=e=>{const x=e.target.closest('button');if(!x||x.disabled)return;s.a[s.i]=x.dataset.o;if($('word'))$('word').value='';save();mark()};
 $('opts').oninput=e=>{s.a[s.i]={w:e.target.value};save();mark()};
 $('opts').onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='word'){e.preventDefault();go()}};
 $('next').onclick=go;
 $('back').onclick=()=>{s.i--;save();show(true)};
 $('copy').onclick=e=>copy(e.target,message());
-// Eski sürümde başlanmış ya da bitmiş test de açılır (n, u, f alanları sonradan eklendi)
-try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&['intro','test','done'].includes(o.v)&&Array.isArray(o.a)&&Q[o.i])s={n:{},u:{},f:o.v==='done',...o}}catch{}
-try{const o=JSON.parse(localStorage.getItem(BOOK));if(o)b={text:String(o.text||''),name:String(o.name||'')}}catch{}
+const bk=read(BOOK);if(bk)b={text:String(bk.text||''),name:String(bk.name||'')};
+// Kaldığı yer. İlk sürümde tek test vardı: yarım kalan ya da biten seviye testi doğrudan açılır.
+const at=read(NAV),old=T.find(x=>x.id==='SV1'),cur=at?T.find(x=>x.id===at.id):load(old).v!=='intro'?old:null;
+if(cur){t=cur;s=load(t);hub=false}
 show(false);
 }
 </script></body></html>
