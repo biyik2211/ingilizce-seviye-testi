@@ -193,8 +193,8 @@ const VB1=[['near the sea','denize yakın'],['every morning','her sabah'],['get 
 const VB2=[['remote control','kumanda'],['channel','kanal'],['cook','pişirmek'],['wait','beklemek'],['because','çünkü']];
 const VD1=[['last Saturday','geçen cumartesi'],['beach','plaj'],['towel','havlu'],['took','aldı (take)'],['got on','bindi (get on)'],['slept','uyudu (sleep)'],['tired','yorgun'],['umbrella','şemsiye']];
 const VD2=[['woke up','uyandı (wake up)'],['snow','kar'],['mountain','dağ'],['wrong','yanlış'],['gave','verdi (give)'],['coat','mont, palto'],['laughed','güldü (laugh)'],['ate','yedi (eat)']];
-const F1='Welcome to the court in the forest! The judge is a big tiger. Mrs. Rabbit is in a pink dress, and she is very angry. Her husband, Mr. Lion, is in a black suit. "Mr. Lion, where were you last night?" asks the judge. "I was on a quiet evening walk," says the lion. "A walk?" says the rabbit. "Look at this video!"';
-const F2='In the video, the lion is dancing with a zebra in a purple skirt! "The music was very good!" says the zebra. The judge looks at the video again. "I can\'t believe it!" he says. "That zebra is my wife\'s sister!" "Wait!" says the lion. "It was only a salsa lesson!" "Silence!" says the tiger. There is no justice in this forest. There are only family problems!';
+const F1='Welcome to the court in the forest! The judge is a big tiger. Mrs. Rabbit is in a pink dress, and she is very angry. Her husband, Mr. Lion, is in a black suit. "Mr. Lion, where were you last night?" asks the judge. "I was on a quiet evening walk," says the lion. "A walk? Look at this video!" says the rabbit.';
+const F2='In the video, the lion is dancing with a zebra in a purple skirt! "The music was very good!" says the zebra. The judge looks at the video again. "I can\'t believe it!" he says. "That zebra is my wife\'s sister!" "Wait!" says the lion. "It was only a salsa lesson!" "Silence in the court!" says the tiger. There is no justice in this forest. There are only family problems!';
 const VF1=[['court','mahkeme'],['forest','orman'],['judge','hâkim'],['angry','kızgın'],['husband','koca, eş'],['suit','takım elbise'],['quiet','sakin, sessiz'],['walk','yürüyüş']];
 const VF2=[['skirt','etek'],['I can\'t believe it','inanamıyorum'],['wife','eş, karı'],['only','sadece'],['lesson','ders'],['silence','sessizlik'],['justice','adalet'],['family problems','aile meseleleri']];
 const S0=[
@@ -249,10 +249,10 @@ bus:svg('<path d="M0 46 18 14l10 16 9-13 27 29v4a14 14 0 0 1-14 14H14A14 14 0 0 
 const story=(id,name,art,info,qs)=>({id,key:'en-test-'+id.toLowerCase(),name,art,info,fun:true,chunk:4,Q:qs.map(q=>({...q,h:H})),K:qs.map(q=>[q.a,q.e]),
 rules:['Önce hikâyeyi oku, sonra soruyu cevapla. Her soruda hikâye ekranda kalır.','Bilmediğin kelime için <b>Kelime yardımı</b> butonuna, sesli duymak için <b>Dinle</b> butonuna dokun.','Cevabının doğru olup olmadığını hemen göreceksin. Acele yok, keyfini çıkar.']});
 const T=[
-{...story('OK4','The Forest Court','court','Hikâye · kolay · 8 soru',S0),img:'img/forest-intro.jpg',pics:[1,2,3,4,5,6,7,8].map(n=>`img/forest-${n}.jpg`)},
-story('OK1','The Missing Cake','cake','Hikâye · çok kolay · 8 soru',S1),
-story('OK2','Limon the Lazy Cat','cat','Hikâye · kolay · 8 soru',S2),
-story('OK3','The Wrong Bus','bus','Hikâye · biraz daha zor · 8 soru',S3),
+{...story('OK4','The Forest Court','court','Hikâye · 8 soru',S0),img:'img/forest-intro.jpg',pics:[1,2,3,4,5,6,7,8].map(n=>`img/forest-${n}.jpg`)},
+story('OK1','The Missing Cake','cake','Hikâye · 8 soru',S1),
+story('OK2','Limon the Lazy Cat','cat','Hikâye · 8 soru',S2),
+story('OK3','The Wrong Bus','bus','Hikâye · 8 soru',S3),
 {id:'SV1',key:'en-level-test-sv1',name:'Level Test',art:'level',info:'20 soru, yaklaşık 10 dakika',chunk:5,Q,K,
 rules:['Sorular giderek zorlaşıyor, sonlara doğru zorlanman normal.','Sözlük, çeviri ya da yardım kullanma.','Emin değilsen tahmin etme, <b>Bilmiyorum</b> seçeneğine dokun. Sonuç böyle daha doğru çıkar.','Her sorunun altına düşünceni yazabilirsin: neden o cevabı seçtin, nerede takıldın? Türkçe yaz.','Bitince doğru ve yanlışlarını göreceksin. Anlamadıklarını işaretle, hepsini tek mesajla WhatsApp\'tan gönder.']}
 ];
@@ -273,7 +273,8 @@ function code(){
   const l=t.Q.map((q,i)=>q.o?s.a[i]:s.a[i]==='X'?'X':'Y').join('').match(new RegExp(`.{1,${t.chunk}}`,'g'));
   return[t.id,...l,...t.Q.flatMap((q,i)=>q.o?[]:[word(s.a[i])||'x'])].join('-');
 }
-const quiet=()=>{try{speechSynthesis.cancel()}catch{}};
+const au=new Audio();au.preload='none';
+const quiet=()=>{au.pause();if(au.currentTime)au.currentTime=0};
 function show(focus){
   const v=hub?'hub':s.v;quiet();
   for(const x of['hub','intro','test','done'])$(x).hidden=x!==v;
@@ -327,7 +328,7 @@ function ask(focus){
   const q=t.Q[s.i];
   $('num').textContent=`${s.i+1} / ${t.Q.length}`;$('bar').style.width=(s.i+1)/t.Q.length*100+'%';
   $('text').hidden=!q.x;$('text').textContent=q.x||'';
-  $('aid').hidden=!q.v;$('words').open=false;$('hear').hidden=!window.speechSynthesis||!window.SpeechSynthesisUtterance;$('hear').textContent='Dinle';
+  $('aid').hidden=!q.v;$('words').open=false;$('hear').textContent='Dinle';
   $('words').querySelector('ul').innerHTML=(q.v||[]).map(([e,r])=>`<li><b lang="en">${esc(e)}</b>: ${esc(r)}</li>`).join('');
   $('hint').textContent=q.h;$('q').textContent=q.q.replace('___','_____');
   $('opts').innerHTML=(q.o?q.o.map((o,i)=>`<button lang="en" data-o="${'ABCD'[i]}">${esc(o)}</button>`).join(''):'<input id="word" lang="en" maxlength="30" aria-label="Cevabın" placeholder="Cevabını yaz" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next">')+'<button class="dk" data-o="X">Bilmiyorum</button>';
@@ -356,10 +357,15 @@ $('cards').onclick=e=>{const c=e.target.closest('button');if(!c)return;t=T[+c.da
 $('start').onclick=()=>{s.v='test';save();show(true)};
 for(const i of['leave','quit','home'])$(i).onclick=toHub;
 $('hear').onclick=()=>{
-  if(speechSynthesis.speaking){quiet();$('hear').textContent='Dinle';return}
-  const u=new SpeechSynthesisUtterance(t.Q[s.i].x);u.lang='en-GB';u.rate=.85;u.onend=u.onerror=()=>{$('hear').textContent='Dinle'};
-  $('hear').textContent='Durdur';speechSynthesis.speak(u);
+  if(!au.paused){au.pause();return}
+  // audio/<hikâye>-a.mp3 ilk paragraf, -b.mp3 ikinci paragraf
+  const f=`audio/${t.art==='court'?'forest':t.art}-${s.i<4?'a':'b'}.mp3`;
+  if(au.getAttribute('src')!==f)au.src=f;
+  au.play().catch(e=>{if(e.name!=='AbortError')$('hear').textContent='Ses açılamadı, tekrar dene'});
 };
+au.onplay=()=>{$('hear').textContent='Duraklat'};
+au.onpause=()=>{$('hear').textContent=au.ended||!au.currentTime?'Dinle':'Devam et'};
+au.onended=()=>{$('hear').textContent='Tekrar dinle'};
 $('note').oninput=e=>{s.n[s.i]=e.target.value;save()};
 $('book').oninput=e=>{b.text=e.target.value;saveBook();links()};
 $('name').oninput=e=>{b.name=e.target.value.trim();saveBook();hello()};
