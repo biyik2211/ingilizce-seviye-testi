@@ -41,6 +41,12 @@ button,.go{min-height:52px;border-radius:14px;border:0;padding:12px 20px;font-we
 #opts{display:grid;gap:10px}
 #opts button{text-align:left;background:none;border:2px solid var(--line);width:100%}
 #opts button[aria-pressed=true]{border-color:var(--blue);background:var(--pick);box-shadow:inset 0 0 0 1px var(--blue)}
+#opts.tf{grid-template-columns:1fr 1fr}#opts.tf button{text-align:center;font-weight:700}#opts.tf .dk{grid-column:1/-1;font-weight:inherit}
+#opts.multi button:not(.dk){display:flex;gap:12px;align-items:center}#opts.multi button:not(.dk)::before{content:"";flex:none;width:24px;height:24px;border:2px solid var(--soft);border-radius:7px;text-align:center;line-height:20px;font-weight:700}
+#opts.multi button[aria-pressed=true]::before{content:"✓";background:var(--blue);border-color:var(--blue);color:#fff}
+.match{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:52px;-webkit-user-select:none;user-select:none}.match>div{display:grid;gap:10px;grid-auto-rows:1fr}
+.match svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.match path{fill:none;stroke:var(--blue);stroke-width:4;stroke-linecap:round}.match path.bad{stroke:var(--soft);stroke-dasharray:3 9}
+#opts .match button{touch-action:none;-webkit-touch-callout:none;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:10px 12px;min-width:0;overflow-wrap:anywhere;line-height:1.25}#opts .match .tied{border-color:var(--blue)}.match small{flex:none;font-weight:700;color:var(--blue)}
 #opts .dk{border-style:dashed;color:var(--soft)}
 #word{width:100%;min-height:56px;border:2px solid var(--line);border-radius:14px;background:none;padding:10px 16px;font-size:20px}
 .foot{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line)}
@@ -75,7 +81,7 @@ label{display:block;font-weight:600;margin:22px 0 6px}
 .lvl{font-style:normal;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;line-height:1.5}
 .lvl>i{display:flex;gap:3px;flex:none}.lvl>i>i{width:14px;height:8px;border-radius:3px;box-shadow:inset 0 0 0 1.500px var(--soft)}.lvl>i>i.on{background:var(--sun);box-shadow:none}
 #tinfo .lvl{margin-top:8px;font-size:17px}#tinfo .lvl>i>i{width:22px;height:11px;box-shadow:inset 0 0 0 1.500px #fff}#tinfo .lvl>i>i.on{box-shadow:none}
-#lvls{flex-wrap:nowrap;gap:6px}#lvls button{flex:1 1 auto;padding:6px 4px;white-space:nowrap}#lvls small{font-size:13px;opacity:.75}#lvlinfo{margin:8px 0 12px}
+#kinds{flex-wrap:nowrap;gap:6px;margin-bottom:8px}#kinds button{flex:1 1 auto;padding:6px 4px;white-space:nowrap}#lvls{flex-wrap:nowrap;gap:6px}#lvls button{flex:1 1 auto;padding:6px 4px;white-space:nowrap}#lvls small{font-size:13px;opacity:.75}#lvlinfo{margin:8px 0 12px}
 .cards b{font-size:18px;line-height:1.2}
 .cards span{font-weight:400;font-size:15px;line-height:1.35}
 .cards em{font-style:normal;font-size:15px;line-height:1.35;color:var(--act)}
@@ -241,7 +247,7 @@ label{display:block;font-weight:600;margin:22px 0 6px}
 <button id="menu" aria-label="Menü"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><i id="bduo" hidden></i></button>
 </div><p id="sync" class="in" role="status" hidden></p></div>
 <main id="pager">
-<section class="pane" id="ptest"><div class="in"><details id="place"><summary><b>Seviyeni ölç</b><span id="plinfo"></span></summary><div class="cards" id="lcards"></div></details><h2>Bugün hangisini çözelim?</h2><div class="chips" id="lvls" role="group" aria-label="Seviye"></div><p class="soft" id="lvlinfo"></p>
+<section class="pane" id="ptest"><div class="in"><details id="place"><summary><b>Seviyeni ölç</b><span id="plinfo"></span></summary><div class="cards" id="lcards"></div></details><h2>Bugün hangisini çözelim?</h2><div class="chips" id="kinds" role="group" aria-label="Test türü"></div><div class="chips" id="lvls" role="group" aria-label="Seviye"></div><p class="soft" id="lvlinfo"></p>
 <div id="claim" hidden><b>Bu telefonda daha önce çözülmüş testler var. Senin mi?</b><div class="row"><button class="go" id="claimyes">Evet, profilime ekle</button><button class="ghost" id="claimno">Hayır, benim değil</button></div></div>
 <div id="cards" class="cards"></div></div></section>
 <section class="pane" id="pch" hidden><div class="in"><h2>Challenge</h2><div class="vs blue" id="vs"></div><div id="chcards" class="cards"></div></div></section>
@@ -720,6 +726,7 @@ noise:svg('<rect x="14" y="6" width="36" height="52" rx="5" fill="#fff" stroke="
 phone:svg('<rect x="19" y="6" width="26" height="50" rx="6" fill="#111a3a"/><rect x="22" y="12" width="20" height="36" rx="2" fill="#8fd0f2"/><path d="M29 40V25l9-2v14" fill="none" stroke="#1f3fc4" stroke-width="3"/><circle cx="27" cy="40" r="3" fill="#1f3fc4"/><circle cx="36" cy="37" r="3" fill="#1f3fc4"/><path d="M8 24v16M13 28v8M56 24v16M51 28v8" stroke="#ffc933" stroke-width="4" stroke-linecap="round"/>'),
 room:svg('<path d="M16 8h32v50H16z" fill="#7a4528"/><path d="M21 13h22v14H21z" fill="#ffc933"/><path d="M27 17v7M24 19l3-2M33 17h4l-2 3q3 0 2 3-2 2-4 0" fill="none" stroke="#111a3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 32h22v20H21z" fill="#94593a"/><circle cx="42" cy="36" r="3" fill="#ffc933"/><path d="M8 58h48" stroke="#1f3fc4" stroke-width="4" stroke-linecap="round"/>'),
 lunch:svg('<path d="M8 40h48v6a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6z" fill="#f0b562"/><path d="M6 36q6 6 13 0t13 0 13 0 13 0v5H6z" fill="#2f9e6b"/><path d="M8 32h48v4H8z" fill="#e87a1d"/><path d="M8 31Q8 14 32 14t24 17z" fill="#f0b562"/><path d="M42 8q12-4 14 8-8 4-14-8z" fill="#d63a63"/><path d="M42 8l-4-4" stroke="#2f9e6b" stroke-width="3" stroke-linecap="round"/>'),
+sheet:svg('<rect x="10" y="6" width="44" height="52" rx="6" fill="#1f3fc4"/><path d="M29 20h17M29 32h17M29 44h17" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M16 20l3 3 5-6M16 32l3 3 5-6M16 44l3 3 5-6" fill="none" stroke="#ffc933" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>'),
 steps:svg('<path d="M8 54h14V42h14V30h14V18h8" fill="none" stroke="#1f3fc4" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 34V12l14 6-14 6" fill="#ffc933" stroke="#1f3fc4" stroke-width="3" stroke-linejoin="round"/>'),
 words:svg('<path d="M8 12h30v24H22l-8 8v-8H8z" fill="#1f3fc4"/><path d="M28 28h28v22h-6v8l-8-8H28z" fill="#ffc933"/><path d="M17 31l6-14 6 14M19.500 26h7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 34v11h5a3 3 0 0 0 0-6h-5 4a2.500 2.500 0 0 0 0-5z" fill="none" stroke="#111a3a" stroke-width="2.500" stroke-linejoin="round"/>'),
 past:svg('<circle cx="34" cy="33" r="21" fill="#fff" stroke="#1f3fc4" stroke-width="5"/><path d="M34 20v13l-9 6" fill="none" stroke="#111a3a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 26l9 10 9-10z" fill="#ffc933"/>'),
@@ -740,6 +747,105 @@ rules:['10 kısa soru. Cevabının doğru olup olmadığını hemen göreceksin,
 // ch: süreli ve puanlı, sadece profille görünür. lv: canlı oynanır, sonucu normal test gibi saklanır.
 const duel=(n,qs,lv)=>({id:(lv?'LV':'CH')+n,key:`en-test-${lv?'lv':'ch'}${n}`,name:`${lv?'Live ':''}Challenge ${n}`,art:lv?'live':'cup',info:lv?'Canlı oynandı, sonucu gör':'10 soru, her soru 30 saniye',ch:true,lv,lim:lv?20000:30000,chunk:5,Q:qs,K:qs.map(q=>[q.a,q.e]),
 rules:['İkiniz de aynı 10 soruyu çözersiniz, istediğiniz saatte.','Her soru için 30 saniyen var. Doğru cevap 10 puan, hızlı doğruya en fazla 5 puan ek.','Bir şıkka dokunduğun an cevabın verilmiş olur, geri dönüş yok.','Başlayınca ara verme: çıksan bile açık sorunun süresi işler.','Karşılaştırma ikiniz de bitirince açılır.']});
+// Düz testler: her testte 10 soru, sırayla seçmeli (c), yazmalı (w), doğru-yanlış (f), çok seçmeli (m), eşleştirme (p) ve bir tur daha.
+// p: çiftler doğru sırada yazılır, son metin her çiftin sağ sütunda kaçıncı satırda duracağını söyler.
+const qc=(q,o,a,e)=>({q,o,a,e,h:q.includes('___')?C:'Doğru cevabı seç.'}),
+qw=(h,q,a,e,alt=[])=>({q,a,e,alt,h}),
+qf=(q,a,e,x)=>({q,o:['True','False'],a:a?'A':'B',e,tf:true,h:x?'Metne göre cümle doğru mu, yanlış mı?':'Cümle doğru mu, yanlış mı?',...(x?{x}:{})}),
+qm=(q,o,a,e)=>({q,o,a,e,multi:true,h:'Birden fazla doğru cevap var. Hepsini seç.'}),
+qp=(q,p,a,e)=>({q,a,e,m:[p.map(x=>x[0]),p.map((_,i)=>p[a.indexOf(i+1)][1])],h:'Eşleştir: soldan sağa parmağınla çizgi çek ya da sırayla ikisine dokun.'});
+const ST=[
+['Warm Up',[
+qc('What is the opposite of "hot"?',['old','big','cold','new'],'C','Hot sıcak, cold soğuk demektir. Warm ılık, cool serin: ikisi ortada kalır.'),
+qw('"Elma" kelimesini İngilizce yaz.','I eat an ___ every day.','apple','Elma: apple. Sesli harfle başladığı için önüne "a" değil "an" gelir: an apple.'),
+qf('You wear gloves on your feet.',false,'Gloves eldivendir, ellere giyilir. Ayağa giyilen: socks (çorap) ve shoes (ayakkabı).'),
+qm('Which words are days of the week?',['Mother','Monday','Friday','March','Sunday'],'BCE','Monday pazartesi, Friday cuma, Sunday pazar. March mart ayıdır. Gün ve ay adları hep büyük harfle başlar.'),
+qp('Match the animal and its place.',[['fish','sea'],['bird','sky'],['cow','farm'],['camel','desert']],'3142','Fish denizde (sea), bird gökyüzünde (sky), cow çiftlikte (farm), camel çölde (desert). Desert çöl, dessert (iki s) tatlıdır.'),
+qc('My brother and I ___ students.',['am','is','be','are'],'D','"My brother and I" biz demektir, yani we. We ile are kullanılır. I tek başınayken am olur.'),
+qw('Parantezdeki kelimenin çoğulunu yaz.','She has two ___ (child).','children','Child düzensizdir, çoğulu children olur, childs denmez. Benzerleri: man, men ve foot, feet.'),
+qf('Tom is at home now.',true,'"He is in the kitchen" diyor. Mutfak evin içinde: "his house" ve "in the kitchen" bunu gösteriyor.','Tom is in his house. He is in the kitchen. He is making tea for his sister.'),
+qm('Which sentences are correct?',['She is happy.','They are here.','He have a car.','We like tea.','I is tired.'],'ABD','He ile has gelir: He has a car. I ile am gelir: I am tired. Diğer üç cümle doğru.'),
+qp('Match the question and the answer.',[['How are you?',"I'm fine."],['What is your name?',"I'm Ela."],['Where are you from?','Turkey.'],['How old are you?',"I'm 25."]],'2431','How are you: nasılsın. How old are you: kaç yaşındasın. Yaş söylerken have değil am kullanılır: I am 25.')]],
+['Daily Life',[
+qc('I ___ my teeth every morning.',['wash','brush','clean up','do'],'B','Diş için brush (fırçalamak) kullanılır: brush my teeth. Yüz ve el için wash: wash my face.'),
+qw('Parantezdeki kelimeyi doğru biçimde yaz.','My sister ___ (watch) TV in the evening.','watches','He, she, it ile geniş zamanda fiile -s gelir. Ch, sh, s, x, o ile bitenlere -es gelir: watches, goes.'),
+qf('"Never" is the opposite of "always".',true,'Always her zaman, never hiçbir zaman demektir. Never cümleyi zaten olumsuz yapar, yanına not gelmez: I never eat meat.'),
+qm('Which of these can you drink?',['milk','bread','cheese','juice','water'],'ADE','Milk süt, juice meyve suyu, water su. Bread ekmek, cheese peynirdir.'),
+qp('Match the words.',[['have','breakfast'],['wake','up'],['go','to bed'],['take','a shower']],'2413','Have breakfast kahvaltı yapmak, wake up uyanmak, go to bed yatmak, take a shower duş almak. Bunlar kalıp olarak ezberlenir.'),
+qc('She ___ like coffee.',["don't","isn't","doesn't",'not'],'C',"He, she, it ile olumsuz doesn't olur ve fiil yalın kalır: doesn't like. Fiile ayrıca -s gelmez."),
+qw('Boşluğa tek kelime yaz.','The class starts ___ nine o\'clock.','at','Saatlerden önce at gelir: at nine. Günlerde on, aylarda in: on Monday, in May.'),
+qf('Lisa works on Saturdays.',false,'"From Monday to Friday" pazartesiden cumaya demektir. Cumartesi çalışmıyor, annesini ziyaret ediyor.','Lisa works in a shop from Monday to Friday. On Saturdays she visits her mother.'),
+qm('Which are family members?',['kitchen','aunt','cousin','nephew','neighbour'],'BCD','Aunt teyze ya da hala, cousin kuzen, nephew erkek yeğen. Neighbour komşu, kitchen mutfaktır.'),
+qp('Match the opposites.',[['early','late'],['open','closed'],['clean','dirty'],['easy','difficult']],'3412','Early erken, late geç. Open açık, closed kapalı. Clean temiz, dirty kirli. Easy kolay, difficult zor.')]],
+['Food and Home',[
+qc('There isn\'t ___ milk in the fridge.',['some','any','many','a'],'B','Olumsuz cümlede ve soruda çoğunlukla any gelir. Olumluda some: There is some milk. İkramda soru da some alır: Would you like some tea?'),
+qw('"Bıçak" kelimesini İngilizce yaz.','I need a ___ to cut the bread.','knife','Bıçak: knife. Baştaki k okunmaz: nayf. Çoğulu knives olur.'),
+qf('People usually sleep in a bedroom.',true,'Bedroom yatak odası, bathroom banyodur. Usually genellikle demektir.'),
+qm('Which words can follow "How many"?',['eggs','water','apples','money','chairs'],'ACE','How many sayılabilen çoğullarla gelir: eggs, apples, chairs. Water ve money sayılmaz, how much ister.'),
+qp('Match the container and the food.',[['a bottle of','water'],['a slice of','cake'],['a bar of','chocolate'],['a bowl of','soup']],'4132','Bottle şişe, slice dilim, bar kalıp, bowl kâse demektir. Sayılmayan şeyler böyle sayılır: two bottles of water.'),
+qc('The keys are ___ the table and the wall.',['between','under','next','into'],'A','İki şeyin arasında: between ... and. Next tek başına olmaz, next to denir.'),
+qw('Parantezdeki kelimeyi doğru biçimde yaz.','This soup is ___ (good) than my soup.','better','Good düzensizdir: good, better, the best. Gooder ya da more good denmez.'),
+qf('The recipe needs three eggs.',false,'Tarifte iki yumurta var: "two eggs". Üç kaşık şeker için söylenmiş.','For this cake you need two eggs, three spoons of sugar and a cup of milk.'),
+qm('Which sentences are correct?',['There are a table.','There are two chairs.','There is five plates.','There is some rice.','Is there a lamp?'],'BDE','Tekil ve sayılmayanla there is, çoğulla there are: There is a table. There are five plates.'),
+qp('Match the thing and the room.',[['oven','kitchen'],['pillow','bedroom'],['shower','bathroom'],['sofa','living room']],'3241','Oven fırın, pillow yastık, shower duş, sofa kanepe demektir.')]],
+['Town and Travel',[
+qc('Excuse me, how do I ___ to the station?',['go to','arrive','get','reach at'],'C','Yol sorarken kalıp get to: How do I get to the station? Arrive ile at gelir, reach ise edat almaz.'),
+qw('"Bilet" kelimesini İngilizce yaz.','I would like a ___ to London, please.','ticket','Bilet: ticket. Gidiş dönüş bilet: return ticket, tek yön: single ya da one-way ticket.'),
+qf('A pharmacy sells medicine.',true,'Pharmacy eczanedir, medicine ilaç demektir. İngiltere\'de eczaneye chemist\'s de denir.'),
+qm('Which of these have wheels?',['bicycle','boat','taxi','lorry','ferry'],'ACD','Wheel tekerlek. Bicycle bisiklet, taxi taksi, lorry kamyon. Boat tekne, ferry feribottur, suda gider.'),
+qp('Match the place and what you do there.',[['library','borrow books'],['bakery','buy bread'],['airport','catch a plane'],['bank','get money']],'2143','Library kütüphanedir, kitapçı değil. Kitapçı bookshop olur. Catch a plane uçağa yetişip binmek demektir.'),
+qc('This is the ___ street in the city.',['busy','busier','more busy','busiest'],'D','"En" anlamında the ve -est gelir. Y ile biten kısa sıfatta y, i olur: busy, busier, the busiest.'),
+qw('Parantezdeki kelimeyi doğru biçimde yaz.','Look! The bus ___ (come).','is_coming','Look! şu anda olanı gösterir, am, is, are ve -ing gelir. Come sonundaki e düşer: coming.',["'s_coming"]),
+qf('The museum is closed on Tuesday.',false,'Her gün açık, "except Monday" pazartesi hariç demektir. Yani salı günü açık.','The city museum is open every day except Monday. It closes at five.'),
+qm('Which directions are correct?',['Turn to right side go.','Go the left.','Turn left.','Go straight on.','Cross the road.'],'CDE','Turn left sola dön, go straight on düz devam et, cross the road karşıya geç. Turn left ve turn right arasına the girmez.'),
+qp('Match the words.',[['book','a room'],['pack','a suitcase'],['miss','the train'],['take','a photo']],'4312','Book a room oda ayırtmak, pack a suitcase bavul hazırlamak, miss the train treni kaçırmak, take a photo fotoğraf çekmek.')]],
+['Past and Plans',[
+qc('What ___ you do last weekend?',['do','were','did','have'],'C','Geçmiş zamanda soru did ile kurulur ve fiil yalın kalır: What did you do?'),
+qw('Parantezdeki kelimeyi doğru biçimde yaz.','I ___ (buy) this jacket two days ago.','bought','Two days ago geçmişi gösterir. Buy düzensizdir: bought. Brought ise bring (getirmek) fiilinin geçmişidir.'),
+qf('"I\'m going to call her" is about the future.',true,'Be going to planladığımız gelecek için kullanılır: Onu arayacağım. Go fiilinin gitmek anlamıyla ilgisi yoktur.'),
+qm('Which are past forms?',['took','slept','bring','think','wrote'],'ABE','Took: take, slept: sleep, wrote: write. Bring ve think yalın haldir; geçmişleri brought ve thought.'),
+qp('Match the verb and its past form.',[['catch','caught'],['teach','taught'],['find','found'],['fall','fell']],'4213','Catch, caught ve teach, taught benzer okunur. Fall, fell düşmek demektir; feel (hissetmek) ise felt olur.'),
+qc('I was cooking when the phone ___.',['rings','was ringing','rang','has rung'],'C','Süren iş was cooking, araya giren kısa iş geçmiş zaman: rang. When burada kısa işin önüne gelir.'),
+qw('Boşluğa tek kelime yaz.','She moved to Izmir three years ___.','ago','Ago önce demektir ve sürenin arkasına gelir: three years ago. Before ise önceki bir olayla kullanılır.'),
+qf('They went to the beach.',false,'"Because of the rain" yağmur yüzünden, "stayed in the hotel" otelde kaldılar. Plan plajdı ama gitmediler.','They wanted to go to the beach, but because of the rain they stayed in the hotel and played cards.'),
+qm('Which time words need the past simple?',['tomorrow','yesterday','last year','right now','in 2010'],'BCE','Yesterday, last year ve in 2010 bitmiş zamandır. Tomorrow gelecek, right now şu andır.'),
+qp('Match the two halves.',[['I was tired, so','I went to bed.'],['I was hungry, but','the fridge was empty.'],['I stayed home because','I was ill.'],['I will call you when','I arrive.']],'3142','So bu yüzden, but ama, because çünkü demektir. When cümlesinde gelecek anlatılsa da will kullanılmaz: when I arrive.')]],
+['Work and Health',[
+qc('You ___ see a doctor. You look terrible.',['should','would','shouldn\'t','are'],'A','Should tavsiye verir: doktora gitmelisin. Zorunluluk daha güçlüdür: must ya da have to.'),
+qw('Parantezdeki kelimeyi doğru biçimde yaz.','I have never ___ (be) to a hospital.','been','Have ile fiilin üçüncü hali gelir: be, was, been. Been to gidip dönmek, gone to gidip hâlâ orada olmak demektir.'),
+qf('If you have a toothache, you should see a dentist.',true,'Toothache diş ağrısı, dentist diş hekimidir. Benzerleri: headache baş ağrısı, stomachache karın ağrısı.'),
+qm('Which words describe a person\'s character?',['reliable','patient','narrow','generous','wooden'],'ABD','Reliable güvenilir, patient sabırlı, generous cömert. Narrow dar demektir. Patient isim olunca hasta anlamına gelir.'),
+qp('Match the job and the place.',[['chef','restaurant'],['judge','court'],['surgeon','hospital'],['lecturer','university']],'2431','Chef aşçı, judge yargıç, surgeon cerrah, lecturer öğretim görevlisidir. Chef patron demek değildir, patron: boss.'),
+qc('She has worked here ___ 2019.',['for','since','from','during'],'B','Başlangıç noktasıyla since: since 2019. Süreyle for: for five years.'),
+qw('Boşluğa tek kelime yaz.','I\'m looking ___ my glasses. I can\'t find them.','for','Look for aramak, look at bakmak, look after bakımını üstlenmek demektir.'),
+qf('Deniz still smokes.',false,'"Gave up" bıraktı demektir: give up smoking. Bir yıldır içmiyor.','Deniz gave up smoking a year ago. Now he runs every morning and feels much better.'),
+qm('Which sentences are correct?',['I have just finished.','I have seen him yesterday.','He has went out.','Have you ever been late?','She has gone home.'],'ADE','Yesterday bitmiş zamandır, have ile olmaz: I saw him yesterday. Go: went, gone. Has ile gone gelir.'),
+qp('Match the phrasal verb and its meaning.',[['give up','stop doing'],['put on','start wearing'],['find out','learn'],['turn down','refuse']],'3412','Give up bırakmak, put on giymek, find out öğrenmek, turn down geri çevirmek. Turn down ayrıca sesi kısmak demektir.')]],
+['Word Traps',[
+qc('If I ___ more time, I would learn Spanish.',['have','would have','had','will have'],'C','Hayali durumda if tarafına geçmiş zaman gelir: if I had. Would öteki tarafa gider, if yanına gelmez.'),
+qw('Boşluğa tek kelime yaz: "başarmak".','She managed ___ open the old door.','to','Manage to do: bir şeyi yapmayı başarmak. Succeed ise in ve -ing ister: succeeded in opening.'),
+qf('"Actually" means "in fact".',true,'Actually aslında demektir. Şu anda: at the moment ya da currently. Türkçedeki "aktüel" yanıltır.'),
+qm('Which verbs are followed by -ing?',['decide','enjoy','want','avoid','finish'],'BDE','Enjoy, avoid, finish sonrasında -ing gelir. Decide ve want ise to ister: decide to go.'),
+qp('Match the word and its meaning.',[['borrow','take for a while'],['lend','give for a while'],['steal','take without asking'],['return','give back']],'3142','Borrow ödünç almak, lend ödünç vermek. "Can you borrow me" yanlıştır, "Can you lend me" denir.'),
+qc('The bridge ___ in 1973.',['built','was built','has built','is building'],'B','Köprü kendini yapmaz, yapılır: be ve üçüncü hal. Geçmişte: was built.'),
+qw('Parantezdeki kelimeyi doğru biçimde yaz.','I\'m not used to ___ (get) up early.','getting','Be used to alışkın olmak demektir ve -ing ister. Used to do ise eskiden yapardım demektir.'),
+qf('The speaker finally bought the phone.',false,'"Ended up buying" sonunda aldı demektir ama aldığı şey tablet. Telefon fazla pahalıydı.','I went out to buy a new phone, but it was far too expensive, so I ended up buying a tablet instead.'),
+qm('Which pairs sound the same?',['their / there','right / write','weather / whether','quite / quiet','lose / loose'],'ABC','Their/there, right/write ve weather/whether aynı okunur. Quite kwayt, quiet kwayıt; lose luuz, loose luus okunur.'),
+qp('Match the two halves.',[['Unless you hurry,','you will miss it.'],['Although it was cold,','we went swimming.'],['If I were you,','I would say sorry.'],['As soon as she left,','it started raining.']],'4213','Unless -mezse, although -e rağmen, as soon as -er -mez demektir. Although cümlesine ayrıca but eklenmez.')]],
+['Final Boss',[
+qc('By the time we arrived, the film ___.',['started','has started','had started','was started'],'C','Geçmişteki iki işten önce olanı had ve üçüncü hal ile anlatılır: Biz vardığımızda başlamıştı.'),
+qw('Parantezdeki kelimeyi doğru biçimde yaz.','I regret ___ (tell) him my secret.','telling','Regret doing: yaptığına pişman olmak. Regret to say ise resmi dilde "üzülerek bildiririm" demektir.',['having_told']),
+qf('If something "costs an arm and a leg", it is very cheap.',false,'Cost an arm and a leg çok pahalı olmak demektir: bir servet tutmak.'),
+qm('Which words mean almost the same as "important"?',['trivial','crucial','essential','vital','minor'],'BCD','Crucial, essential ve vital çok önemli demektir. Trivial önemsiz, minor küçük ya da önemsizdir.'),
+qp('Match the idiom and its meaning.',[['a piece of cake','very easy'],['once in a blue moon','very rarely'],['under the weather','slightly ill'],['on the same page','in agreement']],'3421','A piece of cake çocuk oyuncağı, once in a blue moon kırk yılda bir, under the weather keyifsiz, on the same page aynı fikirde demektir.'),
+qc('I wish I ___ so much at the party last night.',["didn't eat","wouldn't eat","haven't eaten","hadn't eaten"],'D',"Geçmişe pişmanlıkta wish sonrası had ve üçüncü hal: hadn't eaten. Şimdiki durum için geçmiş zaman: I wish I had a car."),
+qw('Boşluğa tek kelime yaz.','I\'m looking forward ___ meeting you.','to','Look forward to iple çekmek demektir. Buradaki to bir edattır, o yüzden sonra -ing gelir: to meeting.'),
+qf('The writer thinks the plan will probably fail.',true,'"Highly unlikely" çok düşük ihtimal demektir. İşe yaraması zor diyor, yani başarısız olacağını düşünüyor.','The plan looks good on paper. In practice, however, it is highly unlikely to work.'),
+qm('Which sentences are correct?',['Not only is he rich, but he is also kind.','I suggest to go now.','She made me laugh.','She let me to leave.','He denied stealing it.'],'ACE','Suggest sonrası -ing gelir: suggest going. Let ve make sonrası to gelmez: let me leave, made me laugh.'),
+qp('Match the formal and the everyday word.',[['purchase','buy'],['assist','help'],['commence','start'],['obtain','get']],'2413','Soldakiler resmi yazılarda, sağdakiler günlük konuşmada kullanılır. Arkadaşına "commence" demek garip kaçar.')]]
+];
+const std=([name,qs],n)=>({id:'ST'+(n+1),key:'en-test-st'+(n+1),name,art:'sheet',info:'Karışık sorular · 10 soru',fun:true,std:true,chunk:10,Q:qs,K:qs.map(q=>[q.a,q.e,q.alt]),
+rules:['Hikâye yok, 10 kısa soru var: seçmeli, yazmalı, doğru-yanlış, çok seçmeli ve eşleştirmeli.','Eşleştirmede soldaki kutudan sağdakine <b>parmağınla çizgi çek</b>. İstersen sırayla ikisine dokun.','Çok seçmeli sorularda doğruların hepsini seçmen gerekir.','Emin değilsen <b>Bilmiyorum</b> de. Doğru cevabı ve kuralını hemen göreceksin.']});
 const T=[
 {...story('OK4','The Forest Court','court','Hikâye · 8 soru',S0),img:'img/forest-intro.jpg',pics:[1,2,3,4,5,6,7,8].map(n=>`img/forest-${n}.jpg`)},
 story('OK1','The Missing Cake','cake','Hikâye · 8 soru',S1),
@@ -756,10 +862,11 @@ story('OK9','Room Thirteen','room','Hikâye · 8 soru',S9),
 story('OK10','The Lunch Thief','lunch','Hikâye · 8 soru',S10),
 drill(1,'First Steps','steps',G1),drill(2,'Everyday Words','words',G2),drill(3,'Yesterday','past',G3),drill(4,'At the Airport','plane',G4),
 drill(5,'Tricky Twins','twins',G5),drill(6,'If and When','fork',G6),drill(7,'Like a Local','talk',G7),
-place_(2,'32 soru, sesli, yaklaşık 20 dakika'),place_(3,'32 soru. Bir ay sonra çöz, gelişimini gör')
+place_(2,'32 soru, sesli, yaklaşık 20 dakika'),place_(3,'32 soru. Bir ay sonra çöz, gelişimini gör'),
+...ST.map(std)
 ];
 // Zorluk: testteki soruların seviye aralığı (0 A1, 1 A2, 2 B1, 3 B2). Yeni test ekleyince buraya da yaz.
-const CEFR=['A1','A2','B1','B2'],LEVEL={OK5:[0,0],GR1:[0,0],OK1:[0,0],OK2:[0,1],OK4:[0,1],OK6:[0,1],GR2:[0,1],OK3:[1,1],OK7:[1,1],OK8:[1,1],GR3:[1,1],GR4:[1,1],GR5:[1,2],OK9:[1,2],GR6:[2,2],GR7:[2,3],OK10:[2,3],SV1:[0,3],SV2:[0,3],SV3:[0,3],CH1:[0,2],CH2:[0,2],LV1:[0,2],LV2:[0,2]};
+const CEFR=['A1','A2','B1','B2'],LEVEL={OK5:[0,0],GR1:[0,0],OK1:[0,0],OK2:[0,1],OK4:[0,1],OK6:[0,1],GR2:[0,1],OK3:[1,1],OK7:[1,1],OK8:[1,1],GR3:[1,1],GR4:[1,1],GR5:[1,2],OK9:[1,2],GR6:[2,2],GR7:[2,3],ST1:[0,0],ST2:[0,0],ST3:[0,1],ST4:[1,1],ST5:[1,1],ST6:[1,2],ST7:[2,2],ST8:[2,3],OK10:[2,3],SV1:[0,3],SV2:[0,3],SV3:[0,3],CH1:[0,2],CH2:[0,2],LV1:[0,2],LV2:[0,2]};
 const isSV=x=>/^SV/.test(x.id),SKILL=['Dilbilgisi','Kelime','Okuma','Dinleme'];
 // Seviye sonucu: by seviyelere, sk becerilere göre [doğru, sorulan]. Z: test erken bittiği için sorulmadı.
 // SV2 ve SV3'te bir seviye 8'de en az 5 ile geçilir ve seviyeler sırayla geçilir. SV1 kuralı cevap anahtarındaki tablodur.
@@ -789,7 +896,8 @@ const KEY=API?(/^[\w-]{20,64}$/.test(hk)?hk:raw('en-profile-key')||''):'';
 if(KEY)put('en-profile-key',KEY);
 const P=KEY?`p-${KEY.slice(0,8)}:`:'';
 const read=k=>raw(P+k),write=(k,v)=>put(P+k,v);
-// Her testin durumu ayrı saklanır. a[i]: 'A'-'D', 'X' (bilmiyorum) ya da yazmalı soruda {w}
+// Her testin durumu ayrı saklanır. a[i]: 'A'-'D', 'X' (bilmiyorum), çok seçmelide 'ACD', yazmalı soruda {w},
+// eşleştirmede soldakilerin sağdaki sıra numaraları: '3142' (0: daha bağlanmadı)
 // n: soruya yazılan düşünce, u: "anlamadım" işareti ve sorusu, c: cevabı gösterilen sorular, f: test bitti
 const load=t=>{const o=read(t.key),ok=o&&['intro','test','done'].includes(o.v)&&Array.isArray(o.a)&&t.Q[o.i];return{v:'intro',i:0,a:[],n:{},u:{},c:{},sh:{n:{},u:{}},...(ok?{f:o.v==='done',...o}:{f:false})}};
 // sh: karşı tarafla paylaşılan düşünceler (n) ve anlamadıkları (u); ts: son değişiklik, eşitlemede yeni olan kazanır
@@ -801,12 +909,14 @@ const pts=(T,S,i)=>right(T,S,i)?10+Math.round(5*Math.max(0,1-(S.tm?.[i]??T.lim)/
 const total=(T,S)=>T.ch?T.Q.reduce((n,q,i)=>n+pts(T,S,i),0):score(T,S);
 let lv=null,canLive=!!KEY&&!!read('en-live'),pwait=false,clock;
 const save=()=>{s.ts=Date.now();s.r=total(t,s);write(t.key,s);queue()},nav=()=>write(NAV,{id:hub?'':t.id}),saveBook=()=>{b.ts=Date.now();write(BOOK,b);queue()};
-const word=x=>x&&x.w?x.w.trim().toLowerCase().replace(/[\s-]+/g,'_'):'';
-const has=x=>typeof x==='string'||!!word(x);
-const right=(T,S,i)=>T.Q[i].o?S.a[i]===T.K[i][0]:word(S.a[i])===T.K[i][0];
-const say=(q,c)=>q.o?q.o['ABCD'.indexOf(c)]:c;
+const word=x=>x&&x.w?x.w.trim().toLowerCase().replace(/[‘’`]/g,"'").replace(/[.!?]+$/,'').replace(/[\s-]+/g,'_'):'';
+const has=x=>typeof x==='string'?!!x&&!x.includes('0'):!!word(x);
+const right=(T,S,i)=>{const[k,,alt]=T.K[i];return T.Q[i].o||T.Q[i].m?S.a[i]===k:[k,...(alt||[])].includes(word(S.a[i]))};
+const say=(q,c)=>q.m?q.m[0].map((l,i)=>`${l} → ${q.m[1][c[i]-1]||'?'}`).join(', '):q.o?[...c].map(x=>q.o['ABCDEF'.indexOf(x)]).join(', '):c.replace(/_/g,' ');
+const ansText=(q,x)=>typeof x==='string'?say(q,x):x.w.trim();
 const score=(T,S)=>T.Q.filter((q,i)=>right(T,S,i)).length;
 function code(){
+  if(t.std)return[t.id,...t.Q.map((q,i)=>word(s.a[i])||s.a[i]||'x')].join('-');
   const l=t.Q.map((q,i)=>q.o?s.a[i]:s.a[i]==='X'?'X':'Y').join('').match(new RegExp(`.{1,${t.chunk}}`,'g'));
   return[t.id,...l,...t.Q.flatMap((q,i)=>q.o?[]:[word(s.a[i])||'x'])].join('-');
 }
@@ -915,7 +1025,8 @@ async function sync(){
   if(ch)show(false);
   else if(was!==JSON.stringify([me,pa,b,rep,seen,fail,canLive])&&!/TEXTAREA|INPUT/.test(document.activeElement?.tagName)){if(hub)cards();else if(s.v==='done')done();else nshare()}
 }
-let plSeen=false,lvl=read('en-level');if(![0,1,2,3].includes(lvl))lvl='';
+let kind=read('en-kind')||'',plSeen=false,lvl=read('en-level');if(![0,1,2,3].includes(lvl))lvl='';
+$('kinds').onclick=e=>{const c=e.target.closest('button');if(!c)return;kind=c.dataset.k;write('en-kind',kind);cards();$('kinds').querySelector(`[data-k="${kind}"]`).focus({preventScroll:true})};
 $('lvls').onclick=e=>{const c=e.target.closest('button');if(!c)return;lvl=c.dataset.l===''?'':+c.dataset.l;write('en-level',lvl);cards();$('lvls').querySelector(`[data-l="${lvl}"]`).focus({preventScroll:true})};
 function cards(){
   hello();notes();$('name').value=b.name;status();links();duo();bun();tabName();
@@ -925,10 +1036,11 @@ function cards(){
   const card=(x,i)=>{const o=load(x),n=o.a.filter(has).length;if(x.lv&&!o.f)return'';
     return `<button data-i="${i}">${ART[x.art]}<b lang="en">${x.name}</b>${gauge(x)}<span>${x.info}</span><em>${o.f?x.ch?duelText(x,o):isSV(x)?`✓ Seviyen: ${lvName(placed(x,o).lv)}, ${score(x,o)} doğru`:`✓ Bitti: ${score(x,o)} / ${x.Q.length} doğru`:n?`Devam et: ${n} / ${x.Q.length}`:x.ch&&pa.tests[x.id]?.f?`${esc(pa.name)} bitirdi, sıra sende`:'Başla'}</em></button>`};
   // Filtre: seçilen seviyeyi içeren testler, kolaydan zora. Biten testler sona iner.
-  const list=T.map((x,i)=>({x,i,l:levelOf(x),f:load(x).f})).filter(y=>!y.x.ch&&!isSV(y.x)),fits=(y,k)=>k===''||y.l.a<=k&&k<=y.l.z;
+  const list=T.map((x,i)=>({x,i,l:levelOf(x),f:load(x).f})).filter(y=>!y.x.ch&&!isSV(y.x)&&(!kind||/^OK/.test(y.x.id)===(kind==='ok'))),fits=(y,k)=>k===''||y.l.a<=k&&k<=y.l.z;
   const my=lastLevel();$('plinfo').textContent=my?`Tahmini seviyen ${lvName(my.lv)} (${my.x.name})`:'Henüz ölçülmedi, buradan başla';
   if(!plSeen){plSeen=true;$('place').open=!my}
   $('lcards').innerHTML=['SV2','SV3','SV1'].map(id=>{const i=T.findIndex(x=>x.id===id);return card(T[i],i)}).join('');
+  $('kinds').innerHTML=[['','Hepsi'],['ok','Hikâyeli'],['st','Düz test']].map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===kind}">${n}</button>`).join('');
   $('lvls').innerHTML=['',0,1,2,3].map(k=>`<button data-l="${k}" aria-pressed="${k===lvl}">${k===''?'Hepsi':CEFR[k]} <small>${list.filter(y=>fits(y,k)).length}</small></button>`).join('');
   $('lvlinfo').textContent=lvl===''?'Kolaydan zora sıralı. Seviyene göre süzebilirsin.':['A1: ilk adımlar. Kısa ve basit cümleler.','A2: günlük konular, geçmiş zaman, karşılaştırma.','B1: hikâyeyi yorumlama, koşul cümleleri, benzer kelimeler.','B2: deyimler, uzun cümleler, satır arası anlam.'][lvl];
   $('cards').innerHTML=list.filter(y=>fits(y,lvl)).sort((p,q)=>p.f-q.f||p.l.m-q.l.m).map(y=>card(y.x,y.i)).join('');
@@ -985,14 +1097,14 @@ async function copy(btn,text){
 function review(){
   $('list').innerHTML=t.Q.map((q,i)=>{
     if(s.a[i]==='Z')return'';
-    const x=s.a[i],[k,why]=t.K[i],ok=right(t,s,i),mine=x==='X'?'':q.o?say(q,x):x.w.trim(),first=q.x&&q.x!==t.Q[i-1]?.x;
+    const x=s.a[i],[k,why]=t.K[i],ok=right(t,s,i),mine=x==='X'?'':ansText(q,x),first=q.x&&q.x!==t.Q[i-1]?.x;
     return `<li><small>Soru ${i+1}</small>${first?`<span lang="en">${esc(q.x)}</span>`:''}${q.tr?`<small>Dinlediğin</small><span lang="en">${esc(q.tr)}</span>`:''}<h3 lang="en">${esc(q.q.replace('___','_____'))}</h3><span class="${ok?'ok':'no'}">${ok?'✓ Doğru: ':x==='X'?'? Bilmiyorum dedin':'✗ Yanlış: '}<span lang="en">${esc(mine)}</span></span>${ok?'':`<span>Doğru cevap: <b lang="en">${esc(say(q,k))}</b></span>`}<span>${esc(why)}</span>${theirs(q,i)}${flat(s.n[i])?`<p class="mine">Düşüncen: ${esc(flat(s.n[i]))}</p>${shBtn('n',i,s.sh.n[i],true)}`:''}<button class="ghost un" data-i="${i}" aria-pressed="${i in s.u}">${i in s.u?'? Anlamadım, işaretli':'Burayı anlamadım'}</button><textarea data-i="${i}" rows="2" aria-label="Soru ${i+1}: neyi anlamadın?" placeholder="Neyi anlamadın? Türkçe yaz (isteğe bağlı)" ${i in s.u?'':'hidden'}>${esc(s.u[i]||'')}</textarea>${shBtn('u',i,s.sh.u[i],i in s.u)}</li>`}).join('');
 }
 // Karşı tarafın cevabı: sunucu bunu ancak ikisi de testi bitirince gönderir
 function theirs(q,i){
   const a=pa?.tests[t.id]?.a;if(!a)return'';
   const x=a[i],ok=right(t,{a},i);
-  return`<small>${esc(pa.name)}: ${ok?'✓':x==='X'||x==='Z'?'?':'✗'} ${x==='Z'?'bu soruya gelmedi':x==='X'||!has(x)?'bilmiyorum dedi':`<span lang="en">${esc(q.o?say(q,x):x.w.trim())}</span>`}</small>`;
+  return`<small>${esc(pa.name)}: ${ok?'✓':x==='X'||x==='Z'?'?':'✗'} ${x==='Z'?'bu soruya gelmedi':x==='X'||!has(x)?'bilmiyorum dedi':`<span lang="en">${esc(ansText(q,x))}</span>`}</small>`;
 }
 const nshare=()=>{$('nsh').innerHTML=shBtn('n',s.i,s.sh.n[s.i],flat(s.n[s.i]))};
 function toggle(x){
@@ -1023,8 +1135,9 @@ function ask(focus){
   $('aid').hidden=!q.v&&!q.l;$('words').hidden=!q.v;$('words').open=false;$('hear').textContent='Dinle';
   $('words').querySelector('ul').innerHTML=(q.v||[]).map(([e,r])=>`<li><b lang="en">${esc(e)}</b>: ${esc(r)}</li>`).join('');
   $('hint').textContent=q.h;$('q').textContent=q.q.replace('___','_____');
-  $('opts').innerHTML=(q.o?q.o.map((o,i)=>`<button lang="en" data-o="${'ABCD'[i]}">${esc(o)}</button>`).join(''):'<input id="word" lang="en" maxlength="30" aria-label="Cevabın" placeholder="Cevabını yaz" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next">')+'<button class="dk" data-o="X">Bilmiyorum</button>';
-  if(!q.o)$('word').value=s.a[s.i]?.w||'';
+  $('opts').className=q.tf?'tf':q.multi?'multi':'';
+  $('opts').innerHTML=(q.m?matchBox(q):q.o?q.o.map((o,i)=>`<button lang="en" data-o="${'ABCDEF'[i]}">${esc(o)}</button>`).join(''):'<input id="word" lang="en" maxlength="30" aria-label="Cevabın" placeholder="Cevabını yaz" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next">')+'<button class="dk" data-o="X">Bilmiyorum</button>';
+  if($('word'))$('word').value=s.a[s.i]?.w||'';
   $('note').value=s.n[s.i]||'';nshare();
   $('back').hidden=s.i===0;
   mark();
@@ -1032,12 +1145,43 @@ function ask(focus){
 }
 function mark(){
   const q=t.Q[s.i],open=t.fun&&!!s.c[s.i];
-  document.querySelectorAll('#opts button').forEach(e=>{e.setAttribute('aria-pressed',e.dataset.o===s.a[s.i]);e.disabled=open});
+  document.querySelectorAll('#opts button').forEach(e=>{e.setAttribute('aria-pressed',q.multi&&s.a[s.i]!=='X'?!!s.a[s.i]?.includes(e.dataset.o):e.dataset.o===s.a[s.i]);e.disabled=open});
+  if($('word'))$('word').readOnly=open;if(q.m)lines(open);
   $('next').disabled=!has(s.a[s.i]);
   $('next').textContent=t.fun&&!open?'Kontrol et':s.i===t.Q.length-1?'Testi bitir':'Sonraki';
   $('fb').hidden=!open;
   if(open){const ok=right(t,s,s.i);$('fb').innerHTML=`<b class="${ok?'ok':'no'}">${ok?'✓ Doğru!':`${s.a[s.i]==='X'?'Sorun değil.':'✗ Olmadı.'} Doğru cevap: <span lang="en">${esc(say(q,t.K[s.i][0]))}</span>`}</b>${esc(t.K[s.i][1])}${t.pics?`<img class="pic" src="${t.pics[s.i]}" alt="">`:''}`}
 }
+// --- Eşleştirme: parmakla çizgi çekilir ya da önce bir taraftaki, sonra öbür taraftaki kutuya dokunulur ---
+let pickd=null,drag=null,dragged=0;
+const matchBox=q=>{pickd=drag=null;return`<div class="match" id="match"><svg aria-hidden="true"></svg>${[0,1].map(d=>`<div>${q.m[d].map((x,i)=>`<button lang="en" data-d="${d}" data-n="${i}"><span>${esc(x)}</span><small></small></button>`).join('')}</div>`).join('')}</div>`};
+const pairs=()=>{const a=s.a[s.i],n=t.Q[s.i].m[0].length;return typeof a==='string'&&a.length===n?[...a].map(Number):Array(n).fill(0)};
+function lines(open){
+  const box=$('match'),p=pairs(),k=t.K[s.i][0],B=(d,n)=>box.querySelector(`[data-d="${d}"][data-n="${n}"]`),y=e=>e.offsetTop+e.offsetHeight/2;
+  let h='';p.forEach((r,l)=>{if(!r)return;const a=B(0,l),z=B(1,r-1),bad=open&&+k[l]!==r;h+=`<path class="${bad?'bad':''}" d="M${a.offsetLeft+a.offsetWidth} ${y(a)}L${z.offsetLeft} ${y(z)}"/>`});
+  if(drag){const a=B(drag.d,drag.n),x=drag.d?a.offsetLeft:a.offsetLeft+a.offsetWidth;h+=`<path d="M${x} ${y(a)}L${drag.x} ${drag.y}"/>`}
+  box.querySelector('svg').innerHTML=h;
+  box.querySelectorAll('button').forEach(e=>{const d=+e.dataset.d,n=+e.dataset.n,l=d?p.indexOf(n+1):n,on=d?l>=0:!!p[n],sel=!!pickd&&pickd.d===d&&pickd.n===n;
+    // Aynı çiftin iki kutusu aynı numarayı taşır; cevap açılınca numaranın yanına doğru ya da yanlış işareti gelir
+    e.setAttribute('aria-pressed',sel);e.classList.toggle('tied',on);e.querySelector('small').textContent=on?(open?+k[l]===p[l]?'✓ ':'✗ ':'')+(l+1):''});
+}
+function tie(a,z){
+  if(a.d===z.d)return;const[l,r]=a.d?[z.n,a.n]:[a.n,z.n],p=pairs().map(x=>x===r+1?0:x);p[l]=r+1;
+  s.a[s.i]=p.join('');pickd=null;save();mark();
+}
+const spot=e=>{const x=e?.closest?.('#match button');return x&&!x.disabled?{d:+x.dataset.d,n:+x.dataset.n}:null};
+$('opts').addEventListener('pointerdown',e=>{const a=spot(e.target);if(a&&e.isPrimary)drag={...a,x0:e.clientX,y0:e.clientY,id:e.pointerId,on:false}});
+addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id||!$('match'))return;
+  if(!drag.on&&Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)<8)return;
+  const b=$('match').getBoundingClientRect();drag.on=true;drag.x=e.clientX-b.left;drag.y=e.clientY-b.top;lines();
+});
+addEventListener('pointerup',e=>{
+  if(!drag||e.pointerId!==drag.id)return;const a=drag;drag=null;if(!a.on||!$('match'))return;
+  dragged=Date.now();const z=spot(document.elementFromPoint(e.clientX,e.clientY));if(z&&z.d!==a.d)tie(a,z);else lines();
+});
+addEventListener('pointercancel',()=>{if(!drag)return;drag=null;if($('match'))lines()});
+addEventListener('resize',()=>{if($('match')&&!$('test').hidden)lines(t.fun&&!!s.c[s.i])});
 function go(){
   if($('next').disabled)return;
   if(t.fun&&!s.c[s.i]){s.c[s.i]=1;save();mark();$('fb').scrollIntoView({block:'center'});return}
@@ -1166,9 +1310,12 @@ $('list').oninput=e=>{s.u[e.target.dataset.i]=e.target.value;save();links()};
 $('opts').onclick=e=>{const x=e.target.closest('button');if(!x||x.disabled)return;
   // Çift dokunuş bir sonraki soruyu da cevaplamasın
   if(t.ch){if(Date.now()-born>400)duelAnswer(x.dataset.o);return}
+const q=t.Q[s.i];
+if(x.dataset.d){if(Date.now()-dragged<400)return;const a=spot(x);if(pickd&&pickd.d!==a.d)tie(pickd,a);else{pickd=pickd&&pickd.n===a.n?null:a;lines()}return}
+if(q.multi&&x.dataset.o!=='X'){const v=s.a[s.i]&&s.a[s.i]!=='X'?s.a[s.i]:'',o=x.dataset.o;s.a[s.i]=v.includes(o)?v.replace(o,''):[...v,o].sort().join('');save();mark();return}
 s.a[s.i]=x.dataset.o;if($('word'))$('word').value='';save();mark()};
 $('opts').oninput=e=>{s.a[s.i]={w:e.target.value};save();mark()};
-$('opts').onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='word'){e.preventDefault();go()}};
+$('opts').onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='word'){e.target.blur();e.preventDefault();go()}};
 $('next').onclick=go;
 $('back').onclick=()=>{s.i--;save();show(true)};
 $('copy').onclick=e=>copy(e.target,message());
