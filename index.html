@@ -218,7 +218,7 @@ label{display:block;font-weight:600;margin:22px 0 6px}
 #mbox li{display:flex;align-items:center;justify-content:space-between;gap:10px}#mbox li span{overflow-wrap:anywhere}#mbox li small{display:block;color:var(--soft)}#mbox li button{min-height:44px;padding:4px 14px;width:auto;flex:none}
 #place{border:2px solid var(--line);border-radius:18px;padding:0 12px;margin-bottom:18px}
 #place summary{cursor:pointer;padding:12px 4px;min-height:48px}#place summary b{font-size:18px}#place summary span{display:block;color:var(--soft);font-size:15px}
-#lcards{padding-bottom:12px}
+#lcards{padding-bottom:12px}.fold{margin-top:16px}.fold summary{cursor:pointer;padding:12px 4px;font-weight:700}
 #plres{display:grid;gap:12px;background:#ffffff1f;border-radius:18px;padding:16px}#plres h2{margin:0}#plres p{margin:0}#plres .need div{background:#ffffff40}#plres .tiny{font-size:14px;opacity:.85}
 /* Oyun */
 #game{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
@@ -250,7 +250,7 @@ label{display:block;font-weight:600;margin:22px 0 6px}
 <section class="pane" id="ptest"><div class="in"><details id="place"><summary><b>Seviyeni ölç</b><span id="plinfo"></span></summary><div class="cards" id="lcards"></div></details><h2>Bugün hangisini çözelim?</h2><div class="chips" id="kinds" role="group" aria-label="Test türü"></div><div class="chips" id="lvls" role="group" aria-label="Seviye"></div><p class="soft" id="lvlinfo"></p>
 <div id="claim" hidden><b>Bu telefonda daha önce çözülmüş testler var. Senin mi?</b><div class="row"><button class="go" id="claimyes">Evet, profilime ekle</button><button class="ghost" id="claimno">Hayır, benim değil</button></div></div>
 <div id="cards" class="cards"></div></div></section>
-<section class="pane" id="pch" hidden><div class="in"><h2>Challenge</h2><div class="vs blue" id="vs"></div><div id="chcards" class="cards"></div></div></section>
+<section class="pane" id="pch" hidden><div class="in"><h2>Challenge</h2><div class="vs blue" id="vs"></div><div id="chcards" class="cards"></div><details id="oldlive" class="fold" hidden><summary></summary><div id="oldcards" class="cards"></div></details></div></section>
 <section class="pane" id="pbun" hidden><div class="in">
 <div id="scene"><button id="pet" aria-label="Tavşanı sev"></button><button id="tell" aria-label="Tavşana mesaj bırak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8.500 10.500v.1M12 10.500v.1M15.500 10.500v.1"/></svg></button><p id="say" role="status"><b lang="en"></b><span></span></p></div>
 <div class="need" id="need"></div>
@@ -744,6 +744,229 @@ Q:PL[n-2].map(([q,o,a,e,x],i)=>({q,o,h:Array.isArray(x)?LH:x?R:q.includes('___')
 rules:['Dilbilgisi, kelime, okuma ve dinleme soruları var. Ses için kulaklık takabilirsin.','Sorular A1\'den B2\'ye zorlaşıyor. Bir seviye çok zor gelirse test orada kendiliğinden biter, bu normal.','Sözlük ve çeviri kullanma. Emin değilsen <b>Bilmiyorum</b> de, sonuç böyle daha doğru çıkar.','Bitince tahmini seviyeni ve hangi beceride güçlü olduğunu göreceksin.']});
 const drill=(n,name,art,qs)=>({id:'GR'+n,key:'en-test-gr'+n,name,art,info:'Alıştırma · 10 soru',fun:true,chunk:5,Q:qs,K:qs.map(q=>[q.a,q.e]),
 rules:['10 kısa soru. Cevabının doğru olup olmadığını hemen göreceksin, altında kuralı yazacak.','Emin değilsen <b>Bilmiyorum</b> seçeneğine dokun, tahmin etmekten daha çok işine yarar.','Düşünceni sorunun altına yazabilirsin. Acele yok.']});
+// Challenge havuzu: ilk 4 tur CH3-CH6, kalanı LV3-LV20. Her tur 4 A1, 4 A2, 2 B1 sorusu. Satır: soru, şıklar, doğru, açıklama
+const POOL=[
+[["Which one is a job?",["Horse","Nose","Nurse","House"],"C","Nurse hemşire demektir. Horse at, house ev, nose burun."],
+["My birthday is ___ March.",["to","at","on","in"],"D","Aylarla \"in\" kullanılır. Gün de söylenirse \"on\" olur: on 5 March."],
+["The children ___ tired.",["am","are","has","is"],"B","Children, child kelimesinin çoğuludur: are. Yorgunluk have ile değil be ile söylenir."],
+["Sit ___, please.",["on","off","down","under"],"C","Sit down otur, stand up ayağa kalk demektir."],
+["Which one do you do with a \"queue\"?",["Eat it","Wear it","Drive it","Wait in it"],"D","Queue sıra, kuyruk demektir ve \"kyu\" diye okunur."],
+["It's the ___ film I have ever seen.",["worst","baddest","worse","bad"],"A","Bad düzensizdir: bad, worse, the worst."],
+["He didn't ___ anything.",["says","say","said","saying"],"B","Didn't sonrasında fiil yalın kalır: didn't say."],
+["What do you say before someone's exam?",["Good luck!","Well done!","Congratulations!","Bless you!"],"A","Good luck bol şans. Congratulations sonra, tebrik için söylenir. Bless you hapşırınca denir."],
+["I didn't use to ___ olives, but now I love them.",["liked","like","likes","liking"],"B","Didn't sonrasında use to ve yalın fiil gelir."],
+["\"Take your time\" means ___.",["Look at your watch.","You're late.","Don't hurry.","Come back later."],"C","Take your time acele etme demektir."]],
+[["Which one keeps your neck warm?",["A sandal","A scarf","A belt","A ring"],"B","Scarf atkı, neck boyun demektir. Belt kemer, ring yüzük."],
+["I ___ from Turkey.",["is","do","are","am"],"D","I ile \"am\" gelir: I am from Turkey. I'm diye kısalır."],
+["My parents ___ doctors.",["are","is","be","am"],"A","\"My parents\" onlar demektir (they), they ile \"are\" gelir."],
+["These ___ my keys.",["is","am","are","be"],"C","These bunlar demektir, çoğuldur: are. Tekili this is."],
+["I need to ___ some money from the bank.",["pay","withdraw","lend","spend"],"B","Withdraw para çekmek. Lend ödünç vermek, spend harcamak."],
+["How often do you exercise? ___",["Twice a week.","For an hour.","At the gym.","With my friend."],"A","How often ne sıklıkta demektir. Twice iki kez."],
+["We ___ to the beach yesterday because it rained.",["don't go","didn't went","weren't go","didn't go"],"D","Geçmişte olumsuz: didn't + yalın fiil."],
+["Which one is a kitchen thing?",["Kettle","Candle","Castle","Cattle"],"A","Kettle su ısıtıcısı. Cattle sığır, castle kale, candle mum."],
+["They let us ___ early.",["left","to leave","leaving","leave"],"D","Let sonrasında fiil yalın gelir, to gelmez."],
+["What does \"run out of\" mean?",["Go for a run","Throw away","Have no more left","Leave quickly"],"C","Run out of bir şeyi bitirmek, tüketmek demektir."]],
+[["It's cold. Close the ___.",["roof","floor","wall","door"],"D","Door kapı demektir. Floor yer, roof çatı, wall duvar."],
+["Which one is a season?",["Autumn","Sunday","Midnight","Morning"],"A","Autumn sonbahar demektir, Amerikan İngilizcesinde fall denir."],
+["Which one is hot?",["Snow","Ice","Fire","Ice cream"],"C","Fire ateş demektir. Ice buz, snow kar."],
+["My father's brother is my ___.",["uncle","aunt","son","cousin"],"A","Babanın kardeşi (erkek) uncle olur. Aunt hala ya da teyze, cousin kuzen."],
+["We're ___ of milk. Can you buy some?",["off","over","out","down"],"C","Be out of bir şeyin bitmesi demektir: sütümüz kalmadı."],
+["\"I'm full\" at dinner means ___.",["I want more food","I'm late","I'm very tired","I can't eat more"],"D","Yemekte \"I'm full\" doydum demektir."],
+["___ bag is this? It's Tom's.",["Whose","Who's","Who","Which one"],"A","Whose kimin demektir. Who's ise \"who is\" kısaltmasıdır, okunuşları aynıdır."],
+["I'm ___ my grandparents next weekend.",["visited","visiting","visits","visit"],"B","Planlanmış gelecek için am, is, are + -ing kullanılır."],
+["This is the phone ___ I bought last week.",["whose","where","that","who"],"C","Eşya için which ya da that kullanılır. Who sadece insan içindir."],
+["I'd like to have my hair ___.",["to cut","cut","cuts","cutting"],"B","Have something done: bir işi başkasına yaptırmak. Cut üçüncü hali de cut."]],
+[["There are some apples ___ the basket.",["to","of","at","in"],"D","Bir şeyin içinde \"in\" kullanılır."],
+["We ___ to school by bus.",["goes","go","going","to go"],"B","We ile fiil yalın kalır. Araçla gitmek \"by\" ile söylenir: by bus, by car."],
+["Where do you cook?",["In the garden","In the bedroom","In the kitchen","In the garage"],"C","Kitchen mutfak demektir. Chicken (tavuk) ile karışır, yazılışına dikkat."],
+["Which one can fly?",["A bee","A turtle","A frog","A snail"],"A","Bee arı demektir. Snail salyangoz, frog kurbağa, turtle kaplumbağa."],
+["I haven't finished ___.",["still","just","yet","already"],"C","Yet olumsuz cümlenin sonuna gelir: henüz. Already zaten, olumluda kullanılır."],
+["What is a \"crowded\" place?",["Very clean","Full of people","Very old","Far away"],"B","Crowded kalabalık demektir. Crowd kalabalık (isim)."],
+["She made a cake, ___ she?",["didn't","isn't","wasn't","doesn't"],"A","Değil mi eki yardımcı fiille kurulur: made geçmiş olduğu için didn't she?"],
+["We had a great time ___ the party.",["on","at","by","in to"],"B","Etkinliklerde \"at\" kullanılır: at the party, at the concert."],
+["She admitted ___ the last biscuit.",["eating","eat","to eat","ate"],"A","Admit (itiraf etmek) sonrasında -ing gelir."],
+["By the time I got there, the bus ___.",["has left","leaves","was leave","had left"],"D","Geçmişteki iki işten önce olanı: had + üçüncü hal."]],
+[["___ your name Anna?",["Are","Does","Do","Is"],"D","\"Your name\" tek bir şeydir (it), soru \"is\" ile başlar."],
+["Which one do you put on bread?",["Soap","Butter","Glue","Shampoo"],"B","Butter tereyağı demektir. Soap sabun, glue yapıştırıcı."],
+["Which one is a vegetable?",["Peach","Cherry","Cabbage","Strawberry"],"C","Cabbage lahana demektir. Strawberry çilek, cherry kiraz, peach şeftali."],
+["I can't see. Where are my ___?",["grass","glue","gloves","glasses"],"D","Glasses gözlük demektir ve hep çoğuldur. Gloves eldiven, grass çimen."],
+["We arrived ___ the airport at six.",["for","at","to","in to"],"B","Arrive \"to\" almaz. Havaalanı gibi noktalarda at, şehir ve ülkede in kullanılır."],
+["I'm sorry ___ the noise.",["at","of","for","from"],"C","Bir şey için özür dilemek: sorry for ya da sorry about."],
+["What does \"hurry up\" mean?",["Be quick","Be careful","Stand up","Calm down"],"A","Hurry up acele et demektir. Calm down sakin ol."],
+["Wait here until the bus ___.",["will come","is come","comes","came"],"C","Until (-e kadar) sonrasında gelecek için will kullanılmaz: until the bus comes."],
+["He speaks as ___ he knew everything.",["if","though it","like it","so"],"A","As if sanki demektir. Gerçek olmadığı için geçmiş zaman gelir: knew."],
+["Which word means \"güvenilir\"?",["Relative","Reluctant","Relevant","Reliable"],"D","Reliable güvenilir, relative akraba, relevant ilgili, reluctant isteksiz."]],
+[["She ___ got blue eyes.",["does","is","have","has"],"D","Have got sahip olmak demektir; she ile \"has got\" olur."],
+["Where can you see many books?",["In a library","In a pool","In a bakery","In a stadium"],"A","Library kütüphane, bakery fırın demektir."],
+["___ old is your son?",["What","Which","How","Who"],"C","Yaş \"How old\" ile sorulur: Kaç yaşında?"],
+["This is Emma. ___ is my best friend.",["She","Her","He","His"],"A","Kadın için özne \"she\" olur. Her ise onun ya da onu demektir."],
+["Which word means \"komşu\"?",["Notebook","Neighbour","Nobody","Nephew"],"B","Neighbour komşu, nephew erkek yeğen demektir."],
+["Which verb goes with \"homework\"?",["play","write to","make","do"],"D","Ödev yapmak \"do homework\" olur, make homework denmez."],
+["Which person is \"generous\"?",["He talks a lot.","He shares his money.","He is always late.","He never helps."],"B","Generous cömert demektir. Share paylaşmak."],
+["What is the opposite of \"arrive\"?",["Enter","Reach","Land","Leave"],"D","Arrive varmak, leave ayrılmak. Reach de varmak, land inmek demektir."],
+["She's the woman ___ son is a singer.",["whose","who","that her","which"],"A","Whose \"onun\" bağını kurar: oğlu şarkıcı olan kadın."],
+["Which word means \"sonunda, en sonunda\"?",["Actually","Possibly","Eventually","Currently"],"C","Eventually en sonunda demektir, \"eventüel\" yanıltmasın. Currently şu anda."]],
+[["What is the opposite of \"happy\"?",["Glad","Kind","Sad","Funny"],"C","Sad üzgün demektir. Glad ise memnun, yani happy ile yakın anlamlı."],
+["Open the window, ___.",["please","welcome","sorry","thanks"],"A","Rica ederken please eklenir. Thanks teşekkür, sorry özür içindir."],
+["Which day comes before Friday?",["Saturday","Wednesday","Thursday","Tuesday"],"C","Before önce demektir. Thursday perşembe, Tuesday salı, ikisi çok karışır."],
+["Which one is a family member?",["Ankle","Apron","Angle","Uncle"],"D","Uncle amca ya da dayı. Ankle ayak bileği, angle açı, apron önlük."],
+["Would you like ___ a movie?",["watching","to watch","watched","watch"],"B","Would like sonrasında \"to\" gelir. Like ise -ing de alabilir: I like watching."],
+["I ___ TV when you called.",["have watched","watch","am watching","was watching"],"D","Sen aradığında süren iş: was + -ing. Kısa olay geçmiş zamanda kalır: called."],
+["When I was a child, I ___ live in a village.",["used to","using to","use to","am used to"],"A","Used to eskiden yapılan, şimdi bitmiş alışkanlıktır."],
+["What does \"turn off the light\" mean?",["Make the room bright","Make the room dark","Open the window","Buy a lamp"],"B","Turn off kapatmak, turn on açmak demektir. Işık için open ve close kullanılmaz."],
+["The hotel ___ we stayed was lovely.",["where","who","what","which"],"A","İçinde kaldığımız yer: where. Which olsaydı \"stayed at\" gerekirdi."],
+["Take an umbrella in case it ___.",["rained","will rain","rains","raining"],"C","In case (olur da) sonrasında will kullanılmaz."]],
+[["What colour do you get from red and white?",["Grey","Green","Brown","Pink"],"D","Pink pembe demektir. Grey gri, brown kahverengi."],
+["I like tea, ___ I don't like coffee.",["so","or","but","and"],"C","İki zıt fikri \"but\" (ama) bağlar. So bu yüzden demektir."],
+["___ don't like fish. We like chicken.",["Our","Ours","Us","We"],"D","Özne olarak \"we\" kullanılır. Us bizi, our bizim demektir."],
+["They ___ playing in the park now.",["are","have","do","is"],"A","Now şu anı gösterir, they ile \"are\" gelir: are playing."],
+["The shop is closed. It ___ at eight.",["is close","closed","closes to","closing"],"B","Dükkân şu an kapalı, sekizde kapandı: closed."],
+["What is the past form of \"drink\"?",["Drunk","Drinked","Drank","Drinks"],"C","Drink, drank, drunk. Drunk sıfat olarak sarhoş demektir."],
+["My room is ___ the second floor.",["at","on","to","in"],"B","Kat söylerken \"on\" kullanılır: on the second floor."],
+["They ___ married in 2015.",["got","made","did","took"],"A","Evlenmek \"get married\" olur, geçmişi got married."],
+["What does \"I can't stand it\" mean?",["I don't understand it.","I can't reach it.","I hate it.","I can't get up."],"C","Can't stand katlanamamak demektir, ayakta durmakla ilgisi yok."],
+["The more you practise, ___ you get.",["the best","the better","better","more good"],"B","Ne kadar ... o kadar: the more ..., the better ..."]],
+[["What do you say when you meet someone in the morning?",["Goodbye","Good luck","Good night","Good morning"],"D","Good morning günaydın. Good night yatmadan önce söylenir, akşam karşılaşınca good evening denir."],
+["___ you speak English?",["Do","Are","Does","Is"],"A","You ile geniş zaman sorusu \"do\" ile başlar. Does ise he, she, it içindir."],
+["Can you ___ a bike?",["use to","go","drive","ride"],"D","Bisiklet ve at için \"ride\", araba için \"drive\" kullanılır."],
+["Which one can you read?",["A newspaper","A pepper","A mirror","A ladder"],"A","Newspaper gazete demektir. Pepper biber, ladder merdiven, mirror ayna."],
+["Which sentence is correct?",["Do you saw him?","Did you see him?","Did you seen him?","Did you saw him?"],"B","Did zaten geçmişi gösterir, fiil yalın kalır: see."],
+["He is good ___ maths.",["for","in the","at","on"],"C","Bir şeyde iyi olmak: good at. Kötü olmak da bad at."],
+["If it rains, we ___ at home.",["will stay","staying","stayed","would stayed"],"A","If tarafı geniş zaman, sonuç tarafı will: gerçek olabilecek koşul."],
+["What does \"look for\" mean?",["Look up","Try to find","Take care of","Wait for"],"B","Look for aramak demektir. Bakımını üstlenmek ise look after."],
+["I'd rather ___ at home tonight.",["to stay","stayed to","staying","stay"],"D","Would rather sonrasında fiil yalın gelir: evde kalmayı tercih ederim."],
+["\"I'm just kidding\" means ___.",["I'm being serious.","I have a child.","I'm joking.","I'm leaving."],"C","Kid şaka yapmak anlamına da gelir: Şaka yapıyorum."]],
+[["Which one do you use to cut paper?",["Plates","Scissors","Spoons","Glasses"],"B","Scissors makas demektir ve hep çoğul kullanılır."],
+["How many days are there in a week?",["Five","Eight","Six","Seven"],"D","Haftada yedi gün vardır: seven days a week."],
+["We have lunch at ___.",["noon","night","midnight","sunrise"],"A","Lunch öğle yemeği, noon öğle vakti demektir. Midnight gece yarısıdır."],
+["He is ___ brother.",["I","me","my","mine to"],"C","İsimden önce \"my\" gelir: my brother. Me beni, mine benimki demektir."],
+["You ___ eat so much sugar. It's bad for you.",["can","must","should","shouldn't"],"D","Yapmamalısın tavsiyesi: shouldn't."],
+["The match was really ___. We couldn't stop watching!",["excites","excited","exciting","excite"],"C","Heyecan veren şey exciting, heyecanlanan kişi excited olur: The fans were excited."],
+["You ___ wear a seat belt in the car. It's the law.",["might","must","needn't","can't"],"B","Law kanun demektir, zorunluluk için \"must\" kullanılır."],
+["What is the past form of \"eat\"?",["Ate","Eaten","Eated","Eats"],"A","Eat, ate, eaten. Eaten üçüncü haldir, have ile kullanılır."],
+["She's not here. She ___ have gone home.",["can","should to","must","would"],"C","Must have + üçüncü hal güçlü tahmindir: Eve gitmiş olmalı."],
+["You ___ have told me earlier! Now it's too late.",["can","will","must","should"],"D","Should have + üçüncü hal: yapmalıydın ama yapmadın, sitem anlatır."]],
+[["What is the opposite of \"tall\"?",["Low price","Short","Young","Thin"],"B","Tall uzun boylu, short kısa. Thin ince, young genç demektir."],
+["How ___ is this shirt? It's ten pounds.",["old","many","much","long"],"C","Fiyat \"How much\" ile sorulur. Many sayılabilenler içindir."],
+["What number is \"forty\"?",["14","4","44","40"],"D","Forty 40, fourteen 14. Forty yazarken \"u\" düşer: four ama forty."],
+["Which sentence is correct?",["She cans swim.","She can swims.","She can swim.","She can to swim."],"C","Can hiç değişmez, sonrasında fiil yalın gelir. Araya \"to\" girmez."],
+["He asked me ___ the door.",["opened","open","opening","to open"],"D","Birinden bir şey istemek: ask someone to do."],
+["Which one do you need to travel to another country?",["A passport","A recipe","A blanket","A receipt"],"A","Receipt fiş, recipe yemek tarifi demektir, ikisi çok karışır."],
+["You don't ___ to come if you're busy.",["should","can","must","have"],"D","Don't have to zorunda değilsin demektir. Must \"to\" almaz."],
+["Which one is NOT a metal?",["Wood","Silver","Gold","Iron"],"A","Wood tahta demektir. Gold altın, iron demir, silver gümüş."],
+["\"It slipped my mind\" means ___.",["I understood it.","I changed my mind.","I forgot it.","I fell down."],"C","Slip kaymak demektir: aklımdan çıkmış."],
+["What does \"get along with\" mean?",["Travel together","Have a good relationship","Become older","Go away"],"B","Get along with biriyle iyi geçinmek demektir."]],
+[["Let's ___ to the cinema!",["goes","to go","going","go"],"D","Let's (hadi) sonrasında fiil yalın gelir."],
+["What time is \"half past two\"?",["1:30","2:15","2:30","2:45"],"C","Half past two iki buçuk. Türkçedeki gibi söylenen saatten sonrasını anlatır."],
+["Which one do you use to call someone?",["A key","A phone","A towel","A pillow"],"B","Call aramak demektir. Pillow yastık, towel havlu."],
+["I don't ___ eggs.",["likes","liking","liked to","like"],"D","Don't sonrasında fiil yalın kalır: don't like."],
+["Can you help me? Of ___!",["cause","course","coarse","curse"],"B","Of course tabii ki demektir. Cause sebep, curse lanet."],
+["There is ___ in the box. It's empty.",["nothing","something","everything","anything"],"A","Empty boş demektir: içinde hiçbir şey yok, nothing."],
+["Your bag is the same ___ mine.",["than","like","with","as"],"D","Aynısı: the same as. Than sadece karşılaştırmada kullanılır."],
+["Neither of my brothers ___ tall.",["am","is","do","have"],"B","Neither of (ikisinden hiçbiri) resmi kullanımda tekil fiil alır: is."],
+["\"It rings a bell\" means ___.",["Someone is at the door.","It is too loud.","It sounds familiar.","It is time to go."],"C","Ring a bell tanıdık gelmek, bir şey çağrıştırmak demektir."],
+["What does \"break down\" mean for a car?",["Stop working","Park","Turn left","Go faster"],"A","Break down araç için bozulmak demektir."]],
+[["Is there ___ bank near here?",["an","some of","a","any of"],"C","Tekil isimden önce \"a\" gelir. Yer sormanın kalıbı: Is there a ... near here?"],
+["Which month comes after June?",["July","August","January","May"],"A","June haziran, July temmuz. Ay adları büyük harfle yazılır."],
+["Which animal says \"meow\"?",["A duck","A cat","A sheep","A dog"],"B","Kedi cat demektir. Duck ördek, sheep koyundur."],
+["What do you do in a swimming pool?",["Drive","Cook","Sleep","Swim"],"D","Swim yüzmek, pool havuz demektir."],
+["What does \"It's up to you\" mean?",["You decide.","It is above you.","Get up now.","You are late."],"A","It's up to you sana kalmış, sen karar ver demektir."],
+["Which one is the past form of \"leave\"?",["Leaved","Left","Live","Leaf"],"B","Leave, left ayrılmak. Left aynı zamanda sol demektir."],
+["They have lived here ___ a long time.",["from","since","ago","for"],"D","Süreyle \"for\" gelir: for a long time. Başlangıç noktasıyla since kullanılır."],
+["He's looking ___ a new job.",["at","up","for","after"],"C","Look for aramak demektir. Look at bakmak."],
+["Despite ___ ill, she went to work.",["to be","being","she was","was"],"B","Despite sonrasında isim ya da -ing gelir. Although olsaydı cümle gelirdi."],
+["She told me she ___ tired.",["will","is being","was","has"],"C","Aktarırken zaman bir adım geriye gider: \"I am tired\" sözü \"she was tired\" olur."]],
+[["My father ___ a blue car.",["having","is","have","has"],"D","He, she, it ile have yerine \"has\" gelir."],
+["Which one is a piece of furniture?",["Raincoat","Wardrobe","Garlic","Sandwich"],"B","Wardrobe elbise dolabı, garlic sarımsak demektir."],
+["That is ___ house. They live there.",["their","there","them","they"],"A","Their onların demektir. There (orada) ile aynı okunur ama yazılışı farklıdır."],
+["Which one is the biggest?",["A goat","A rabbit","An elephant","A mouse"],"C","Elephant fil demektir. Mouse fare, goat keçi."],
+["My flight was cancelled. What happened?",["It was very long.","It was early.","It was cheap.","It didn't fly."],"D","Cancelled iptal edildi demektir. Delayed ise gecikti."],
+["My sister is ___ than me, so she can reach the shelf.",["more tall","taller","tall","the tallest"],"B","Karşılaştırma ve than: taller. Shelf raf, reach yetişmek demektir."],
+["She is interested ___ history.",["in","about","with","on"],"A","İlgilenmek: interested in."],
+["Have you ___ been to London?",["yet","ever","never","ago"],"B","Hiç ... yaptın mı sorusunda \"ever\" kullanılır."],
+["Which word completes \"a strong ___\"?",["rain","traffic","coffee","sun of"],"C","Sert kahve strong coffee olur. Yağmur ve trafik için heavy denir: heavy rain, heavy traffic."],
+["What does \"call off\" mean?",["Shout","Phone again","Delay","Cancel"],"D","Call off iptal etmek. Ertelemek ise put off."]],
+[["Which one is part of your face?",["Elbow","Chin","Knee","Heel"],"B","Chin çene demektir. Knee diz, elbow dirsek, heel topuk."],
+["I go ___ bed at eleven.",["on","at","to","in"],"C","Yatmaya gitmek \"go to bed\" kalıbıdır, araya \"the\" girmez."],
+["What colour is a lemon?",["Purple","Yellow","Black","Blue"],"B","Lemon limon, yellow sarı demektir. Purple mor."],
+["There ___ a cat under the table.",["have","are","is","has"],"C","Tek bir şey için \"there is\" denir. \"Var\" derken have kullanılmaz."],
+["Do you mind ___ the window?",["opened","open","to open","opening"],"D","Mind sonrasında -ing gelir: Pencereyi açar mısın? \"No\" cevabı olur, açarım demektir."],
+["You can pay by card or in ___.",["cash","money","wallet","coins of"],"A","Nakit ödemek: pay in cash."],
+["Which sentence is correct?",["I enjoy cook.","I enjoy cooking.","I enjoy to cook.","I am enjoy cooking."],"B","Enjoy sonrasında -ing gelir, to gelmez."],
+["He plays the guitar ___ than me.",["more well","best","good","better"],"D","Well ve good aynı şekilde değişir: better, best."],
+["Hardly ___ came to the meeting.",["no one","nobody","anyone","someone"],"C","Hardly neredeyse hiç demektir ve zaten olumsuzdur, yanına nobody gelmez."],
+["\"Keep an eye on my bag\" means ___.",["Watch my bag.","Open my bag.","Hide my bag.","Carry my bag."],"A","Keep an eye on göz kulak olmak demektir."]],
+[["Which word means \"yavaş\"?",["Low","Fast","Snow","Slow"],"D","Slow yavaş. Low alçak, snow kar demektir, yazılışları çok benzer."],
+["Who helps you when you are ill?",["A waiter","A pilot","A doctor","A farmer"],"C","Ill hasta demektir. Waiter garson, farmer çiftçi."],
+["I ___ understand. Can you repeat, please?",["don't","am not","doesn't","not"],"A","Geniş zamanda olumsuz I ile \"don't\" olur. Understand ile am kullanılmaz."],
+["Which sentence is correct?",["I have hungry.","I am hungry.","I hungry.","I am hunger."],"B","Açlık durumu \"be\" ile söylenir: I am hungry. Hunger isimdir, açlık demektir."],
+["What does \"remind me\" mean?",["Help me forget","Leave me alone","Look at me","Help me remember"],"D","Remind birine hatırlatmak, remember ise kendin hatırlamak demektir."],
+["What does a \"customer\" do?",["Buys things","Teaches children","Makes clothes","Drives a bus"],"A","Customer müşteri demektir. Costume ise kostüm."],
+["Which verb goes with \"a mistake\"?",["do","take","make","give"],"C","Hata yapmak \"make a mistake\" olur, do a mistake denmez."],
+["There was ___ traffic, so we were late.",["a lot of","a few","many","several"],"A","Traffic sayılmaz, many ve a few olmaz. A lot of ikisiyle de kullanılır."],
+["My car needs ___.",["to repair","repair it","repaired","repairing"],"D","Need sonrası -ing edilgen anlam verir: tamir edilmesi gerek. Aynısı: needs to be repaired."],
+["If I ___ you, I would apologise.",["will be","were","am","would be"],"B","Hayali koşulda were kullanılır: Yerinde olsam. Apologise özür dilemek."]],
+[["It is ___ today. Take your umbrella.",["raining day","rain","rains","rainy"],"D","Rain isim, rainy sıfattır: yağmurlu. \"It is\" sonrası sıfat gelir."],
+["What do bees make?",["Butter","Honey","Milk","Money"],"B","Bee arı, honey bal demektir. Money ise para, bir harf fark!"],
+["The opposite of \"left\" is ___.",["night","light","right","write"],"C","Right sağ demektir, aynı zamanda doğru anlamına gelir. Write yazmak, aynı okunur."],
+["Where does a fish live?",["In a nest","On a farm","In a tree","In water"],"D","Water su demektir. Nest kuş yuvasıdır."],
+["Please ___ quiet in the library.",["be","being","is","are"],"A","Rica ve emirde \"be\" yalın gelir."],
+["I usually get up early, but today I ___ up late.",["getting","was got","got","get"],"C","Today bugün olup bitmiş bir işi anlatıyor: got up."],
+["Which one is the opposite of \"noisy\"?",["Quick","Quiet","Queue","Quite"],"B","Quiet sessiz demektir. Quite oldukça, queue sıra (kuyruk)."],
+["\"Can I try this on?\" Where are you?",["In a clothes shop","At the dentist","In a restaurant","At a bus stop"],"A","Try on giyip denemek demektir."],
+["What does \"put up with\" mean?",["Raise a price","Wear","Tolerate","Build"],"C","Put up with katlanmak, sineye çekmek demektir."],
+["What does \"bring up a child\" mean?",["Wake a child","Visit a child","Lift a child","Raise a child"],"D","Bring up çocuk büyütmek, yetiştirmek demektir."]],
+[["Look at ___! He is dancing.",["him","he","his","she"],"A","At gibi edatlardan sonra \"him\" (onu, ona) gelir. He özne olarak kullanılır."],
+["What is the plural of \"foot\"?",["Feets","Feet","Footes","Foots"],"B","Foot düzensizdir: feet. Tooth da aynı: teeth."],
+["Don't ___ late!",["are","do","be","is"],"C","Emir cümlesinde \"be\" yalın kalır: Be quiet, don't be late."],
+["Which one is a drink?",["Meat","Rice","Lettuce","Lemonade"],"D","Lemonade limonata demektir. Lettuce marul, meat et."],
+["There aren't ___ people in the shop.",["little","many","much","a lot"],"B","People sayılabilir ve çoğuldur: many. \"A lot\" olsaydı arkasından \"of\" gelirdi."],
+["Which one is weather?",["Foggy","Funny","Famous","Friendly"],"A","Foggy sisli demektir. Famous ünlü, friendly arkadaş canlısı."],
+["She ___ her homework an hour ago.",["finishes","finishing","finished","has finished"],"C","Ago geçmişi gösterir: finished. Ago ile have kullanılmaz."],
+["She speaks English very ___.",["fine to","good","nice","well"],"D","Fiili anlatırken zarf gerekir: speak well. Good isimleri anlatır: good English."],
+["I ___ be late tomorrow, but I'm not sure.",["must","might","am going","will"],"B","Emin olunmayan ihtimal için \"might\" kullanılır."],
+["The letter ___ yesterday.",["sent","is sending","has sent","was sent"],"D","Mektup gönderilir, göndermez: was + üçüncü hal."]],
+[["___ is that man? He is my uncle.",["When","What","Who","Where"],"C","Kişi sorarken \"who\" kullanılır. What ne, where nerede demektir."],
+["We don't have school ___ Sunday.",["on","in","to","at"],"A","Günlerle \"on\" kullanılır: on Sunday. Aylarla in, saatlerle at."],
+["She has ___ orange bag.",["a","two","any","an"],"D","Orange sesli harfle başlar, önüne \"an\" gelir. Kuralı harf değil ses belirler: an hour, a university."],
+["This is my cat. ___ name is Pamuk.",["Is","Its","It","It's"],"B","Its onun demektir (hayvan ve eşya). It's ise \"it is\" kısaltmasıdır."],
+["What does \"cheer up\" mean?",["Speak louder","Get dressed","Be happier","Be quiet"],"C","Cheer up neşelen, üzülme demektir."],
+["Which sentence is correct?",["I'm afraid of dogs.","I have afraid of dogs.","I afraid dogs.","I'm afraid from dogs."],"A","Afraid sıfattır, be ile kullanılır ve \"of\" alır."],
+["How long does it ___ to get there?",["have","need for","last for","take"],"D","Süre \"take\" ile söylenir: It takes ten minutes."],
+["What do you call a person who cuts hair?",["A tailor","A hairdresser","A lawyer","A plumber"],"B","Hairdresser kuaför, plumber tesisatçı, tailor terzi, lawyer avukat."],
+["I wish I ___ more free time.",["have","will have","having","had"],"D","Şimdiki durum için dilekte wish sonrası geçmiş zaman gelir."],
+["I'm looking forward to ___ you.",["saw","seeing","see","seen"],"B","Look forward to sonrasındaki to edattır, -ing ister."]],
+[["The book is ___ the table.",["on","at","of","to"],"A","Yüzeyin üstünde \"on\" kullanılır. İçinde: in, altında: under."],
+["My sister ___ in a bank.",["work","to work","working","works"],"D","He, she, it ile geniş zamanda fiile -s eklenir: works."],
+["Are you ready? Yes, ___.",["I am","am I","I do","I'm"],"A","Are ile sorulan soruya am ile cevap verilir. Kısa cevabın sonunda \"I'm\" diye kısaltma olmaz."],
+["What is the opposite of \"big\"?",["Long","Tall","Wide","Small"],"D","Big büyük, small küçük demektir. Tall uzun boylu, long uzun, wide geniş."],
+["I couldn't sleep ___ the noise.",["although","because","because of","so"],"C","Because of sonrasında isim, because sonrasında cümle gelir."],
+["Turkey is ___ than Greece.",["bigger","biger","the biggest","more big"],"A","Tek heceli ve sesli-sessiz bitende son harf ikilenir: bigger."],
+["He ___ his leg while he was skiing.",["broken","broke","breaks","breaking"],"B","Break, broke, broken. Bir yerini kırmak: break your leg."],
+["I forgot ___ my umbrella.",["bringing to","brought","to bring","bring"],"C","Yapmayı unutmak: forget to do. Bring getirmek demektir."],
+["He stopped ___ because of his health.",["to smoke","smoking","smoke","smoked"],"B","Stop doing bırakmak, stop to do ise yapmak için durmak demektir."],
+["Would you mind if I ___ here?",["to sit","sitting","sat","am sit"],"C","Would you mind if sonrasında geçmiş zaman gelir, anlam şimdidir: Otursam olur mu?"]],
+[["Which sentence is correct?",["Where you live?","Where are you live?","Where does you live?","Where do you live?"],"D","Geniş zaman sorusunda you ile \"do\" gelir: Where do you live?"],
+["He ___ TV every evening.",["is watch","watching","watches","watch"],"C","Ch ile biten fiile he, she, it ile -es gelir: watches."],
+["\"How are you?\" \"___\"",["I'm from Izmir.","I'm fine, thanks.","I'm twenty.","I'm a teacher."],"B","How are you hal hatır sorar. Yaş için How old, meslek için What do you do sorulur."],
+["Which one is a place?",["Bottle","Finger","Blanket","Hospital"],"D","Hospital hastane demektir. Blanket battaniye, finger parmak."],
+["The baby is crying. Maybe she ___ hungry.",["has","does","is","feels to"],"C","Aç olmak be ile söylenir: she is hungry."],
+["This exercise is ___ than the first one.",["easiest","easier","more easy","easy"],"B","Y ile biten kısa sıfatta y, i olur: easier."],
+["What is a \"dessert\"?",["A kind of dress","A large desk","A very dry place","Something sweet after a meal"],"D","Dessert (iki s) tatlı, desert (tek s) çöl demektir."],
+["Who is the ___ person in your family?",["oldest","older","most old","old"],"A","Bir grubun \"en\"i: the + -est."],
+["He has been working here ___ he left school.",["for","until","since","while"],"C","Başlangıç noktası olan olayla \"since\" gelir."],
+["The film was worth ___.",["watching","watched","to watch","watch"],"A","Worth (değer) sonrasında -ing gelir."]],
+[["What does a baker sell?",["Bread","Medicine","Flowers","Shoes"],"A","Baker fırıncı, bread ekmek demektir."],
+["There are twelve ___ in a year.",["weeks","hours","months","days"],"C","Month ay demektir. Yılda 12 ay, 52 hafta (week) vardır."],
+["I have two ___.",["brother","brothers","a brother","brother's"],"B","İkiden fazla olunca çoğul -s gelir. Brother's ise \"kardeşin\" anlamı verir."],
+["What do you eat soup with?",["A knife","A comb","A spoon","A fork"],"C","Spoon kaşık, fork çatal, knife bıçak, comb tarak demektir."],
+["Take the medicine three ___ a day.",["time","hours","ones","times"],"D","Üç kez: three times. Bir kez once, iki kez twice."],
+["A bus ticket costs 2 pounds. How much are three tickets?",["6 pounds","8 pounds","5 pounds","3 pounds"],"A","Three tickets üç bilet: 3 × 2 = 6. Cost fiyatı olmak demektir."],
+["The train was late, ___ I missed the meeting.",["or","because","so","but"],"C","So bu yüzden demektir ve sonucu anlatır. Because sebebi anlatır."],
+["Why ___ you angry yesterday?",["are","was","did","were"],"D","You ile geçmişte \"were\" gelir. Angry sıfat olduğu için did kullanılmaz."],
+["You can't come in ___ you have a ticket.",["because","unless","so","if"],"B","Unless -medikçe demektir: Biletin olmadıkça giremezsin."],
+["Which one is closest to \"furious\"?",["Very fast","Very curious","Very hungry","Very angry"],"D","Furious öfkeden deliye dönmüş demektir. Curious ise meraklı."]]
+].map(r=>r.map(([q,o,a,e])=>({q,o,a,e,h:q.includes('___')?C:/^Which sentence/.test(q)?DC:'Doğru cevabı seç.'})));
 // ch: süreli ve puanlı, sadece profille görünür. lv: canlı oynanır, sonucu normal test gibi saklanır.
 const duel=(n,qs,lv)=>({id:(lv?'LV':'CH')+n,key:`en-test-${lv?'lv':'ch'}${n}`,name:`${lv?'Live ':''}Challenge ${n}`,art:lv?'live':'cup',info:lv?'Canlı oynandı, sonucu gör':'10 soru, her soru 30 saniye',ch:true,lv,lim:lv?20000:30000,chunk:5,Q:qs,K:qs.map(q=>[q.a,q.e]),
 rules:['İkiniz de aynı 10 soruyu çözersiniz, istediğiniz saatte.','Her soru için 30 saniyen var. Doğru cevap 10 puan, hızlı doğruya en fazla 5 puan ek.','Bir şıkka dokunduğun an cevabın verilmiş olur, geri dönüş yok.','Başlayınca ara verme: çıksan bile açık sorunun süresi işler.','Karşılaştırma ikiniz de bitirince açılır.']});
@@ -863,10 +1086,12 @@ story('OK10','The Lunch Thief','lunch','Hikâye · 8 soru',S10),
 drill(1,'First Steps','steps',G1),drill(2,'Everyday Words','words',G2),drill(3,'Yesterday','past',G3),drill(4,'At the Airport','plane',G4),
 drill(5,'Tricky Twins','twins',G5),drill(6,'If and When','fork',G6),drill(7,'Like a Local','talk',G7),
 place_(2,'32 soru, sesli, yaklaşık 20 dakika'),place_(3,'32 soru. Bir ay sonra çöz, gelişimini gör'),
-...ST.map(std)
+...ST.map(std),
+...POOL.map((q,i)=>i<4?duel(i+3,q):duel(i-1,q,true))
 ];
 // Zorluk: testteki soruların seviye aralığı (0 A1, 1 A2, 2 B1, 3 B2). Yeni test ekleyince buraya da yaz.
-const CEFR=['A1','A2','B1','B2'],LEVEL={OK5:[0,0],GR1:[0,0],OK1:[0,0],OK2:[0,1],OK4:[0,1],OK6:[0,1],GR2:[0,1],OK3:[1,1],OK7:[1,1],OK8:[1,1],GR3:[1,1],GR4:[1,1],GR5:[1,2],OK9:[1,2],GR6:[2,2],GR7:[2,3],ST1:[0,0],ST2:[0,0],ST3:[0,1],ST4:[1,1],ST5:[1,1],ST6:[1,2],ST7:[2,2],ST8:[2,3],OK10:[2,3],SV1:[0,3],SV2:[0,3],SV3:[0,3],CH1:[0,2],CH2:[0,2],LV1:[0,2],LV2:[0,2]};
+const CEFR=['A1','A2','B1','B2'],LEVEL={OK5:[0,0],GR1:[0,0],OK1:[0,0],OK2:[0,1],OK4:[0,1],OK6:[0,1],GR2:[0,1],OK3:[1,1],OK7:[1,1],OK8:[1,1],GR3:[1,1],GR4:[1,1],GR5:[1,2],OK9:[1,2],GR6:[2,2],GR7:[2,3],ST1:[0,0],ST2:[0,0],ST3:[0,1],ST4:[1,1],ST5:[1,1],ST6:[1,2],ST7:[2,2],ST8:[2,3],OK10:[2,3],SV1:[0,3],SV2:[0,3],SV3:[0,3]};
+for(const x of T)if(x.ch)LEVEL[x.id]=[0,2];
 const isSV=x=>/^SV/.test(x.id),SKILL=['Dilbilgisi','Kelime','Okuma','Dinleme'];
 // Seviye sonucu: by seviyelere, sk becerilere göre [doğru, sorulan]. Z: test erken bittiği için sorulmadı.
 // SV2 ve SV3'te bir seviye 8'de en az 5 ile geçilir ve seviyeler sırayla geçilir. SV1 kuralı cevap anahtarındaki tablodur.
@@ -1047,7 +1272,9 @@ function cards(){
   if(!pa)return;
   const wins=T.filter(x=>x.ch).map(x=>versus(x,load(x))).filter(Boolean),count=d=>wins.filter(v=>v.d===d).length;
   $('vs').innerHTML=`<b>Sen</b><span></span><b>${esc(pa.name)}</b><strong>${count(1)}</strong><span>-</span><strong>${count(-1)}</strong><p>${wins.length?`Kazanılan challenge${count(0)?`, ${count(0)} berabere`:''}. Takım puanınız: ${wins.reduce((n,v)=>n+v.m+v.p,0)}`:'İlk challenge\'ı ikiniz de bitirince skor burada başlar.'}</p>`;
-  $('chcards').innerHTML=(canLive?`<button data-live>${ART.live}<b lang="en">Live Challenge</b>${gauge(T.find(x=>x.lv))}<span>10 soru, ikiniz aynı anda</span><em>${pwait?`${esc(pa.name)} seni bekliyor, hemen gir!`:'Canlı oyna'}</em></button>`:'')+T.map((x,i)=>x.ch?card(x,i):'').join('');
+  const lives=T.map((x,i)=>({x,i,o:x.lv&&load(x)})).filter(y=>y.o&&y.o.f).sort((p,q)=>(q.o.ts||0)-(p.o.ts||0));
+  $('chcards').innerHTML=(canLive?`<button data-live>${ART.live}<b lang="en">Live Challenge</b>${gauge(T.find(x=>x.lv))}<span>10 soru, ikiniz aynı anda. ${lives.length} / ${T.filter(x=>x.lv).length} tur oynandı</span><em>${pwait?`${esc(pa.name)} seni bekliyor, hemen gir!`:'Canlı oyna'}</em></button>`:'')+(lives[0]?card(lives[0].x,lives[0].i):'')+T.map((x,i)=>x.ch&&!x.lv?card(x,i):'').join('');
+  $('oldlive').hidden=lives.length<2;$('oldlive').querySelector('summary').textContent=`Eski canlı oyunlar (${lives.length-1})`;$('oldcards').innerHTML=lives.slice(1).map(y=>card(y.x,y.i)).join('');
   const turn=T.filter(x=>x.ch&&!x.lv&&pa.tests[x.id]?.f&&!load(x).f).length+(pwait?1:0);
   $('bch').hidden=!turn;$('bch').innerHTML=`${turn}<span class="sr"> oyun seni bekliyor</span>`;
 }
@@ -1199,19 +1426,28 @@ const lcall=async m=>{
 };
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 let keep=null;
+// Sunucu set adında tek rakam taşır (LV0-LV9), sayfada 20 set var. Setin hangi yarıdan olduğu oyunun başladığı andan
+// okunur: 4 saniyelik dilimler sırayla 1-10 ve 11-20 demektir. Oyunun saati iki telefonda da aynı olduğu için ikisi aynı soruları görür.
+const SLOT=4000,half=t=>Math.floor(t/SLOT)%2,liveNo=x=>+x.id.slice(2);
+const liveSet=g=>`LV${(+g.set[2]||10)+10*half(g.id)}`;
+// Hiç açılmamış set önce, hepsi oynandıysa en uzun süredir oynanmayan. Yarıda kalan oyunun soruları da görülmüş sayılır.
+const used=()=>read('en-live-used')||{};
+const nextLive=()=>{const u=used();return T.filter(x=>x.lv).map(x=>({x,at:Math.max(u[x.id]||0,load(x).f?read(x.key).ts||1:0)})).sort((a,b)=>a.at-b.at)[0].x};
 async function liveStart(){
-  // Oynanmamış set önce, hepsi oynandıysa en eski oynanan
-  const set=T.filter(x=>x.lv).map(x=>[load(x).f?read(x.key).ts:0,x.id]).sort((a,b)=>a[0]-b[0])[0][1],L=lv={game:null,off:0,key:''};
+  const n=liveNo(nextLive()),L=lv={game:null,off:null,key:''};
   hub=true;show(true);
   while(lv===L&&!L.over){
-    try{const at=Date.now(),d=await lcall(L.game?{op:'poll'}:{op:'join',set});if(lv!==L)return;L.off=d.now-(at+Date.now())/2;L.err=false;liveTake(L,d)}
+    // Seçilen setin yarısına ait dilim gelmeden oyuna girilmez (en çok birkaç saniye)
+    if(!L.game&&L.off!==null){const p=(Date.now()+L.off)%(2*SLOT)-(n>10?SLOT:0);if(p<300||p>2800){await wait(250);continue}}
+    try{const at=Date.now(),d=await lcall(L.game?{op:'poll'}:L.off===null?{op:'peek'}:{op:'join',set:'LV'+n%10});if(lv!==L)return;L.off=d.now-(at+Date.now())/2;L.err=false;liveTake(L,d)}
     catch{if(lv!==L)return;L.err=true;liveDraw()}
-    const g=L.game;await wait(document.hidden?3000:!g?2000:g.phase==='ask'?800:Math.max(150,Math.min(800,g.until-Date.now()-L.off+50)));
+    const g=L.game;await wait(document.hidden?3000:!g?1000:g.phase==='ask'?800:Math.max(150,Math.min(800,g.until-Date.now()-L.off+50)));
   }
 }
 function liveTake(L,d){
   const g=d.game;
   if(!g){L.game=null;liveDraw();return}
+  g.set=liveSet(g);if(g.phase==='ask'&&L.used!==g.id){L.used=g.id;write('en-live-used',{...used(),[g.set]:Date.now()})}
   // Yolda gecikmiş eski bir cevap ekranı geri almasın
   if(L.game&&L.game.id===g.id&&(g.q<L.game.q||g.q===L.game.q&&L.game.phase==='show'&&g.phase==='ask'))return;
   L.game=g;
@@ -1266,7 +1502,7 @@ setInterval(async()=>{
   if(!canLive||!pa||!hub||lv||document.hidden)return;
   try{const d=await lcall({op:'peek'});if(!!d.wait!==pwait){pwait=!!d.wait;if(hub&&!lv&&!/TEXTAREA|INPUT/.test(document.activeElement?.tagName))cards()}}catch{}
 },10000);
-$('cards').onclick=$('lcards').onclick=$('chcards').onclick=e=>{const c=e.target.closest('button');if(!c)return;if('live'in c.dataset){liveStart();return}t=T[+c.dataset.i];s=load(t);if(s.f)s.v='done';else if(s.a.some(has))s.v='test';hub=false;nav();show(true)};
+$('cards').onclick=$('lcards').onclick=$('oldcards').onclick=$('chcards').onclick=e=>{const c=e.target.closest('button');if(!c)return;if('live'in c.dataset){liveStart();return}t=T[+c.dataset.i];s=load(t);if(s.f)s.v='done';else if(s.a.some(has))s.v='test';hub=false;nav();show(true)};
 $('start').onclick=()=>{s.v='test';save();show(true)};
 for(const i of['leave','quit','home'])$(i).onclick=toHub;
 $('hear').onclick=()=>{
