@@ -3,11 +3,14 @@
 <title>İngilizce seviye testi</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f3fc4" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#2b4bd2" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d1530);--ink:light-dark(#111a3a,#f1f3fc);--soft:light-dark(#53597a,#b3bbdc);--line:light-dark(#bcc3dd,#46528a);--blue:light-dark(#1f3fc4,#2b4bd2);--pick:light-dark(#e3e9ff,#24367f);--sun:#ffc933}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html{-webkit-tap-highlight-color:transparent}
+button:active,.go:active{opacity:.75}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 [hidden]{display:none!important}
 h1,h2,p{margin:0}
@@ -21,12 +24,10 @@ button,.go{min-height:52px;border-radius:14px;border:0;padding:12px 20px;font-we
 .go{display:block;background:var(--sun);color:#111a3a;width:100%;text-align:center;text-decoration:none}
 .go:disabled{opacity:.45;cursor:default}
 .ghost{background:none;border:2px solid var(--line)}
-.full{min-height:100%;display:flex;flex-direction:column}
-.full>.in{padding-block:36px 28px;display:grid;gap:18px}
 #intro ul{margin:0;padding-left:20px;display:grid;gap:8px}
 .steps{display:flex;align-items:flex-end;gap:6px;height:190px}
 .steps div{flex:1;background:#ffffff2e;border-radius:12px 12px 0 0;padding:10px;font-weight:800;font-size:22px}
-#test{min-height:100%;display:flex;flex-direction:column}
+#test{min-height:100dvh;display:flex;flex-direction:column}
 #test header .in{padding-block:14px;display:flex;align-items:center;gap:14px;font-weight:600}
 #track{flex:1;height:10px;border-radius:9px;background:#ffffff3d;overflow:hidden}
 #bar{height:100%;background:var(--sun);border-radius:9px;transition:width .2s}
@@ -39,11 +40,22 @@ button,.go{min-height:52px;border-radius:14px;border:0;padding:12px 20px;font-we
 #opts button[aria-pressed=true]{border-color:var(--blue);background:var(--pick);box-shadow:inset 0 0 0 1px var(--blue)}
 #opts .dk{border-style:dashed;color:var(--soft)}
 #word{width:100%;min-height:56px;border:2px solid var(--line);border-radius:14px;background:none;padding:10px 16px;font-size:20px}
-#nav{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line)}
-#nav .in{display:flex;gap:10px;padding-block:12px calc(12px + env(safe-area-inset-bottom,0px))}
-#nav .go{flex:1}
+.foot{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line)}
+.foot .in{display:flex;gap:10px;padding-block:12px calc(12px + env(safe-area-inset-bottom,0px))}
+.foot .go{flex:1}
+textarea,#name{width:100%;border:2px solid var(--line);border-radius:14px;background:none;font:inherit;font-size:17px;color:inherit;padding:10px 14px;resize:none;field-sizing:content;min-height:52px;-webkit-appearance:none;appearance:none}
+#book{min-height:150px}#note{min-height:84px}
+label{display:block;font-weight:600;margin:22px 0 6px}
+.soft{color:var(--soft);font-size:15px}
+#intro .blue .in{padding-block:36px 28px;display:grid;gap:18px}
+#intro main{padding-block:28px 48px;margin:0 auto;display:grid;gap:12px}
+#intro main label{margin:14px 0 -6px}
+#intro h2{font-size:24px;line-height:1.2}
+.mine{border-left:3px solid var(--sun);padding-left:12px}
+.un{justify-self:start;min-height:44px;padding:8px 16px;font-size:15px;margin-top:6px}
+.un[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#111a3a}
 #code{background:#fff;color:#111a3a;border-radius:14px;padding:18px;font-size:21px;font-weight:800;line-height:1.4;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
-#done .ghost{border-color:#ffffff8c}
+#done .blue .ghost{border-color:#ffffff8c}
 #done .blue .in{padding-block:36px 28px;display:grid;gap:16px}
 #done main{padding-block:28px 48px;margin:0 auto}
 #done h2{font-size:24px;line-height:1.2;margin-bottom:12px}
@@ -52,32 +64,42 @@ button,.go{min-height:52px;border-radius:14px;border:0;padding:12px 20px;font-we
 #list h3{margin:0;font-size:18px;line-height:1.35}
 #list small{font-size:15px;color:var(--soft)}
 .ok,.no{font-weight:600}.ok{color:light-dark(#1f3fc4,#a9bbff)}.no{color:light-dark(#a34700,#ffb36b)}
+@media(max-width:480px){.in{padding-inline:16px}.steps{height:120px}.steps div{font-size:18px;padding:6px 10px}#intro .blue .in{padding-block:24px;gap:14px}h1{font-size:32px}#q{font-size:22px;margin-bottom:16px}#test main{padding-block:18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 
-<section id="intro" class="blue full"><div class="in">
-<h1>Merhaba, İngilizcen hangi basamakta?</h1>
+<section id="intro"><div class="blue"><div class="in">
+<h1 id="hello">Merhaba, İngilizcen hangi basamakta?</h1>
 <div class="steps" aria-hidden="true"><div style="height:34%">A1</div><div style="height:56%">A2</div><div style="height:78%">B1</div><div style="height:100%">B2</div></div>
 <p>20 soru, yaklaşık 10 dakika. Sorular giderek zorlaşıyor, sonlara doğru zorlanman normal.</p>
-<ul><li>Sözlük, çeviri ya da yardım kullanma.</li><li>Emin değilsen tahmin etme, <b>Bilmiyorum</b> seçeneğine dokun. Sonuç böyle daha doğru çıkar.</li><li>Bitince doğru ve yanlışlarını göreceksin, bir de kod çıkacak. Kodu WhatsApp'tan gönder.</li></ul>
+<ul><li>Sözlük, çeviri ya da yardım kullanma.</li><li>Emin değilsen tahmin etme, <b>Bilmiyorum</b> seçeneğine dokun. Sonuç böyle daha doğru çıkar.</li><li>Her sorunun altına düşünceni yazabilirsin: neden o cevabı seçtin, nerede takıldın? Türkçe yaz.</li><li>Bitince doğru ve yanlışlarını göreceksin. Anlamadıklarını işaretle, hepsini tek mesajla WhatsApp'tan gönder.</li></ul>
+<p id="status" hidden></p>
 <button class="go" id="start">Teste başla</button>
-</div></section>
+</div></div>
+<main class="in"><h2>Defterim</h2>
+<p class="soft">Test dışında aklına takılanları buraya yaz: anlamadığın bir kelime, bir kural, duyduğun bir cümle.</p>
+<textarea id="book" rows="6" aria-label="Defterim" placeholder="Örneğin: for ile since farkını karıştırıyorum"></textarea>
+<a class="go" id="bookwa" target="_blank" rel="noopener">Defterimi WhatsApp ile gönder</a>
+<button class="ghost" id="bookcopy">Defterimi kopyala</button>
+<label for="name">Adın (sadece bu telefonda görünür)</label><input id="name" maxlength="30" autocomplete="off">
+<p class="soft">Yazdıkların sadece bu telefonda durur, sen göndermeden kimse görmez.</p></main></section>
 
 <section id="test" hidden>
 <header class="blue"><div class="in"><span id="num"></span><div id="track"><div id="bar"></div></div></div></header>
-<main class="in"><p id="text" lang="en"></p><p id="hint"></p><h2 id="q" lang="en" tabindex="-1"></h2><div id="opts"></div></main>
-<div id="nav"><div class="in"><button class="ghost" id="back">Geri</button><button class="go" id="next">Sonraki</button></div></div>
+<main class="in"><p id="text" lang="en"></p><p id="hint"></p><h2 id="q" lang="en" tabindex="-1"></h2><div id="opts"></div>
+<label for="note">Düşüncen (isteğe bağlı)</label><textarea id="note" rows="3" placeholder="Neden bunu seçtin? Nerede takıldın?"></textarea></main>
+<div id="nav" class="foot"><div class="in"><button class="ghost" id="back">Geri</button><button class="go" id="next">Sonraki</button></div></div>
 </section>
 
 <section id="done" hidden><div class="blue"><div class="in">
 <h1 id="end" tabindex="-1">Bitti, eline sağlık!</h1>
 <p id="sum"></p>
-<p>Önce bu kodu olduğu gibi gönder. Seviyen ve çalışman gereken konular bu koddan çıkarılacak.</p>
+<p>Açıklamaları oku, anlamadıklarını işaretle, sonra aşağıdaki butonla gönder. Bu kod, düşüncelerin ve soruların tek mesajda gider.</p>
 <p id="code" translate="no"></p>
-<a class="go" id="wa" target="_blank" rel="noopener">WhatsApp ile gönder</a>
-<button class="ghost" id="copy">Kodu kopyala</button>
+<button class="ghost" id="home">Ana sayfa ve defterim</button>
 </div></div>
-<main class="in"><h2>Cevapların ve açıklamaları</h2><ol id="list"></ol></main></section>
+<main class="in"><h2>Cevapların ve açıklamaları</h2><ol id="list"></ol></main>
+<div class="foot"><div class="in"><button class="ghost" id="copy">Kopyala</button><a class="go" id="wa" target="_blank" rel="noopener">WhatsApp ile gönder</a></div></div></section>
 
 <script>
 {
@@ -131,7 +153,9 @@ const K=[
 const KEY='en-level-test-sv1',$=i=>document.getElementById(i);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // a[i]: şıklı soruda 'A'-'D' ya da 'X' (bilmiyorum), yazmalı soruda {w:'...'} ya da 'X'
-let s={v:'intro',i:0,a:[]};
+// n: soruya yazılan düşünce, u: "anlamadım" işareti ve sorusu, f: test bitti
+let s={v:'intro',i:0,a:[],n:{},u:{},f:false},b={text:'',name:''};
+const BOOK='en-notebook',saveBook=()=>{try{localStorage.setItem(BOOK,JSON.stringify(b))}catch{}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}};
 const word=x=>x&&x.w?x.w.trim().toLowerCase().replace(/[\s-]+/g,'_'):'';
 const has=x=>typeof x==='string'||!!word(x);
@@ -142,11 +166,38 @@ function code(){
 function show(focus){
   for(const v of['intro','test','done'])$(v).hidden=s.v!==v;
   if(s.v==='test')ask(focus);
-  if(s.v==='done'){
-    review();$('code').textContent=code();$('copy').textContent='Kodu kopyala';
-    $('wa').href='https://wa.me/?text='+encodeURIComponent('İngilizce testi kodum: '+code());
-  }
+  if(s.v==='intro')home();
+  if(s.v==='done'){review();$('code').textContent=code();links()}
   if(focus){scrollTo(0,0);if(s.v==='done')$('end').focus({preventScroll:true})}
+}
+function home(){
+  const n=s.a.filter(has).length;
+  $('hello').textContent=`Merhaba${b.name?' '+b.name:''}, İngilizcen hangi basamakta?`;
+  $('start').textContent=s.f?'Sonuçlarımı aç':n?'Teste devam et':'Teste başla';
+  $('status').hidden=!s.f&&!n;$('status').textContent=s.f?'Bu testi bitirdin. Sonuçların ve notların duruyor.':`${n} soruyu cevapladın, kaldığın yerden devam edebilirsin.`;
+  $('book').value=b.text;$('name').value=b.name;links();
+}
+const flat=t=>String(t||'').trim().replace(/\s*\n\s*/g,' / ');
+function message(){
+  const pick=o=>Q.map((q,i)=>i in o?`S${i+1}: ${flat(o[i])||'(sadece işaretledi)'}`:'').filter(Boolean);
+  const th=pick(Object.fromEntries(Object.entries(s.n).filter(e=>flat(e[1])))),un=pick(s.u);
+  return['İngilizce testi kodum: '+code(),...(th.length?['','Düşüncelerim:',...th]:[]),...(un.length?['','Anlamadıklarım:',...un]:[])].join('\n');
+}
+const bookMessage=()=>'İngilizce defterim:\n'+b.text.trim();
+// Çok uzun metin WhatsApp linkine sığmaz; o zaman kopyalayıp yapıştırılır
+function link(a,copy,text,label){
+  const url='https://wa.me/?text='+encodeURIComponent(text),long=url.length>6000;
+  a.href=long?'https://wa.me/?text=':url;a.textContent=label;a.hidden=long;
+  copy.textContent=long?'Mesaj uzun: kopyala, WhatsApp\'a yapıştır':'Kopyala';
+}
+function links(){
+  if(s.v==='done')link($('wa'),$('copy'),message(),'WhatsApp ile gönder');
+  const e=!b.text.trim();link($('bookwa'),$('bookcopy'),bookMessage(),'Defterimi WhatsApp ile gönder');
+  if(e)$('bookwa').hidden=true;$('bookcopy').hidden=e;
+}
+async function copy(btn,text){
+  try{await navigator.clipboard.writeText(text);btn.textContent='Kopyalandı'}
+  catch{btn.textContent='Kopyalanamadı, WhatsApp butonunu dene'}
 }
 function review(){
   let n=0;
@@ -154,7 +205,7 @@ function review(){
     const x=s.a[i],[k,why]=K[i],ok=q.o?x===k:word(x)===k,say=c=>q.o?q.o['ABCD'.indexOf(c)]:c;
     if(ok)n++;
     const mine=x==='X'?'':q.o?say(x):x.w.trim();
-    return `<li><small>Soru ${i+1}</small>${q.x?`<span lang="en">${esc(q.x)}</span>`:''}<h3 lang="en">${esc(q.q.replace('___','_____'))}</h3><span class="${ok?'ok':'no'}">${ok?'✓ Doğru: ':x==='X'?'? Bilmiyorum dedin':'✗ Yanlış: '}<span lang="en">${esc(mine)}</span></span>${ok?'':`<span>Doğru cevap: <b lang="en">${esc(say(k))}</b></span>`}<span>${esc(why)}</span></li>`}).join('');
+    return `<li><small>Soru ${i+1}</small>${q.x?`<span lang="en">${esc(q.x)}</span>`:''}<h3 lang="en">${esc(q.q.replace('___','_____'))}</h3><span class="${ok?'ok':'no'}">${ok?'✓ Doğru: ':x==='X'?'? Bilmiyorum dedin':'✗ Yanlış: '}<span lang="en">${esc(mine)}</span></span>${ok?'':`<span>Doğru cevap: <b lang="en">${esc(say(k))}</b></span>`}<span>${esc(why)}</span>${flat(s.n[i])?`<p class="mine">Düşüncen: ${esc(flat(s.n[i]))}</p>`:''}<button class="ghost un" data-i="${i}" aria-pressed="${i in s.u}">${i in s.u?'? Anlamadım, işaretli':'Burayı anlamadım'}</button><textarea data-i="${i}" rows="2" aria-label="Soru ${i+1}: neyi anlamadın?" placeholder="Neyi anlamadın? Türkçe yaz (isteğe bağlı)" ${i in s.u?'':'hidden'}>${esc(s.u[i]||'')}</textarea></li>`}).join('');
   $('sum').textContent=`20 sorudan ${n} doğru. Hangilerini bildiğin aşağıda, açıklamalarıyla birlikte.`;
 }
 function ask(focus){
@@ -164,6 +215,7 @@ function ask(focus){
   $('hint').textContent=q.h;$('q').textContent=q.q.replace('___','_____');
   $('opts').innerHTML=(q.o?q.o.map((o,i)=>`<button lang="en" data-o="${'ABCD'[i]}">${esc(o)}</button>`).join(''):'<input id="word" lang="en" maxlength="30" aria-label="Cevabın" placeholder="Cevabını yaz" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next">')+'<button class="dk" data-o="X">Bilmiyorum</button>';
   if(!q.o)$('word').value=s.a[s.i]?.w||'';
+  $('note').value=s.n[s.i]||'';
   $('back').hidden=s.i===0;$('next').textContent=s.i===Q.length-1?'Testi bitir':'Sonraki';
   mark();
   if(focus)$('q').focus({preventScroll:true});
@@ -174,20 +226,32 @@ function mark(){
 }
 function go(){
   if($('next').disabled)return;
-  if(s.i<Q.length-1)s.i++;else s.v='done';
+  if(s.i<Q.length-1)s.i++;else{s.v='done';s.f=true}
   save();show(true);
 }
-$('start').onclick=()=>{s={v:'test',i:0,a:[]};save();show(true)};
+$('start').onclick=()=>{s.v=s.f?'done':'test';save();show(true)};
+$('home').onclick=()=>{s.v='intro';save();show(true)};
+$('note').oninput=e=>{s.n[s.i]=e.target.value;save()};
+$('book').oninput=e=>{b.text=e.target.value;saveBook();links()};
+$('name').oninput=e=>{b.name=e.target.value.trim();saveBook();$('hello').textContent=`Merhaba${b.name?' '+b.name:''}, İngilizcen hangi basamakta?`};
+$('bookcopy').onclick=e=>copy(e.target,bookMessage());
+$('list').onclick=e=>{
+  const t=e.target.closest('.un');if(!t)return;
+  const i=t.dataset.i,on=!(i in s.u),area=t.nextElementSibling;
+  // İşaret kalkınca yazılan silinmesin: metin kutuda durur, tekrar işaretlenirse geri gelir
+  if(on)s.u[i]=area.value;else delete s.u[i];
+  t.setAttribute('aria-pressed',on);t.textContent=on?'? Anlamadım, işaretli':'Burayı anlamadım';area.hidden=!on;save();links();
+};
+$('list').oninput=e=>{s.u[e.target.dataset.i]=e.target.value;save();links()};
 $('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;s.a[s.i]=b.dataset.o;if($('word'))$('word').value='';save();mark()};
 $('opts').oninput=e=>{s.a[s.i]={w:e.target.value};save();mark()};
 $('opts').onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='word'){e.preventDefault();go()}};
 $('next').onclick=go;
 $('back').onclick=()=>{s.i--;save();show(true)};
-$('copy').onclick=async()=>{
-  try{await navigator.clipboard.writeText(code());$('copy').textContent='Kopyalandı'}
-  catch{getSelection().selectAllChildren($('code'));$('copy').textContent='Kod seçildi, üstüne basılı tutup kopyala'}
-};
-try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&['intro','test','done'].includes(o.v)&&Array.isArray(o.a)&&Q[o.i])s=o}catch{}
+$('copy').onclick=e=>copy(e.target,message());
+// Eski sürümde başlanmış ya da bitmiş test de açılır (n, u, f alanları sonradan eklendi)
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&['intro','test','done'].includes(o.v)&&Array.isArray(o.a)&&Q[o.i])s={n:{},u:{},f:o.v==='done',...o}}catch{}
+try{const o=JSON.parse(localStorage.getItem(BOOK));if(o)b={text:String(o.text||''),name:String(o.name||'')}}catch{}
 show(false);
 }
 </script></body></html>
