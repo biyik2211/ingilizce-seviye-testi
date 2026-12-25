@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>İngilizce seviye testi</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1530);--ink:light-dark(#111a3a,#f1f3fc);--soft:light-dark(#53597a,#b3bbdc);--line:light-dark(#bcc3dd,#46528a);--blue:light-dark(#1f3fc4,#2b4bd2);--pick:light-dark(#e3e9ff,#24367f);--sun:#ffc933}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+h1,h2,p{margin:0}
+h1{font-size:clamp(34px,9vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}
+h1:focus,#q:focus{outline:0}
+.in{width:100%;max-width:640px;margin:auto;padding:0 20px}
+.blue{background:var(--blue);color:#fff}
+button,input,.go{font:inherit;color:inherit}
+button,.go{min-height:52px;border-radius:14px;border:0;padding:12px 20px;font-weight:600;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.go{display:block;background:var(--sun);color:#111a3a;width:100%;text-align:center;text-decoration:none}
+.go:disabled{opacity:.45;cursor:default}
+.ghost{background:none;border:2px solid var(--line)}
+.full{min-height:100%;display:flex;flex-direction:column}
+.full>.in{padding-block:36px 28px;display:grid;gap:18px}
+#intro ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.steps{display:flex;align-items:flex-end;gap:6px;height:190px}
+.steps div{flex:1;background:#ffffff2e;border-radius:12px 12px 0 0;padding:10px;font-weight:800;font-size:22px}
+#test{min-height:100%;display:flex;flex-direction:column}
+#test header .in{padding-block:14px;display:flex;align-items:center;gap:14px;font-weight:600}
+#track{flex:1;height:10px;border-radius:9px;background:#ffffff3d;overflow:hidden}
+#bar{height:100%;background:var(--sun);border-radius:9px;transition:width .2s}
+#test main{flex:1;padding-block:24px;margin:0 auto}
+#text{background:var(--pick);border-radius:14px;padding:14px 16px;margin-bottom:18px}
+#hint{color:var(--soft);font-size:15px;margin-bottom:6px}
+#q{font-size:24px;line-height:1.3;font-weight:800;margin-bottom:20px}
+#opts{display:grid;gap:10px}
+#opts button{text-align:left;background:none;border:2px solid var(--line);width:100%}
+#opts button[aria-pressed=true]{border-color:var(--blue);background:var(--pick);box-shadow:inset 0 0 0 1px var(--blue)}
+#opts .dk{border-style:dashed;color:var(--soft)}
+#word{width:100%;min-height:56px;border:2px solid var(--line);border-radius:14px;background:none;padding:10px 16px;font-size:20px}
+#nav{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line)}
+#nav .in{display:flex;gap:10px;padding-block:12px calc(12px + env(safe-area-inset-bottom,0px))}
+#nav .go{flex:1}
+#code{background:#fff;color:#111a3a;border-radius:14px;padding:18px;font-size:21px;font-weight:800;line-height:1.4;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+#done .ghost{border-color:#ffffff8c}
+#done .blue .in{padding-block:36px 28px;display:grid;gap:16px}
+#done main{padding-block:28px 48px;margin:0 auto}
+#done h2{font-size:24px;line-height:1.2;margin-bottom:12px}
+#list{list-style:none;margin:0;padding:0}
+#list li{padding:16px 0;border-top:1px solid var(--line);display:grid;gap:4px}
+#list h3{margin:0;font-size:18px;line-height:1.35}
+#list small{font-size:15px;color:var(--soft)}
+.ok,.no{font-weight:600}.ok{color:light-dark(#1f3fc4,#a9bbff)}.no{color:light-dark(#a34700,#ffb36b)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+
+<section id="intro" class="blue full"><div class="in">
+<h1>Merhaba, İngilizcen hangi basamakta?</h1>
+<div class="steps" aria-hidden="true"><div style="height:34%">A1</div><div style="height:56%">A2</div><div style="height:78%">B1</div><div style="height:100%">B2</div></div>
+<p>20 soru, yaklaşık 10 dakika. Sorular giderek zorlaşıyor, sonlara doğru zorlanman normal.</p>
+<ul><li>Sözlük, çeviri ya da yardım kullanma.</li><li>Emin değilsen tahmin etme, <b>Bilmiyorum</b> seçeneğine dokun. Sonuç böyle daha doğru çıkar.</li><li>Bitince doğru ve yanlışlarını göreceksin, bir de kod çıkacak. Kodu WhatsApp'tan gönder.</li></ul>
+<button class="go" id="start">Teste başla</button>
+</div></section>
+
+<section id="test" hidden>
+<header class="blue"><div class="in"><span id="num"></span><div id="track"><div id="bar"></div></div></div></header>
+<main class="in"><p id="text" lang="en"></p><p id="hint"></p><h2 id="q" lang="en" tabindex="-1"></h2><div id="opts"></div></main>
+<div id="nav"><div class="in"><button class="ghost" id="back">Geri</button><button class="go" id="next">Sonraki</button></div></div>
+</section>
+
+<section id="done" hidden><div class="blue"><div class="in">
+<h1 id="end" tabindex="-1">Bitti, eline sağlık!</h1>
+<p id="sum"></p>
+<p>Önce bu kodu olduğu gibi gönder. Seviyen ve çalışman gereken konular bu koddan çıkarılacak.</p>
+<p id="code" translate="no"></p>
+<a class="go" id="wa" target="_blank" rel="noopener">WhatsApp ile gönder</a>
+<button class="ghost" id="copy">Kodu kopyala</button>
+</div></div>
+<main class="in"><h2>Cevapların ve açıklamaları</h2><ol id="list"></ol></main></section>
+
+<script>
+{
+// Şıkların sırası değişirse kodun anlamı da değişir; VER artırılıp anahtar güncellenmeli.
+const VER='SV1',C='Boşluğa hangisi gelir?',W='Parantezdeki kelimeyi doğru biçimde yaz.',R='Metne göre hangisi doğru?';
+const Q=[
+{h:C,q:'She ___ a teacher.',o:['are','is','am','be']},
+{h:C,q:'___ you like coffee?',o:['Are','Does','Do','Is']},
+{h:C,q:"My mother's sister is my ___.",o:['aunt','cousin','niece','daughter']},
+{h:C,q:'There ___ two chairs in the kitchen.',o:['is','has','have','are']},
+{h:C,q:"I get up ___ seven o'clock.",o:['in','at','on','to']},
+{h:W,q:'We ___ (go) to the cinema last night.'},
+{h:W,q:'Istanbul is ___ (big) than Ankara.'},
+{h:C,q:"She can't talk now. She ___ a shower.",o:['has','have','had','is having']},
+{h:C,q:'How ___ money do you have?',o:['much','many','long','often']},
+{h:C,q:'Look at those dark clouds! It ___ rain.',o:['goes to','will to','is going to','going to']},
+{h:R,x:'The museum is open every day except Monday. Tickets are free for children under 12.',q:'Which sentence is true?',o:['The museum is only open on Monday.','You can visit the museum on Sunday.','All visitors need to buy a ticket.','Children cannot enter the museum.']},
+{h:C,q:"This is a hospital. You ___ smoke here. It's not allowed.",o:["mustn't","don't have to","needn't","couldn't"]},
+{h:C,q:'I ___ in this city since 2019.',o:['live','am living','have lived','lived']},
+{h:C,q:'If it rains tomorrow, we ___ at home.',o:['stayed','will stay','would stay','have stayed']},
+{h:C,q:'When I got home, my brother ___ TV.',o:['was watching','watches','has watched','is watching']},
+{h:C,q:'This bridge ___ in 1973.',o:['built','has built','was building','was built']},
+{h:C,q:"I'm really looking forward ___ you.",o:['to see','to seeing','seeing','see']},
+{h:R,x:"Emma used to drive to work, but since petrol became so expensive, she has been taking the bus. It takes longer, but she doesn't mind because she can read on the way.",q:'Which sentence is true?',o:['Emma still drives to work every day.','The bus is faster than her car.','Emma is happy enough to travel by bus.','Emma reads while she is driving.']},
+{h:C,q:'By the time we arrived, the film ___.',o:['has already started','had already started','already starts','would already start']},
+{h:C,q:'If I ___ about the traffic, I would have left earlier.',o:['knew','have known','would know','had known']}
+];
+// Sırayla doğru cevap (şık harfi ya da yazılacak kelime) ve açıklama
+const K=[
+['B','He, she, it ile "is" kullanılır.'],
+['C','Geniş zamanda I, you, we, they ile soru "Do" ile kurulur. "Does" he, she, it içindir.'],
+['A','Annenin kız kardeşi teyzedir: aunt. Hala da aynı kelimedir. Cousin kuzen, niece kız yeğen demektir.'],
+['D','Çoğul bir şeyin var olduğunu söylerken "there are" kullanılır.'],
+['B','Saatlerle "at", günlerle "on", ay ve yıllarla "in" kullanılır.'],
+['went','"Last night" geçmiş zamandır. "Go" düzensiz bir fiildir, geçmiş hali "went" olur.'],
+['bigger','Kısa sıfatlara karşılaştırmada -er eklenir. "Big" kelimesinde son harf ikilenir: bigger.'],
+['D','Tam şu anda olan bir iş için am / is / are + -ing kullanılır.'],
+['A','"Money" İngilizcede sayılamaz, bu yüzden "how much" denir. Sayılabilenlerle "how many" kullanılır.'],
+['C','Şu anki bir işarete bakıp tahmin yaparken "be going to" kullanılır. "Will"den sonra "to" gelmez.'],
+['B','"Except Monday" pazartesi hariç demektir. Yani müze pazar günü açıktır.'],
+['A','"Mustn\'t" yasak anlamı verir. "Don\'t have to" ise yasak değil, "gerek yok" demektir.'],
+['C','Geçmişte başlayıp hâlâ süren durumlarda, "since" ile have / has + fiilin 3. hali kullanılır.'],
+['B','Gerçekleşebilecek bir koşulda "if" tarafı geniş zaman, sonuç tarafı "will" olur.'],
+['A','Geçmişte bir olay olduğunda zaten sürmekte olan iş was / were + -ing ile anlatılır.'],
+['D','Köprü kendisi inşa etmez, inşa edilir. Geçmişte edilgen yapı: was / were + fiilin 3. hali.'],
+['B','"Look forward to" sabırsızlıkla beklemek demektir. Buradaki "to" edattır, ardından -ing gelir.'],
+['C','"Used to drive" eskiden arabayla giderdi, "doesn\'t mind" ise rahatsız olmuyor demektir.'],
+['B','Geçmişteki iki olaydan daha önce olanı "had" + fiilin 3. hali ile anlatılır.'],
+['D','Geçmişte olmamış bir durumu hayal ederken "if" tarafında "had" + fiilin 3. hali kullanılır.']
+];
+const KEY='en-level-test-sv1',$=i=>document.getElementById(i);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// a[i]: şıklı soruda 'A'-'D' ya da 'X' (bilmiyorum), yazmalı soruda {w:'...'} ya da 'X'
+let s={v:'intro',i:0,a:[]};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}};
+const word=x=>x&&x.w?x.w.trim().toLowerCase().replace(/[\s-]+/g,'_'):'';
+const has=x=>typeof x==='string'||!!word(x);
+function code(){
+  const l=Q.map((q,i)=>q.o?s.a[i]:s.a[i]==='X'?'X':'Y').join('').match(/.{5}/g);
+  return[VER,...l,...Q.flatMap((q,i)=>q.o?[]:[word(s.a[i])||'x'])].join('-');
+}
+function show(focus){
+  for(const v of['intro','test','done'])$(v).hidden=s.v!==v;
+  if(s.v==='test')ask(focus);
+  if(s.v==='done'){
+    review();$('code').textContent=code();$('copy').textContent='Kodu kopyala';
+    $('wa').href='https://wa.me/?text='+encodeURIComponent('İngilizce testi kodum: '+code());
+  }
+  if(focus){scrollTo(0,0);if(s.v==='done')$('end').focus({preventScroll:true})}
+}
+function review(){
+  let n=0;
+  $('list').innerHTML=Q.map((q,i)=>{
+    const x=s.a[i],[k,why]=K[i],ok=q.o?x===k:word(x)===k,say=c=>q.o?q.o['ABCD'.indexOf(c)]:c;
+    if(ok)n++;
+    const mine=x==='X'?'':q.o?say(x):x.w.trim();
+    return `<li><small>Soru ${i+1}</small>${q.x?`<span lang="en">${esc(q.x)}</span>`:''}<h3 lang="en">${esc(q.q.replace('___','_____'))}</h3><span class="${ok?'ok':'no'}">${ok?'✓ Doğru: ':x==='X'?'? Bilmiyorum dedin':'✗ Yanlış: '}<span lang="en">${esc(mine)}</span></span>${ok?'':`<span>Doğru cevap: <b lang="en">${esc(say(k))}</b></span>`}<span>${esc(why)}</span></li>`}).join('');
+  $('sum').textContent=`20 sorudan ${n} doğru. Hangilerini bildiğin aşağıda, açıklamalarıyla birlikte.`;
+}
+function ask(focus){
+  const q=Q[s.i];
+  $('num').textContent=`${s.i+1} / ${Q.length}`;$('bar').style.width=(s.i+1)/Q.length*100+'%';
+  $('text').hidden=!q.x;$('text').textContent=q.x||'';
+  $('hint').textContent=q.h;$('q').textContent=q.q.replace('___','_____');
+  $('opts').innerHTML=(q.o?q.o.map((o,i)=>`<button lang="en" data-o="${'ABCD'[i]}">${esc(o)}</button>`).join(''):'<input id="word" lang="en" maxlength="30" aria-label="Cevabın" placeholder="Cevabını yaz" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next">')+'<button class="dk" data-o="X">Bilmiyorum</button>';
+  if(!q.o)$('word').value=s.a[s.i]?.w||'';
+  $('back').hidden=s.i===0;$('next').textContent=s.i===Q.length-1?'Testi bitir':'Sonraki';
+  mark();
+  if(focus)$('q').focus({preventScroll:true});
+}
+function mark(){
+  document.querySelectorAll('#opts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===s.a[s.i]));
+  $('next').disabled=!has(s.a[s.i]);
+}
+function go(){
+  if($('next').disabled)return;
+  if(s.i<Q.length-1)s.i++;else s.v='done';
+  save();show(true);
+}
+$('start').onclick=()=>{s={v:'test',i:0,a:[]};save();show(true)};
+$('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;s.a[s.i]=b.dataset.o;if($('word'))$('word').value='';save();mark()};
+$('opts').oninput=e=>{s.a[s.i]={w:e.target.value};save();mark()};
+$('opts').onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='word'){e.preventDefault();go()}};
+$('next').onclick=go;
+$('back').onclick=()=>{s.i--;save();show(true)};
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(code());$('copy').textContent='Kopyalandı'}
+  catch{getSelection().selectAllChildren($('code'));$('copy').textContent='Kod seçildi, üstüne basılı tutup kopyala'}
+};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&['intro','test','done'].includes(o.v)&&Array.isArray(o.a)&&Q[o.i])s=o}catch{}
+show(false);
+}
+</script></body></html>
