@@ -193,6 +193,19 @@ label{display:block;font-weight:600;margin:22px 0 6px}
 .shop svg{width:76px;height:76px}
 .shop em{font-style:normal;font-size:46px;line-height:76px}
 .shop small{font-size:14px;font-weight:400;color:var(--soft)}
+.tall{min-height:86dvh}
+#try{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;align-items:center;margin:0 -16px 4px;padding:6px 16px 8px;position:sticky;top:-14px;z-index:1;background:var(--bg)}
+#try>svg{display:block;width:100%;border-radius:16px}
+#try p{margin:0 0 10px;line-height:1.3}
+#try .go{width:100%;padding:10px 8px;font-size:16px}
+#sbox .chips small{font-size:13px;opacity:.75}
+.shop svg.wall,.shop svg.ground{width:64px;height:64px;margin:6px;border-radius:12px;border:2px solid var(--line)}
+#say{max-width:62%;white-space:pre-line;overflow-wrap:anywhere}
+#say.long b{font-size:15px}
+#scene>#tell{position:absolute;right:10px;bottom:10px;width:52px;height:52px;min-height:0;padding:11px;border-radius:50%;background:var(--sun);color:#111a3a}
+#tell svg{fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
+#mbox .go{width:100%;margin-top:10px}#mbox h3{margin:18px 0 8px}
+#mbox li{display:flex;align-items:center;justify-content:space-between;gap:10px}#mbox li span{overflow-wrap:anywhere}#mbox li small{display:block;color:var(--soft)}#mbox li button{min-height:44px;padding:4px 14px;width:auto;flex:none}
 /* Oyun */
 #game{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 #game header .in{padding-block:8px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:800}
@@ -225,7 +238,7 @@ label{display:block;font-weight:600;margin:22px 0 6px}
 <div id="cards" class="cards"></div></div></section>
 <section class="pane" id="pch" hidden><div class="in"><h2>Challenge</h2><div class="vs blue" id="vs"></div><div id="chcards" class="cards"></div></div></section>
 <section class="pane" id="pbun" hidden><div class="in">
-<div id="scene"><button id="pet" aria-label="Tavşanı sev"></button><p id="say" role="status"><b lang="en"></b><span></span></p></div>
+<div id="scene"><button id="pet" aria-label="Tavşanı sev"></button><button id="tell" aria-label="Tavşana mesaj bırak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8.500 10.500v.1M12 10.500v.1M15.500 10.500v.1"/></svg></button><p id="say" role="status"><b lang="en"></b><span></span></p></div>
 <div class="need" id="need"></div>
 <button class="ghost" id="gift" hidden>Bugünün hediyesini al: +5 ⭐</button>
 <button class="go" id="play">Kelime yakala, yıldız kazan</button>
@@ -254,6 +267,7 @@ label{display:block;font-weight:600;margin:22px 0 6px}
 <div id="nfree"><textarea id="nt" rows="5" aria-label="Not" placeholder="Örneğin: for ile since farkını karıştırıyorum"></textarea></div>
 <div class="row" id="nact"></div></dialog>
 <dialog class="sheet" id="dcard" aria-label="Kelime çalış"><header><h2 id="chead" tabindex="-1" autofocus></h2><button class="ghost" data-x>Kapat</button></header><div id="cbox"></div></dialog>
+<dialog class="sheet up" id="dmsg" aria-label="Tavşanla mesaj gönder"><header><h2 tabindex="-1" autofocus>Tavşana mesaj bırak</h2><button class="ghost" data-x>Kapat</button></header><div id="mbox"></div></dialog>
 <dialog class="sheet" id="dshop" aria-label="Mağaza"><header><h2 id="shead" tabindex="-1" autofocus></h2><button class="ghost" data-x>Kapat</button></header><div id="sbox"></div></dialog>
 </section>
 
@@ -913,7 +927,7 @@ $('cbox').onclick=e=>{
 $('dcard').onclose=()=>{notes();bun()};
 
 // --- Tavşan: ikisinin ortak tavşanı. Herkes kendi yaptığını kendi kaydına yazar (rep.m.bun), görünen hal ikisinin birleşimidir. ---
-const day=(d=new Date())=>d.toLocaleDateString('sv'),GMAX=20;
+const day=(d=new Date())=>d.toLocaleDateString('sv'),GMAX=30;
 const bunOf=o=>({days:{},own:{},food:[],sp:0,wear:{},best:0,...(o&&typeof o==='object'?o:{})});
 const mb=()=>bunOf(rep.m.bun),pb=()=>bunOf(pa?.rep?.bun);
 const today=x=>x.days[day()]??={};
@@ -928,8 +942,16 @@ function stars(){
   return Math.max(0,n-(A.sp||0)-(B.sp||0));
 }
 const FOOD={water:['💧','Water','Su',3,50,'w'],lettuce:['🥬','Lettuce','Marul',5,30],carrot:['🥕','Carrot','Havuç',8,50],strawberry:['🍓','Strawberry','Çilek',10,60],cake:['🍰','Cake','Pasta',15,100]};
-const WEAR={flower:['Flower','Çiçek',25,'head'],bow:['Bow tie','Papyon',30,'neck'],scarf:['Scarf','Atkı',40,'neck'],glasses:['Glasses','Gözlük',45,'eyes'],hat:['Hat','Şapka',60,'head'],cape:['Cape','Pelerin',90,'back'],crown:['Crown','Taç',150,'head'],
-balloon:['Balloon','Balon',35,'left'],rug:['Rug','Halı',45,'floor'],lamp:['Lamp','Lamba',50,'right']};
+// Mağaza: [İngilizcesi, Türkçesi, fiyat, yer]. Aynı yere tek şey takılır.
+const WEAR={flower:['Flower','Çiçek',25,'head'],hat:['Woolly hat','Bere',60,'head'],ribbon:['Hair bow','Kurdele',70,'head'],party:['Party hat','Parti şapkası',80,'head'],cap:['Cap','Kep',90,'head'],beret:['Beret','Ressam beresi',100,'head'],straw:['Straw hat','Hasır şapka',110,'head'],santa:['Santa hat','Noel Baba şapkası',120,'head'],chef:["Chef's hat",'Aşçı şapkası',130,'head'],crown:['Crown','Taç',150,'head'],tophat:['Top hat','Silindir şapka',170,'head'],wizard:['Wizard hat','Büyücü şapkası',200,'head'],
+glasses:['Glasses','Gözlük',45,'eyes'],reading:['Reading glasses','Okuma gözlüğü',80,'eyes'],sun:['Sunglasses','Güneş gözlüğü',100,'eyes'],heartg:['Heart glasses','Kalpli gözlük',130,'eyes'],starg:['Star glasses','Yıldızlı gözlük',140,'eyes'],ski:['Ski goggles','Kayak gözlüğü',160,'eyes'],
+tshirt:['T-shirt','Tişört',90,'body'],stripes:['Striped shirt','Çizgili tişört',110,'body'],sweater:['Sweater','Kazak',130,'body'],pyjamas:['Pyjamas','Pijama',140,'body'],overalls:['Dungarees','Bahçıvan tulumu',160,'body'],dress:['Dress','Elbise',180,'body'],suit:['Suit','Takım elbise',220,'body'],
+bow:['Bow tie','Papyon',30,'neck'],scarf:['Scarf','Atkı',40,'neck'],bell:['Bell','Çan',70,'neck'],tie:['Tie','Kravat',80,'neck'],winter:['Winter scarf','Kışlık atkı',100,'neck'],pearls:['Pearl necklace','İnci kolye',140,'neck'],medal:['Medal','Madalya',180,'neck'],
+cape:['Cape','Pelerin',90,'back'],bag:['Backpack','Sırt çantası',130,'back'],wings:['Butterfly wings','Kelebek kanatları',250,'back'],
+wyellow:['Yellow wall','Sarı duvar',60,'wall'],wpink:['Pink wall','Pembe duvar',60,'wall'],wgreen:['Green wall','Yeşil duvar',60,'wall'],wpurple:['Purple wall','Mor duvar',60,'wall'],wstripe:['Striped wallpaper','Çizgili duvar kâğıdı',110,'wall'],wdot:['Spotted wallpaper','Puantiyeli duvar kâğıdı',110,'wall'],wheart:['Heart wallpaper','Kalpli duvar kâğıdı',140,'wall'],wstar:['Starry wallpaper','Yıldızlı duvar kâğıdı',160,'wall'],
+rug:['Rug','Halı',45,'floor'],rainbow:['Rainbow rug','Gökkuşağı halı',130,'floor'],fwood:['Wooden floor','Ahşap zemin',90,'ground'],grass:['Grass','Çimen',110,'ground'],fcheck:['Checked floor','Kareli zemin',120,'ground'],
+balloon:['Balloon','Balon',35,'left'],lamp:['Lamp','Lamba',50,'right'],ball:['Ball','Top',60,'toy'],plant:['Plant','Saksı çiçeği',80,'left'],picture:['Picture','Tablo',90,'art'],clock:['Clock','Duvar saati',100,'art'],curtains:['Curtains','Perde',120,'win'],lights:['Fairy lights','Süs ışıkları',140,'top'],teddy:['Teddy bear','Oyuncak ayı',150,'toy'],shelf:['Bookshelf','Kitaplık',180,'right'],tree:['Christmas tree','Yılbaşı ağacı',200,'right']};
+const CATS=[['Şapka','head'],['Gözlük','eyes'],['Kıyafet','body'],['Boyun','neck'],['Sırt','back'],['Duvar','wall'],['Zemin','ground floor'],['Eşya','left right toy art win top']];
 // 60 saatte tamamen boşalır. Boşken bir şey olmaz, sadece uyur.
 function level(water){
   const ev=[...mb().food,...pb().food].filter(f=>FOOD[f.i]&&(FOOD[f.i][5]==='w')===water).sort((a,b)=>a.t-b.t);let L=45,at=ev[0]?.t;
@@ -942,40 +964,194 @@ function wearing(){
   for(const i in WEAR){if(!own[i])continue;const a=A[i],c=B[i],w=!a?c:!c?a:a.t>=c.t?a:c;if(!w?.on)continue;const s=WEAR[i][3];if(!slot[s]||slot[s].t<w.t)slot[s]={i,t:w.t}}
   return new Set(Object.values(slot).map(x=>x.i));
 }
-const nameOf=()=>{const a=mb().name,c=pb().name;return(!a?c:!c?a:a.t>=c.t?a:c)?.n||'Tavşan'};
+const nameOf=(none='Tavşan')=>(namer()?mb():pb()).name?.n||none;
 const PINK='#ff9fb8',INK='#111a3a';
+const star=(x,y,r,f,s='')=>`<path d="M${[...Array(10)].map((_,i)=>{const a=(i*36-90)*Math.PI/180,q=i%2?r*.48:r;return`${(x+q*Math.cos(a)).toFixed(1)} ${(y+q*Math.sin(a)).toFixed(1)}`}).join('L')}z" fill="${f}" stroke-linejoin="round" ${s}/>`;
+const heart=(x,y,r,f,s='')=>`<path d="M${x} ${y+r}C${x-r*1.6} ${y} ${x-r} ${y-r*1.2} ${x} ${y-r*.35}C${x+r} ${y-r*1.2} ${x+r*1.6} ${y} ${x} ${y+r}z" fill="${f}" stroke-linejoin="round" ${s}/>`;
+const rep_=(n,f)=>[...Array(n)].map((_,i)=>f(i)).join('');
+const wings='<path d="M86 188C48 126 24 140 32 180 36 202 62 206 86 198z" fill="#9b8cf0"/><path d="M86 198C54 202 38 224 54 236 70 244 84 224 90 208z" fill="#58b7e8"/><circle cx="48" cy="170" r="8" fill="#ffc933"/><circle cx="62" cy="222" r="5" fill="#fff"/>';
+const top_=f=>`<path d="M70.700 218A54 44 0 1 1 169.300 218Q120 230 70.700 218z" fill="${f}"/>`,full_=f=>`<ellipse cx="120" cy="200" rx="54" ry="44" fill="${f}"/>`;
+const BACK={cape:'<path d="M84 168C58 198 48 226 44 244H196C192 226 182 198 156 168z" fill="#1f3fc4" stroke="#ffc933" stroke-width="4" stroke-linejoin="round"/>',
+bag:'<rect x="50" y="160" width="140" height="70" rx="26" fill="#e87a1d"/><rect x="46" y="194" width="148" height="26" rx="12" fill="#b9560c"/>',
+wings:`${wings}<g transform="translate(240 0) scale(-1 1)">${wings}</g>`};
+const SLEEVE={tshirt:'#58b7e8',stripes:'#fff',sweater:'#1c7c7d',pyjamas:'#b9a4e8',dress:'#f0708f',suit:'#26325c'};
+const BODY={tshirt:top_('#58b7e8')+star(120,203,13,'#ffc933'),
+stripes:top_('#fff')+'<path d="M71 187h98M68 200h104M70 213h100" stroke="#1f3fc4" stroke-width="6"/>',
+sweater:top_('#1c7c7d')+'<path d="M68 200l10-8 10 8 11-8 10 8 11-8 11 8 10-8 11 8 10-8 10 8" fill="none" stroke="#ffc933" stroke-width="5" stroke-linejoin="round"/><path d="M71 217q49 13 98 0" fill="none" stroke="#0f5556" stroke-width="7"/>',
+pyjamas:full_('#b9a4e8')+star(92,206,7,'#fff')+star(120,194,7,'#ffe08a')+star(148,206,7,'#fff')+star(106,226,6,'#ffe08a')+star(136,226,6,'#fff'),
+overalls:'<path d="M66 200A54 44 0 0 0 174 200z" fill="#3f6fd0"/><path d="M100 184 88 166M140 184l12-18" stroke="#3f6fd0" stroke-width="9"/><rect x="95" y="180" width="50" height="28" rx="5" fill="#3f6fd0"/><path d="M108 194h24v8q-12 9-24 0z" fill="#2b4fa3"/><circle cx="101" cy="186" r="4" fill="#ffc933"/><circle cx="139" cy="186" r="4" fill="#ffc933"/>',
+dress:top_('#f0708f')+'<path d="M72 202Q120 190 168 202L188 234Q120 250 52 234z" fill="#f0708f"/><path d="M72 202Q120 190 168 202" fill="none" stroke="#ffc933" stroke-width="5"/>'+rep_(6,i=>`<circle cx="${72+i*19}" cy="${i%2?232:220}" r="4" fill="#fff"/>`),
+suit:full_('#26325c')+'<path d="M96 168L120 214 144 168z" fill="#fff"/><path d="M96 168l-6 20 30 28 30-28-6-20-24 46z" fill="#3b4a80"/><circle cx="120" cy="225" r="3.500" fill="#ffc933"/><circle cx="120" cy="236" r="3.500" fill="#ffc933"/>'};
+const EYES={glasses:'<g fill="#ffffff55" stroke="#1f3fc4" stroke-width="5"><circle cx="95" cy="122" r="19"/><circle cx="145" cy="122" r="19"/><path d="M114 120q6-5 12 0"/></g>',
+reading:'<g fill="#ffffff66" stroke="#7a4528" stroke-width="5" stroke-linejoin="round"><path d="M74 118h42v8q-3 14-21 14t-21-14zM124 118h42v8q-3 14-21 14t-21-14z"/><path d="M116 120h8"/></g>',
+sun:'<g fill="#1b2347"><rect x="73" y="107" width="43" height="30" rx="13"/><rect x="124" y="107" width="43" height="30" rx="13"/><path d="M112 113h16v6h-16z"/></g><path d="M82 118l8-5M133 118l8-5" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>',
+heartg:`<path d="M112 118h16" stroke="#d63a63" stroke-width="5"/>${[95,145].map(x=>heart(x,123,20,'#ff9fb877','stroke="#d63a63" stroke-width="5"')).join('')}`,
+starg:`<path d="M112 120h16" stroke="#d99a00" stroke-width="5"/>${[95,145].map(x=>star(x,123,26,'#ffe08a88','stroke="#d99a00" stroke-width="5"')).join('')}`,
+ski:'<path d="M58 118h124" stroke="#26325c" stroke-width="10"/><rect x="70" y="102" width="100" height="40" rx="19" fill="#58b7e8" fill-opacity=".72" stroke="#e87a1d" stroke-width="6"/><path d="M84 122l14-12M96 126l12-10" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>'};
+const NECK={scarf:'<path d="M76 168q44 22 88 0l2 15q-46 22-92 0z" fill="#e87a1d"/><path d="M138 182l20-5 6 38-19 4z" fill="#e87a1d"/><path d="M146 205l17-3M145 196l17-3" stroke="#ffc933" stroke-width="4"/>',
+winter:'<path d="M74 166q46 24 92 0l3 19q-49 24-98 0z" fill="#1c7c7d"/><path d="M90 173l-2 19M108 178l-1 19M132 178l1 19M150 173l2 19" stroke="#fff" stroke-width="6"/><path d="M80 184l22 5-4 40-21-4z" fill="#1c7c7d"/><path d="M80 200l21 4M78 212l21 4" stroke="#fff" stroke-width="5"/>',
+bow:'<path d="M120 180 96 167v26zM120 180l24-13v26z" fill="#1f3fc4" stroke="#1f3fc4" stroke-width="4" stroke-linejoin="round"/><circle cx="120" cy="180" r="7" fill="#ffc933"/>',
+bell:'<path d="M80 170q40 20 80 0" fill="none" stroke="#1f3fc4" stroke-width="8" stroke-linecap="round"/><circle cx="120" cy="192" r="12" fill="#ffc933" stroke="#d99a00" stroke-width="3"/><path d="M109 192h22M120 193v8" stroke="#7a4528" stroke-width="3"/>',
+tie:'<path d="M110 173h20l-5 13h-10z" fill="#4b3fa8"/><path d="M115 186h10l9 30-14 13-14-13z" fill="#6a5bd0"/><path d="M109 210l20-9M112 219l20-9" stroke="#ffc933" stroke-width="4"/>',
+pearls:rep_(9,i=>{const u=(i-4)/4;return`<circle cx="${120+u*42}" cy="${(190-u*u*20).toFixed(1)}" r="6" fill="#fff" stroke="#b9a9c9" stroke-width="2"/>`}),
+medal:`<path d="M92 170l28 30 28-30" fill="none" stroke="#1f3fc4" stroke-width="9"/><circle cx="120" cy="208" r="16" fill="#ffc933" stroke="#d99a00" stroke-width="3"/>${star(120,208,9,'#fff')}`};
+const HEAD={hat:'<path d="M82 88q2-46 38-46t38 46z" fill="#e87a1d"/><path d="M76 82q44-16 88 0v14q-44-16-88 0z" fill="#ffc933"/><circle cx="120" cy="40" r="10" fill="#ffc933"/>',
+crown:'<path d="M88 86 82 48l20 16 18-26 18 26 20-16-6 38q-32-10-64 0z" fill="#ffc933" stroke="#d99a00" stroke-width="3" stroke-linejoin="round"/><circle cx="120" cy="69" r="6" fill="#1f3fc4"/>',
+flower:'<g transform="translate(166 88)"><g fill="#fff" stroke="#f0708f" stroke-width="3"><circle cy="-11" r="9"/><circle cx="10" cy="-3" r="9"/><circle cx="6" cy="9" r="9"/><circle cx="-6" cy="9" r="9"/><circle cx="-10" cy="-3" r="9"/></g><circle r="7" fill="#ffc933"/></g>',
+ribbon:'<g transform="translate(120 76)"><path d="M0 0-30-17v34zM0 0 30-17v34z" fill="#f0708f" stroke="#f0708f" stroke-width="7" stroke-linejoin="round"/><path d="M-10-3-24-8M10-3 24-8" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/><circle r="9" fill="#ffc933"/></g>',
+party:'<path d="M92 86 120 18l28 68q-28 9-56 0z" fill="#9b6fd0"/><path d="M108 47l19 9M100 66l37 12" stroke="#ffc933" stroke-width="6"/><circle cx="120" cy="18" r="10" fill="#58b7e8"/>',
+cap:'<path d="M80 90q2-44 40-44t40 44z" fill="#1f3fc4"/><path d="M118 82q50-6 76 13-38 9-76 1z" fill="#16309a"/><circle cx="120" cy="46" r="5" fill="#ffc933"/><path d="M120 50q-10 18-10 38" fill="none" stroke="#5d79ea" stroke-width="3"/>',
+beret:'<g transform="rotate(-9 116 74)"><ellipse cx="114" cy="66" rx="54" ry="22" fill="#1c7c7d"/><path d="M80 80q36 12 72 0v8q-36 12-72 0z" fill="#0f5556"/></g><path d="M112 45l3-13" stroke="#0f5556" stroke-width="6" stroke-linecap="round"/>',
+straw:'<ellipse cx="120" cy="86" rx="70" ry="13" fill="#f2d38b" stroke="#c99b45" stroke-width="3"/><path d="M85 85q0-41 35-41t35 41q-35 10-70 0z" fill="#f2d38b" stroke="#c99b45" stroke-width="3"/><path d="M85 74q35 10 70 0v11q-35 10-70 0z" fill="#1f3fc4"/>',
+santa:'<path d="M82 84Q90 28 140 32 174 38 178 80 162 56 148 58L158 84z" fill="#d9304f"/><rect x="74" y="76" width="92" height="18" rx="9" fill="#fff" stroke="#dccfd0" stroke-width="2"/><circle cx="178" cy="84" r="11" fill="#fff" stroke="#dccfd0" stroke-width="2"/>',
+chef:'<path d="M90 74C62 70 64 34 92 40 98 14 142 14 148 40 176 34 178 70 150 74z" fill="#fff" stroke="#b9c2e0" stroke-width="3"/><path d="M88 70h64v18q-32 9-64 0z" fill="#fff" stroke="#b9c2e0" stroke-width="3"/><path d="M106 54v14M120 48v20M134 54v14" stroke="#b9c2e0" stroke-width="3" stroke-linecap="round"/>',
+tophat:'<path d="M90 26h60l-4 56H94z" fill="#26325c"/><path d="M93 64h54l-1 14H94z" fill="#ffc933"/><rect x="70" y="77" width="100" height="12" rx="6" fill="#26325c"/>',
+wizard:`<path d="M84 84Q106 48 132 2 134 48 156 84z" fill="#4b3fa8"/><ellipse cx="120" cy="85" rx="66" ry="11" fill="#6a5bd0"/>${star(122,60,9,'#ffc933')}${star(126,34,5,'#ffe08a')}${star(104,74,5,'#ffe08a')}`};
+const only=(L,on)=>Object.keys(L).filter(i=>on.has(i)).map(i=>L[i]).join('');
 function bunny(mood,on){
-  const has=i=>on.has(i),eye=x=>mood==='sleep'?`<path d="M${x-9} 124q9 8 18 0" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`:`<g class="eye"><ellipse cx="${x}" cy="122" rx="8" ry="10" fill="${INK}"/><circle cx="${x+3}" cy="118" r="3" fill="#fff"/></g>`;
+  const eye=x=>mood==='sleep'?`<path d="M${x-9} 124q9 8 18 0" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`:`<g class="eye"><ellipse cx="${x}" cy="122" rx="8" ry="10" fill="${INK}"/><circle cx="${x+3}" cy="118" r="3" fill="#fff"/></g>`;
   const ear=(x,r)=>`<g transform="rotate(${r} ${x} 90)"><g class="ear"><ellipse cx="${x}" cy="50" rx="18" ry="47" fill="#fffaf5" stroke="#dccfd0" stroke-width="2"/><ellipse cx="${x}" cy="54" rx="8.500" ry="33" fill="${PINK}"/></g></g>`;
-  return`<g class="bod">${has('cape')?'<path d="M84 168C58 198 48 226 44 244H196C192 226 182 198 156 168z" fill="#1f3fc4" stroke="#ffc933" stroke-width="4" stroke-linejoin="round"/>':''}${ear(92,-10)}${ear(148,10)}
-<ellipse cx="120" cy="200" rx="54" ry="44" fill="#fffaf5" stroke="#dccfd0" stroke-width="2"/><ellipse cx="120" cy="208" rx="32" ry="29" fill="#ffe9e4"/>
+  const arm=Object.keys(SLEEVE).filter(i=>on.has(i)).map(i=>SLEEVE[i])[0]||'#fffaf5';
+  return`<g class="bod">${only(BACK,on)}${ear(92,-10)}${ear(148,10)}
+<ellipse cx="120" cy="200" rx="54" ry="44" fill="#fffaf5" stroke="#dccfd0" stroke-width="2"/><ellipse cx="120" cy="208" rx="32" ry="29" fill="#ffe9e4"/>${only(BODY,on)}${on.has('bag')?'<path d="M92 164v42M148 164v42" stroke="#b9560c" stroke-width="8" stroke-linecap="round"/>':''}
 <ellipse cx="88" cy="239" rx="25" ry="11" fill="#fffaf5" stroke="#dccfd0" stroke-width="2"/><ellipse cx="152" cy="239" rx="25" ry="11" fill="#fffaf5" stroke="#dccfd0" stroke-width="2"/>
 <ellipse cx="120" cy="126" rx="64" ry="54" fill="#fffaf5" stroke="#dccfd0" stroke-width="2"/>
-<ellipse cx="94" cy="190" rx="11" ry="18" transform="rotate(-24 94 190)" fill="#fffaf5" stroke="#dccfd0" stroke-width="2"/><ellipse cx="146" cy="190" rx="11" ry="18" transform="rotate(24 146 190)" fill="#fffaf5" stroke="#dccfd0" stroke-width="2"/>
+<ellipse cx="94" cy="190" rx="11" ry="18" transform="rotate(-24 94 190)" fill="${arm}" stroke="#dccfd0" stroke-width="2"/><ellipse cx="146" cy="190" rx="11" ry="18" transform="rotate(24 146 190)" fill="${arm}" stroke="#dccfd0" stroke-width="2"/>
 <circle cx="77" cy="143" r="11" fill="${PINK}" opacity=".6"/><circle cx="163" cy="143" r="11" fill="${PINK}" opacity=".6"/>${eye(95)}${eye(145)}
 <path d="M113 136h14l-7 8z" fill="#f0708f" stroke="#f0708f" stroke-width="3" stroke-linejoin="round"/>
 <path d="${mood==='sad'?'M110 158q10-9 20 0':mood==='sleep'?'M114 152q6 5 12 0':'M120 146q-6 10-14 4M120 146q6 10 14 4'}" fill="none" stroke="${INK}" stroke-width="3.500" stroke-linecap="round"/>
-${has('glasses')?`<g fill="#ffffff55" stroke="#1f3fc4" stroke-width="5"><circle cx="95" cy="122" r="19"/><circle cx="145" cy="122" r="19"/><path d="M114 120q6-5 12 0"/></g>`:''}
-${has('scarf')?'<path d="M76 168q44 22 88 0l2 15q-46 22-92 0z" fill="#e87a1d"/><path d="M138 182l20-5 6 38-19 4z" fill="#e87a1d"/><path d="M146 205l17-3M145 196l17-3" stroke="#ffc933" stroke-width="4"/>':''}
-${has('bow')?'<path d="M120 180 96 167v26zM120 180l24-13v26z" fill="#1f3fc4" stroke="#1f3fc4" stroke-width="4" stroke-linejoin="round"/><circle cx="120" cy="180" r="7" fill="#ffc933"/>':''}
-${has('hat')?'<path d="M82 88q2-46 38-46t38 46z" fill="#e87a1d"/><path d="M76 82q44-16 88 0v14q-44-16-88 0z" fill="#ffc933"/><circle cx="120" cy="40" r="10" fill="#ffc933"/>':''}
-${has('crown')?'<path d="M88 86 82 48l20 16 18-26 18 26 20-16-6 38q-32-10-64 0z" fill="#ffc933" stroke="#d99a00" stroke-width="3" stroke-linejoin="round"/><circle cx="120" cy="69" r="6" fill="#1f3fc4"/>':''}
-${has('flower')?`<g transform="translate(166 88)"><g fill="#fff" stroke="#f0708f" stroke-width="3"><circle cy="-11" r="9"/><circle cx="10" cy="-3" r="9"/><circle cx="6" cy="9" r="9"/><circle cx="-6" cy="9" r="9"/><circle cx="-10" cy="-3" r="9"/></g><circle r="7" fill="#ffc933"/></g>`:''}</g>`;
+${only(EYES,on)}${only(NECK,on)}${only(HEAD,on)}</g>`;
 }
-const THING={balloon:'<path d="M42 128q-8 60 4 118" fill="none" stroke="#7a86b8" stroke-width="2"/><ellipse cx="42" cy="92" rx="28" ry="35" fill="#f0708f"/><path d="M36 133h12l-6-9z" fill="#f0708f"/><ellipse cx="33" cy="78" rx="6" ry="10" fill="#fff" opacity=".55"/>',
-rug:'<ellipse cx="160" cy="270" rx="128" ry="18" fill="#1f3fc4"/><ellipse cx="160" cy="270" rx="106" ry="12" fill="none" stroke="#ffc933" stroke-width="4" stroke-dasharray="12 9"/>',
-lamp:'<path d="M286 150v104" stroke="#7a4528" stroke-width="6"/><path d="M264 256h44" stroke="#7a4528" stroke-width="8" stroke-linecap="round"/><path d="M268 112h36l14 42h-64z" fill="#ffc933"/><path d="M254 156h64l18 60H236z" fill="#ffc933" opacity=".22"/>'};
+const paint=f=>`<path d="M0 0h320v226H0z" fill="${f}"/>`,grid=(f)=>rep_(5,y=>rep_(8,x=>f(20+x*40+(y%2?20:0),24+y*46)));
+const WALL={wyellow:paint('#ffe39a'),wpink:paint('#ffcbd8'),wgreen:paint('#bfe6cf'),wpurple:paint('#d5c8f7'),
+wstripe:paint('#fff1cf')+rep_(8,i=>`<path d="M${i*40} 0h20v226h-20z" fill="#f9d488"/>`),wdot:paint('#c4ebe6')+grid((x,y)=>`<circle cx="${x}" cy="${y}" r="7" fill="#fff"/>`),
+wheart:paint('#ffe0e8')+grid((x,y)=>heart(x,y,8,'#f58aa6')),wstar:paint('#5b51b8')+grid((x,y)=>star(x,y,8,'#ffe08a'))};
+const ground=f=>`<path d="M0 226h320v64H0z" fill="${f}"/>`;
+const GROUND={fwood:ground('#cf9763')+'<path d="M0 247h320M0 269h320M70 226v21M210 226v21M130 247v22M270 247v22M50 269v21M190 269v21" stroke="#9c6536" stroke-width="3"/>',
+grass:ground('#8fc96b')+rep_(16,i=>`<path d="M${8+i*20} ${i%2?282:246}l4-11 4 11 4-9 3 9z" fill="#5a9a3b"/>`)+[[30,268],[118,240],[232,280],[296,252]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6" fill="#fff"/><circle cx="${x}" cy="${y}" r="2.500" fill="#ffc933"/>`).join(''),
+fcheck:ground('#fff')+rep_(2,y=>rep_(5,x=>`<path d="M${x*64+(y?32:0)} ${226+y*32}h32v32h-32z" fill="#7f95e6"/>`))};
+const oval=(x,y,f)=>`<ellipse cx="160" cy="270" rx="${x}" ry="${y}" fill="${f}"/>`;
+const THING={rug:oval(128,18,'#1f3fc4')+'<ellipse cx="160" cy="270" rx="106" ry="12" fill="none" stroke="#ffc933" stroke-width="4" stroke-dasharray="12 9"/>',
+rainbow:[[132,19,'#e0567a'],[114,16,'#f39a3d'],[95,13,'#ffd95c'],[75,10,'#7cc58a'],[54,7,'#58b7e8'],[32,4,'#8b7be0']].map(([x,y,f])=>oval(x,y,f)).join(''),
+curtains:`<path d="M6 9h110" stroke="#7a4528" stroke-width="5" stroke-linecap="round"/>${['M10 10h30q0 48-14 60 6 20 4 36H10z','M112 10H82q0 48 14 60-6 20-4 36h20z'].map(d=>`<path d="${d}" fill="#f39a3d"/>`).join('')}<path d="M10 70h17M95 70h17" stroke="#ffd95c" stroke-width="5"/>`,
+picture:'<rect x="213" y="90" width="40" height="34" rx="3" fill="#d6effa" stroke="#7a4528" stroke-width="5"/><path d="M216 121l12-17 8 10 5-6 9 13z" fill="#1c7c7d"/><circle cx="242" cy="100" r="4" fill="#ffc933"/>',
+get clock(){const a=new Date().getHours()%12*30;return`<circle cx="233" cy="107" r="19" fill="#fff" stroke="#1f3fc4" stroke-width="5"/><path d="M233 107V94" stroke="${INK}" stroke-width="3" stroke-linecap="round"/><path d="M233 107v-8" stroke="#e87a1d" stroke-width="4" stroke-linecap="round" transform="rotate(${a} 233 107)"/>`},
+lights:`<path d="M0 3Q40 20 80 6T160 6 240 6 320 6" fill="none" stroke="#26325c" stroke-width="2.500"/>${[[20,12],[52,14],[92,3],[128,3],[166,8],[204,12],[250,5],[288,3]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y+7}" rx="5" ry="7" fill="${['#ffc933','#58b7e8','#f0708f','#fff'][i%4]}" stroke="#26325c" stroke-width="1"/>`).join('')}`,
+balloon:'<path d="M42 128q-8 60 4 118" fill="none" stroke="#7a86b8" stroke-width="2"/><ellipse cx="42" cy="92" rx="28" ry="35" fill="#f0708f"/><path d="M36 133h12l-6-9z" fill="#f0708f"/><ellipse cx="33" cy="78" rx="6" ry="10" fill="#fff" opacity=".55"/>',
+plant:'<g fill="#3f9a5a"><ellipse cx="42" cy="188" rx="11" ry="34"/><ellipse cx="26" cy="202" rx="9" ry="28" transform="rotate(-32 26 202)"/><ellipse cx="58" cy="202" rx="9" ry="28" transform="rotate(32 58 202)"/></g><path d="M20 224h44l-6 36H26z" fill="#e87a1d"/><path d="M17 220h50v10H17z" fill="#b9560c"/>',
+lamp:'<path d="M286 150v104" stroke="#7a4528" stroke-width="6"/><path d="M264 256h44" stroke="#7a4528" stroke-width="8" stroke-linecap="round"/><path d="M268 112h36l14 42h-64z" fill="#ffc933"/><path d="M254 156h64l18 60H236z" fill="#ffc933" opacity=".22"/>',
+shelf:`<rect x="246" y="136" width="66" height="122" rx="4" fill="#8a5430"/>${rep_(3,y=>`<path d="M252 ${143+y*38}h54v31h-54z" fill="#5d3519"/>${[[254,8,26],[263,7,22],[271,9,27],[281,7,24],[289,8,20]].map(([x,w,h],i)=>`<path d="M${x+(y==1?5:0)} ${174+y*38-h}h${w}v${h}h-${w}z" fill="${['#58b7e8','#ffc933','#f0708f','#fff','#9b8cf0'][(i+y*2)%5]}"/>`).join('')}`)}`,
+tree:`<path d="M272 236h16v22h-16z" fill="#7a4528"/><path d="M280 128l30 46h-14l22 36h-14l14 30h-76l14-30h-14l22-36h-14z" fill="#2f8f5b"/><path d="M262 184q18 10 38-4M254 220q26 12 56-4" fill="none" stroke="#ffe08a" stroke-width="4"/>${[[272,166,'#f0708f'],[290,196,'#58b7e8'],[266,206,'#ffc933'],[298,230,'#f0708f'],[268,232,'#fff']].map(([x,y,f])=>`<circle cx="${x}" cy="${y}" r="5" fill="${f}"/>`).join('')}${star(280,126,12,'#ffc933')}`,
+ball:'<circle cx="88" cy="262" r="16" fill="#fff" stroke="#26325c" stroke-width="2"/><path d="M88 246a16 16 0 0 1 14 24L88 262zM74 270a16 16 0 0 1 0-16l14 8z" fill="#e87a1d"/><path d="M88 262l14 8a16 16 0 0 1-28 0z" fill="#58b7e8"/>',
+teddy:'<g fill="#b07a4a" stroke="#7a4f2a" stroke-width="1.500"><circle cx="76" cy="232" r="6"/><circle cx="96" cy="232" r="6"/><ellipse cx="86" cy="264" rx="15" ry="14"/><circle cx="86" cy="241" r="14"/><circle cx="74" cy="275" r="6"/><circle cx="98" cy="275" r="6"/></g><ellipse cx="86" cy="246" rx="6" ry="5" fill="#f0d5b5"/><circle cx="81" cy="238" r="2" fill="#111a3a"/><circle cx="91" cy="238" r="2" fill="#111a3a"/><circle cx="86" cy="244" r="2" fill="#111a3a"/>'};
+const isRoom=i=>/wall|ground|floor|left|right|toy|art|win|top/.test(WEAR[i][3]);
 function room(mood,on){
-  const h=new Date().getHours(),night=h<7||h>=19;
-  return`<svg viewBox="0 0 320 290" aria-hidden="true"><path d="M0 0h320v226H0z" fill="${night?'#33458f':'#cfdaff'}"/><path d="M0 226h320v64H0z" fill="${night?'#7a5a52':'#e9c9a4'}"/><path d="M0 222h320v8H0z" fill="${night?'#24367f':'#fff'}"/>
+  const h=new Date().getHours(),night=h<7||h>=19,T_=i=>on.has(i)?THING[i]:'',w=only(WALL,on),g=only(GROUND,on),dim=d=>night?`<path d="${d}" fill="#101b4d" opacity=".2"/>`:'';
+  return`<svg viewBox="0 0 320 290" aria-hidden="true">${w?w+dim('M0 0h320v226H0z'):paint(night?'#33458f':'#cfdaff')}${g?g+dim('M0 226h320v64H0z'):ground(night?'#7a5a52':'#e9c9a4')}<path d="M0 222h320v8H0z" fill="${night?'#24367f':'#fff'}"/>
 <rect x="18" y="16" width="86" height="76" rx="12" fill="${night?'#0d1530':'#8fd0f2'}" stroke="#fff" stroke-width="6"/>${night?'<circle cx="74" cy="42" r="13" fill="#ffe9a8"/><circle cx="80" cy="38" r="11" fill="#0d1530"/><circle cx="40" cy="38" r="2" fill="#fff"/><circle cx="48" cy="66" r="2" fill="#fff"/>':'<circle cx="76" cy="42" r="12" fill="#ffc933"/><path d="M32 72q2-14 16-12 8-10 18 0 12 0 10 12z" fill="#fff"/>'}<path d="M61 16v76M18 54h86" stroke="#fff" stroke-width="4"/>
-${on.has('rug')?THING.rug:'<ellipse cx="160" cy="276" rx="70" ry="9" fill="#000" opacity=".16"/>'}${on.has('balloon')?THING.balloon:''}${on.has('lamp')?THING.lamp:''}<g transform="translate(57 68) scale(.86)">${bunny(mood,on)}</g>${mood==='sleep'?'<g fill="#fff" font-family="Figtree,sans-serif" font-weight="800"><text x="222" y="126" font-size="24">z</text><text x="240" y="104" font-size="32">z</text></g>':''}</svg>`;
+${T_('curtains')}${T_('lights')}${T_('picture')}${T_('clock')}${T_('rug')||T_('rainbow')||'<ellipse cx="160" cy="276" rx="70" ry="9" fill="#000" opacity=".16"/>'}${T_('plant')}${T_('balloon')}${T_('lamp')}${T_('shelf')}${T_('tree')}<g transform="translate(57 68) scale(.86)">${bunny(mood,on)}</g>${T_('ball')}${T_('teddy')}${mood==='sleep'?'<g fill="#fff" stroke="#24367f" stroke-width="4" paint-order="stroke" font-family="Figtree,sans-serif" font-weight="800"><text x="222" y="126" font-size="24">z</text><text x="240" y="104" font-size="32">z</text></g>':''}</svg>`;
 }
-const SAY={hungry:[["I'm hungry!",'Acıktım!'],['Can I have a carrot?','Bir havuç alabilir miyim?'],["Is it lunchtime?",'Öğle yemeği vakti mi?']],thirsty:[["I'm thirsty!",'Susadım!'],['Some water, please.','Biraz su lütfen.']],sleep:[["I'm sleeping...",'Uyuyorum...'],['Good night!','İyi geceler!']],
-happy:[['How are you today?','Bugün nasılsın?'],["Let's play!",'Hadi oynayalım!'],['I love carrots.','Havuca bayılırım.'],['You look great!','Harika görünüyorsun!'],['I like your smile.','Gülüşünü seviyorum.'],["I'm so happy.",'Çok mutluyum.'],['Tell me a story.','Bana bir hikâye anlat.'],["You're my best friend.",'Sen benim en iyi arkadaşımsın.']],
-pet:[['That tickles!','Gıdıklanıyorum!'],['Again, please!','Bir daha lütfen!'],['I like you!','Seni seviyorum!'],['Hee hee!','Hi hi!']],feed:[['Yummy! Thank you!','Nefis! Teşekkür ederim!'],['This is delicious!','Bu çok lezzetli!']],wear:[['How do I look?','Nasıl görünüyorum?'],['It fits me well!','Bana çok yakıştı!']],gift:[['Welcome back!','Tekrar hoş geldin!']]};
-let line=null,lineAt=0;
-const talk=k=>{const l=SAY[k];line=l[Math.random()*l.length|0];lineAt=Date.now()};
+const L_=s=>s.trim().split('\n').map(x=>x.split('|'));
+const SAY={hungry:L_(`I'm hungry!|Acıktım!
+Can I have a carrot?|Bir havuç alabilir miyim?
+Is it lunchtime?|Öğle yemeği vakti mi?
+My tummy is empty.|Karnım bomboş.
+What's for dinner?|Akşam yemeğinde ne var?
+I could eat ten carrots!|On havuç yiyebilirim!
+Something smells good.|Güzel bir koku var.`),
+thirsty:L_(`I'm thirsty!|Susadım!
+Some water, please.|Biraz su lütfen.
+Can I drink something?|Bir şey içebilir miyim?
+My glass is empty.|Bardağım boş.`),
+sleep:L_(`I'm sleeping...|Uyuyorum...
+Good night!|İyi geceler!
+Five more minutes...|Beş dakika daha...
+I'm dreaming of carrots.|Rüyamda havuç görüyorum.`),
+morning:L_(`Good morning!|Günaydın!
+Did you sleep well?|İyi uyudun mu?
+What's for breakfast?|Kahvaltıda ne var?
+Have a nice day!|İyi günler!
+I got up early today.|Bugün erken kalktım.`),
+evening:L_(`Good evening!|İyi akşamlar!
+How was your day?|Günün nasıldı?
+Look at the moon!|Aya bak!
+Don't go to bed late.|Geç yatma.
+I'm a little sleepy.|Biraz uykum var.
+See you tomorrow!|Yarın görüşürüz!`),
+happy:L_(`How are you today?|Bugün nasılsın?
+Let's play!|Hadi oynayalım!
+I love carrots.|Havuca bayılırım.
+You look great!|Harika görünüyorsun!
+I like your smile.|Gülüşünü seviyorum.
+I'm so happy.|Çok mutluyum.
+Tell me a story.|Bana bir hikâye anlat.
+You're my best friend.|Sen benim en iyi arkadaşımsın.
+I missed you!|Seni özledim!
+What are you doing?|Ne yapıyorsun?
+Where were you?|Neredeydin?
+You're so clever!|Çok akıllısın!
+Never give up!|Asla vazgeçme!
+You can do it!|Yapabilirsin!
+I'm proud of you.|Seninle gurur duyuyorum.
+Can you teach me a word?|Bana bir kelime öğretir misin?
+Let's learn a new word.|Hadi yeni bir kelime öğrenelim.
+I'm bored. Let's do something!|Sıkıldım. Bir şey yapalım!
+Do you like my room?|Odamı beğendin mi?
+My ears are very long.|Kulaklarım çok uzun.
+I can jump very high.|Çok yükseğe zıplayabilirim.
+I'm faster than a turtle.|Kaplumbağadan daha hızlıyım.
+What's your favourite colour?|En sevdiğin renk ne?
+Do you like music?|Müzik sever misin?
+I was dancing just now.|Az önce dans ediyordum.
+Let's go for a walk.|Hadi yürüyüşe çıkalım.
+I want to see the sea.|Denizi görmek istiyorum.
+Don't worry, be happy.|Üzülme, mutlu ol.
+Take a deep breath.|Derin bir nefes al.
+Did you drink water today?|Bugün su içtin mi?
+I have a secret.|Bir sırrım var.
+Guess what I ate!|Bil bakalım ne yedim!
+I ate all the carrots.|Bütün havuçları yedim.
+I've never seen a lion.|Hiç aslan görmedim.
+Mistakes help you learn.|Hatalar öğrenmene yardım eder.
+Just one more question!|Sadece bir soru daha!
+English is fun with you.|Seninle İngilizce eğlenceli.
+Stay here with me.|Burada benimle kal.
+Are you laughing at me?|Bana mı gülüyorsun?
+I'm not fat, I'm fluffy!|Şişman değilim, tüylüyüm!
+This is my dancing face.|Bu benim dans eden yüzüm.
+I'll wait for you here.|Seni burada bekleyeceğim.`),
+pet:L_(`That tickles!|Gıdıklanıyorum!
+Again, please!|Bir daha lütfen!
+I like you!|Seni çok sevdim!
+Hee hee!|Hi hi!
+Your hands are warm.|Ellerin sıcacık.
+Behind the ears, please.|Kulak arkası lütfen.
+Give me a hug!|Bana sarıl!
+Don't stop!|Durma!
+Boop!|Bıp!`),
+feed:L_(`Yummy! Thank you!|Nefis! Teşekkür ederim!
+This is delicious!|Bu çok lezzetli!
+You're the best cook!|En iyi aşçı sensin!
+Can I have some more?|Biraz daha alabilir miyim?
+I feel much better now.|Şimdi çok daha iyiyim.
+Just what I needed!|Tam ihtiyacım olan şey!`),
+wear:L_(`How do I look?|Nasıl görünüyorum?
+It fits me well!|Bana çok yakıştı!
+Is it really for me?|Gerçekten benim için mi?
+You have good taste.|Zevkin güzelmiş.`),
+home:L_(`My room looks lovely!|Odam çok güzel oldu!
+I love my new home.|Yeni evime bayıldım.
+You have good taste.|Zevkin güzelmiş.
+It's so cosy here.|Burası çok rahat.`),
+gift:L_(`Welcome back!|Tekrar hoş geldin!
+I was waiting for you!|Seni bekliyordum!
+I have a gift for you!|Sana bir hediyem var!
+It's good to see you!|Seni görmek güzel!`)};
+let line=null,lineAt=0,said=[];
+function talk(k,more=[]){
+  const h=new Date().getHours(),l=[...SAY[k],...k==='happy'?h>=5&&h<11?SAY.morning:h>=18||h<2?SAY.evening:[]:[],...more],free=l.filter(x=>!said.includes(x[0])),p=free.length?free:l;
+  line=p[Math.random()*p.length|0];lineAt=Date.now();said=[...said,line[0]].slice(-24);
+}
 const when=t=>{const m=(Date.now()-t)/6e4;return m<2?'az önce':m<60?`${m|0} dakika önce`:m<1440?`${m/60|0} saat önce`:ago(t)};
 let drawn='';
 function bun(){
@@ -984,42 +1160,97 @@ function bun(){
   $('stars').textContent=n+' ⭐';
   const key=[mood,...on,new Date().getHours()].join();
   if(key!==drawn){drawn=key;$('pet').innerHTML=room(mood,on);line=null}
-  if(!line||Date.now()-lineAt>6e4)talk(mood==='sleep'?'sleep':mood==='sad'?eat<=drink?'hungry':'thirsty':'happy');
-  $('say').querySelector('b').textContent=line[0];$('say').querySelector('span').textContent=line[1];
+  if(!line||Date.now()-lineAt>6e4)speak(mood==='sleep'?'sleep':mood==='sad'?eat<=drink?'hungry':'thirsty':'happy');
+  $('say').querySelector('b').textContent=line[0];$('say').querySelector('span').textContent=line.slice(1).join('\n');$('say').classList.toggle('long',line[0].length>42);
   const bar=(t,v,c)=>`<span>${t}</span><div><i class="${c}" style="width:${v}%"></i></div><span>%${Math.round(v)}</span>`;
   $('need').innerHTML=bar('Tokluk',eat,'')+bar('Su',drink,'w');
-  $('gift').hidden=!!d.v;$('bbun').hidden=!!d.v;$('bbun').innerHTML='1<span class="sr"> hediye var</span>';
+  $('gift').hidden=!!d.v;const nw=fresh().length+!d.v;$('bbun').hidden=!nw;$('bbun').innerHTML=`${nw}<span class="sr"> yeni: ${[d.v?'':'hediye',fresh().length?'mesaj':''].filter(Boolean).join(', ')}</span>`;
   $('play').textContent=(d.g||0)<GMAX?'Kelime yakala, yıldız kazan':'Kelime yakala (bugünkü yıldızların tamam)';
   const me_=mb(),he=pb(),f=[...me_.food.map(x=>({...x,who:'Sen'})),...he.food.map(x=>({...x,who:pa.name}))].filter(x=>FOOD[x.i]).sort((a,b)=>b.t-a.t)[0];
   $('bunlog').innerHTML=[f?`${esc(f.who)} ${when(f.t)} ${FOOD[f.i][2].toLowerCase()} verdi${f.who==='Sen'?'n':''} ${FOOD[f.i][0]}`:'İlk mamayı kim verecek?',he.days[day()]?`${esc(pa.name)} bugün uğradı.`:`İkiniz de aynı gün uğrarsanız +10 ⭐.`,me_.best||he.best?`Oyun rekoru: sen ${me_.best}, ${esc(pa.name)} ${he.best}.`:''].filter(Boolean).join('<br>');
 }
 const hop=()=>{$('scene').classList.remove('hop');void $('scene').offsetWidth;$('scene').classList.add('hop')};
-$('pet').onclick=()=>{talk('pet');bun();hop()};
+$('pet').onclick=()=>{speak(Math.random()<.5?'pet':'happy');bun();hop()};
 $('gift').onclick=()=>{bunSave(x=>{today(x).v=5});talk('gift');bun();hop()};
-let shelf='';
+const NAMER=-688719834;
+let shelf='',cat=0,trial='';
+// İsmi tek kişi koyar. Sayfada kimsenin adı yazmasın diye adın kendisi değil özeti karşılaştırılır.
+const namer=()=>[...me.name||''].reduce((h,c)=>h*31+c.codePointAt(0)|0,7)===NAMER;
+const VIEW={head:'36 0 172 150',eyes:'48 72 144 104',body:'46 148 148 106',neck:'58 148 124 88',back:'24 118 192 136',wall:'0 0 226 226',ground:'0 222 96 68',floor:'20 200 280 130'},
+VIEWS={balloon:'-30 45 144 210',lamp:'216 100 140 170',ball:'60 234 56 56',teddy:'52 218 68 70',plant:'-14 150 112 116',picture:'203 78 60 58',clock:'203 78 60 58',curtains:'0 0 122 112',lights:'0 -14 116 56',shelf:'214 130 130 134',tree:'206 110 148 152'};
+const icon=i=>{const s=WEAR[i][3];return`<svg viewBox="${VIEWS[i]||VIEW[s]}" aria-hidden="true" class="${s}">${WALL[i]||GROUND[i]||THING[i]||bunny('happy',new Set([i]))}</svg>`};
 function shopDraw(){
-  const n=stars(),own=owned(),on=wearing(),lack=p=>p>n?`${p-n} ⭐ daha`:`${p} ⭐`;
+  const n=stars(),own=owned(),on=wearing(),lack=p=>p>n?`${p-n} ⭐ daha`:`${p} ⭐`,act=document.activeElement?.closest?.('#sbox button'),back=act&&(act.dataset.i?`[data-i=${act.dataset.i}]`:act.dataset.cat?`[data-cat="${act.dataset.cat}"]`:'');
   $('shead').textContent=`${shelf==='food'?'Besle':'Mağaza'} · ${n} ⭐`;
-  const icon=i=>THING[i]?`<svg viewBox="${i==='rug'?'20 200 280 130':i==='lamp'?'216 100 140 170':'-30 45 144 210'}" aria-hidden="true">${THING[i]}</svg>`:`<svg viewBox="28 0 184 252" aria-hidden="true">${bunny('happy',new Set([i]))}</svg>`;
-  const tile=i=>{const[en,tr,p]=WEAR[i],o=own[i];return`<button data-i="${i}" ${o?`aria-pressed="${on.has(i)}"`:''} ${!o&&p>n?'disabled':''}>${icon(i)}<b lang="en">${en}</b><small>${tr}</small><span>${o?on.has(i)?'✓ Kullanılıyor':'Kullan':lack(p)}</span></button>`};
-  $('sbox').innerHTML=shelf==='food'?`<div class="shop">${Object.entries(FOOD).map(([i,f])=>`<button data-i="${i}" ${f[3]>n?'disabled':''}><em aria-hidden="true">${f[0]}</em><b lang="en">${f[1]}</b><small>${f[2]}, +%${f[4]}</small><span>${lack(f[3])}</span></button>`).join('')}</div>`
-  :`<h3>Kıyafet</h3><div class="shop">${Object.keys(WEAR).filter(i=>!THING[i]).map(tile).join('')}</div><h3>Oda</h3><div class="shop">${Object.keys(THING).map(tile).join('')}</div><label for="bname">Tavşanın adı</label><input id="bname" maxlength="16" autocomplete="off" value="${esc(nameOf())}">`;
+  if(shelf==='food'){$('sbox').innerHTML=`<div class="shop">${Object.entries(FOOD).map(([i,f])=>`<button data-i="${i}" ${f[3]>n?'disabled':''}><em aria-hidden="true">${f[0]}</em><b lang="en">${f[1]}</b><small>${f[2]}, +%${f[4]}</small><span>${lack(f[3])}</span></button>`).join('')}</div>`;return}
+  if(own[trial])trial='';
+  const look=new Set([...on].filter(i=>!trial||WEAR[i][3]!==WEAR[trial][3]));if(trial)look.add(trial);
+  const slots=CATS[cat][1].split(' '),mine=l=>Object.keys(WEAR).filter(i=>l.includes(WEAR[i][3])),w=WEAR[trial];
+  const tile=i=>{const[en,tr,p]=WEAR[i],o=own[i];return`<button data-i="${i}" aria-pressed="${o?on.has(i):trial===i}">${icon(i)}<b lang="en">${en}</b><small>${tr}</small><span>${o?on.has(i)?'✓ Kullanılıyor':'Senin, kullan':trial===i?'Deneniyor':lack(p)}</span></button>`};
+  $('sbox').innerHTML=`<div id="try">${room('happy',look)}<div>${w?`<p><b lang="en">${w[0]}</b><br>${w[1]}</p><button class="go" data-buy ${w[2]>n?'disabled':''}>${w[2]>n?`${w[2]-n} ⭐ daha lazım`:`Satın al, ${w[2]} ⭐`}</button>`:'<p class="soft">Beğendiğine dokun, önce üstünde dene. Satın al demeden yıldız gitmez.</p>'}</div></div>
+<div class="chips">${CATS.map(([t,s],i)=>{const l=mine(s.split(' '));return`<button data-cat="${i}" aria-pressed="${i===cat}">${t} <small>${l.filter(x=>own[x]).length}/${l.length}</small></button>`}).join('')}</div>
+<div class="shop">${mine(slots).map(tile).join('')}</div>${namer()?`<label for="bname">Tavşanın adı</label><input id="bname" maxlength="16" autocomplete="off" placeholder="Ona bir isim ver" value="${esc(nameOf(''))}">`:`<p class="soft">${nameOf('')?`Adı ${esc(nameOf())}. `:''}Tavşanın adını ${esc(pa.name)} koyuyor.</p>`}`;
+  if(back)$('sbox').querySelector(back)?.focus({preventScroll:true});
 }
-const shopOpen=k=>{shelf=k;shopDraw();$('dshop').showModal();$('dshop').scrollTop=0};
+const shopOpen=k=>{shelf=k;trial='';shopDraw();$('dshop').classList.toggle('tall',k!=='food');$('dshop').showModal();$('dshop').scrollTop=0};
 $('feed').onclick=()=>shopOpen('food');$('shop').onclick=()=>shopOpen('wear');
+const low=s=>/^(Santa|Christmas)/.test(s)?s:s[0].toLowerCase()+s.slice(1);
 $('sbox').onclick=e=>{
-  const x=e.target.closest('button');if(!x||x.disabled)return;const i=x.dataset.i,n=stars(),t=Date.now();
+  const x=e.target.closest('button');if(!x||x.disabled)return;const n=stars(),t=Date.now();
+  if(x.dataset.cat){cat=+x.dataset.cat;trial='';shopDraw();return}
+  const i='buy'in x.dataset?trial:x.dataset.i;
   if(FOOD[i]){
     if(FOOD[i][3]>n)return;
     bunSave(m=>{m.sp+=FOOD[i][3];m.food=[...m.food,{i,t}].slice(-30);today(m)});drawn='';$('dshop').close();bun();talk('feed');bun();hop();return;
   }
   const w=WEAR[i];if(!w)return;
-  if(owned()[i]){const on=!wearing().has(i);bunSave(m=>{m.wear[i]={on,t}})}
-  else{if(w[2]>n)return;bunSave(m=>{m.sp+=w[2];m.own[i]=t;m.wear[i]={on:true,t};today(m)})}
-  bun();if(wearing().has(i)){talk('wear');bun()}shopDraw();
+  if(owned()[i]){const on=!wearing().has(i);trial='';bunSave(m=>{m.wear[i]={on,t}})}
+  else if('buy'in x.dataset){if(w[2]>n)return;bunSave(m=>{m.sp+=w[2];m.own[i]=t;m.wear[i]={on:true,t};today(m)});trial=''}
+  else{trial=trial===i?'':i;shopDraw();return}
+  bun();if(wearing().has(i)){talk(isRoom(i)?'home':'wear',[[`Look at my ${low(w[0])}!`,`Şuna bak: ${w[1].toLocaleLowerCase('tr')}!`]]);bun()}shopDraw();
 };
-$('sbox').onchange=e=>{if(e.target.id!=='bname')return;const n=e.target.value.trim();if(n&&n!==nameOf())bunSave(m=>{m.name={n,t:Date.now()}})};
-$('dshop').onclose=()=>{bun();tabName()};
+function nameSave(){const e=$('bname'),n=e?.value.trim();if(e&&namer()&&n&&n!==nameOf(''))bunSave(m=>{m.name={n,t:Date.now()}})}
+$('sbox').onchange=e=>{if(e.target.id==='bname')nameSave()};
+$('dshop').onclose=()=>{nameSave();$('sbox').innerHTML='';bun();tabName()};
+// --- Postacı tavşan: bıraktığın mesajı diğerine söyler. Herkesin son 3 mesajı aklında kalır, eskisini unutur. ---
+const MSGS={love:['Seni çok seviyor','{n} loves you very much!','{n} seni çok sevdiğini söyledi!'],miss:['Seni özledi','{n} misses you!','{n} seni özlediğini söyledi!'],morning:['Günaydın','{n} says good morning!','{n} günaydın dedi!'],night:['İyi geceler','{n} says good night!','{n} iyi geceler dedi!'],proud:['Gurur duyuyor','{n} is proud of you!','{n} seninle gurur duyduğunu söyledi!'],luck:['Bol şans','{n} says good luck!','{n} bol şans dedi!'],study:['Çalışmaya çağır',"{n} says it's time to study!",'{n} çalışma vakti geldi dedi!'],hug:['Sarılıyor','{n} sends you a big hug!','{n} sana kocaman sarıldığını söyledi!']};
+const msgsOf=x=>(Array.isArray(x.msg)?x.msg:[]).filter(m=>m&&(Object.hasOwn(MSGS,m.q||'')||typeof m.x==='string')).slice(-3);
+let heard=+read('en-heard')||0,turn=0,told=false;
+const fresh=()=>pa?msgsOf(pb()).filter(m=>m.t>heard):[];
+const onBun=()=>pa&&hub&&!gm&&!document.hidden&&!document.querySelector('dialog[open]')&&$('tabs').querySelector('[data-p=pbun]').hasAttribute('aria-current');
+// Yeni mesaj önce söylenir. Sonra eski mesajlar tavşanın kendi cümleleriyle karışık döner.
+function speak(k){
+  const L=pa?msgsOf(pb()):[],f=fresh()[0],m=onBun()?f||(!told&&L.length&&Math.random()<.7?L[L.length-1-turn++%L.length]:null):null;
+  told=!!m;if(!m){talk(k);return}
+  if(f){heard=f.t;write('en-heard',heard)}
+  line=m.q?MSGS[m.q].slice(1).map(x=>x.replace('{n}',pa.name)):[`“${m.x}”`,`${pa.name} told me this.`,`Bunu bana ${pa.name} söyledi.`];lineAt=Date.now();
+}
+function msgDraw(){
+  const l=msgsOf(mb());
+  $('mbox').innerHTML=`<p class="soft">${esc(nameOf())} mesajını ${esc(pa.name)} gelince ona söyler. Son 3 mesajını aklında tutar, eskisini unutur.</p>
+<div class="chips">${Object.entries(MSGS).map(([k,v])=>`<button data-q="${k}">${v[0]}</button>`).join('')}</div>
+<label for="mtext">Ya da kendin yaz</label><input id="mtext" maxlength="80" autocomplete="off" enterkeyhint="send"><button class="go" id="msend">Tavşana söyle</button>
+<h3>Aklındaki mesajların</h3>${l.length?`<ul class="missed">${l.map(m=>`<li><span>${m.q?esc(MSGS[m.q][0]):esc(m.x)}<small>${when(m.t)}</small></span><button class="ghost" data-del="${m.t}">Sil</button></li>`).reverse().join('')}</ul>`:'<p class="soft">Şu an hiç mesajın yok.</p>'}`;
+}
+function msgAdd(m){
+  bunSave(x=>{x.msg=[...msgsOf(x),{...m,t:Date.now()}].slice(-3)});$('dmsg').close();
+  line=["Okay, I'll tell "+pa.name+'!',`Tamam, ${pa.name} gelince söylerim!`];lineAt=Date.now();told=true;bun();hop();
+}
+$('tell').onclick=()=>{msgDraw();$('dmsg').showModal()};
+$('mbox').onclick=e=>{
+  const x=e.target.closest('button');if(!x)return;
+  if(x.dataset.q)msgAdd({q:x.dataset.q});
+  else if(x.dataset.del){bunSave(m=>{m.msg=msgsOf(m).filter(y=>y.t!==+x.dataset.del)});msgDraw()}
+  else{const v=$('mtext').value.trim();if(v)msgAdd({x:v});else $('mtext').focus()}
+};
+$('mbox').onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='mtext'&&!e.isComposing){e.preventDefault();$('msend').click()}};
+// Tavşan ekrandayken: yeni mesaj gelince hemen, yoksa arada bir yeni bir şey söyler; 45 saniyede bir de gelen var mı diye bakar
+let pulled=Date.now();
+setInterval(()=>{
+  if(!onBun())return;const old=Date.now()-lineAt;
+  if(old>14000||old>5000&&fresh().length){line=null;bun()}
+  if(KEY&&Date.now()-pulled>45000){pulled=Date.now();sync()}
+},1000);
 const tabName=()=>{const x=$('tabs').querySelector('[data-p=pbun]');if(pa)for(const c of x.childNodes)if(c.nodeType===3)c.data=nameOf().slice(0,10)};
 $('menu').onclick=()=>$('dmenu').showModal();
 $('dmenu').onclose=()=>{markSeen();cards()};
@@ -1035,26 +1266,101 @@ head:kafa,hair:saç,eye:göz,ear:kulak,mouth:ağız,tooth:diş,hand:el,finger:pa
 rain:yağmur,snow:kar,wind:rüzgâr,sun:güneş,cloud:bulut,sea:deniz,mountain:dağ,river:nehir,forest:orman,island:ada,bridge:köprü,road:yol
 yesterday:dün,tomorrow:yarın,today:bugün,always:her zaman,never:asla,sometimes:bazen,often:sık sık,now:şimdi,soon:yakında,again:tekrar,together:birlikte,maybe:belki
 teacher:öğretmen,doctor:doktor,nurse:hemşire,cook:aşçı,driver:şoför,lawyer:avukat,engineer:mühendis,farmer:çiftçi,neighbour:komşu,friend:arkadaş,husband:koca,wife:karı`.split('\n').map(l=>l.split(',').map(x=>{const[w,m]=x.split(':');return{w,m}}));
+// Orta: geçmiş ve gelecek zaman, birbirine benzeyen kısa kelimeler. Her satır kendi içinde karışır, Türkçeleri satırda tekrar etmez.
+const BANK2=`go:gitmek,went:gitti,will go:gidecek,going:gidiyor
+come:gelmek,came:geldi,will come:gelecek,coming:geliyor
+see:görmek,saw:gördü,will see:görecek,sea:deniz
+eat:yemek yemek,ate:yedi,will eat:yiyecek,eight:sekiz
+drink:içmek,drank:içti,drive:araba sürmek,drove:araba sürdü,dream:rüya
+buy:satın almak,bought:satın aldı,build:inşa etmek,built:inşa etti
+give:vermek,gave:verdi,take:almak,took:aldı
+write:yazmak,wrote:yazdı,read:okumak,ride:binmek (bisiklete),rode:bindi (bisiklete)
+sleep:uyumak,slept:uyudu,sweep:süpürmek,swept:süpürdü
+speak:konuşmak,spoke:konuştu,break:kırmak,broke:kırdı
+find:bulmak,found:buldu,friend:arkadaş,fine:iyi
+know:bilmek,knew:biliyordu,new:yeni,now:şimdi,snow:kar
+make:yapmak,made:yaptı,meet:tanışmak,met:tanıştı,meat:et
+run:koşmak,ran:koştu,rain:yağmur,sun:güneş
+sing:şarkı söylemek,sang:şarkı söyledi,song:şarkı,sink:lavabo
+say:söylemek,said:söyledi,sad:üzgün,stay:kalmak
+kitchen:mutfak,chicken:tavuk,children:çocuklar
+three:üç,tree:ağaç,free:ücretsiz
+ship:gemi,sheep:koyun,shop:dükkân,shape:şekil
+soup:çorba,soap:sabun,sofa:kanepe
+live:yaşamak,leave:ayrılmak,love:sevmek,life:hayat
+hungry:aç (karnı),angry:kızgın,hurry:acele etmek
+want:istemek,wait:beklemek,went:gitti,water:su
+hat:şapka,hot:sıcak,hit:vurmak,hate:nefret etmek
+bed:yatak,bad:kötü,bird:kuş,beard:sakal
+walk:yürümek,work:çalışmak,wake up:uyanmak,word:kelime,world:dünya
+house:ev,horse:at,hour:saat (süre),our:bizim
+coat:palto,goat:keçi,boat:tekne
+pear:armut,bear:ayı,ear:kulak,hear:duymak
+mouth:ağız,mouse:fare,month:ay (takvim),moon:ay (gökyüzü)
+light:ışık,right:sağ,night:gece,eight:sekiz
+beach:plaj,peach:şeftali,teach:öğretmek,cheap:ucuz
+week:hafta,weak:zayıf (güçsüz),walk:yürümek
+cook:yemek pişirmek,cookie:kurabiye,look:bakmak,book:kitap`;
+// Zor: çok benzeyen kelimeler, deyim fiiller, olumsuz zamanlar
+const BANK3=`through:içinden,throat:boğaz,trough:yemlik (hayvan),tough:çetin,though:yine de,thought:düşündü
+set up:kurmak,setup:kurulum,upset:üzgün,set off:yola çıkmak
+thought:düşündü,taught:öğretti,bought:satın aldı,brought:getirdi,caught:yakaladı,fought:dövüştü
+lose:kaybetmek,loose:bol (gevşek),lost:kaybetti,last:son
+fall:düşmek,fell:düştü,feel:hissetmek,felt:hissetti,fill:doldurmak
+quiet:sessiz,quite:oldukça,quit:bırakmak,quick:hızlı
+desert:çöl,dessert:tatlı,deserve:hak etmek
+than:-den daha,then:sonra,them:onları,thin:ince
+advice:tavsiye,advise:tavsiye vermek,device:cihaz
+affect:etkilemek,effect:etki,effort:çaba,offer:teklif
+accept:kabul etmek,except:hariç,expect:ummak,expert:uzman
+weather:hava durumu,feather:tüy,leather:deri,whether:olup olmadığı
+breath:nefes,breathe:nefes almak,bread:ekmek
+cloth:kumaş,clothes:giysiler,close:kapatmak,cloud:bulut
+sew:dikiş dikmek,saw:gördü,sow:tohum ekmek
+tired:yorgun,tiring:yorucu,tried:denedi,tidy:düzenli
+bored:sıkılmış,boring:sıkıcı,born:doğmuş,borrow:ödünç almak
+scared:korkmuş,scary:korkutucu,scarf:atkı,scar:yara izi
+customer:müşteri,costume:kostüm,custom:gelenek
+didn't go:gitmedi,doesn't go:gitmez,won't go:gitmeyecek,had to go:gitmek zorundaydı
+didn't see:görmedi,can't see:göremiyor,won't see:görmeyecek,couldn't see:göremedi
+was eating:yiyordu,has eaten:yemiş,didn't eat:yemedi,will eat:yiyecek
+was sleeping:uyuyordu,didn't sleep:uyumadı,can't sleep:uyuyamıyor,fell asleep:uyuyakaldı
+turn on:açmak (ışık),turn off:kapatmak (ışık),turn up:sesini açmak,turn down:sesini kısmak
+give up:vazgeçmek,give back:geri vermek,get back:geri dönmek
+get up:yataktan kalkmak,get on:binmek (otobüse),get off:inmek (otobüsten)
+look for:aramak (kayıp şeyi),look after:göz kulak olmak,look like:benzemek,look forward to:iple çekmek
+put on:giymek,put off:ertelemek,take off:çıkarmak (giysi),try on:üzerinde denemek
+rise:yükselmek,raise:kaldırmak,rose:yükseldi,rice:pirinç
+wear:giymek,wore:giydi,where:nerede
+hard:sert,hardly:neredeyse hiç,heard:duydu,herd:sürü
+sometimes:bazen,sometime:bir ara,something:bir şey,someone:birisi
+library:kütüphane,liberty:özgürlük,literary:edebi
+receive:almak (teslim),recipe:yemek tarifi,receipt:fiş (makbuz)`;
+const [BK1,BK2,BK3]=[BANK,BANK2,BANK3].map(x=>typeof x==='string'?x.split('\n').map(l=>l.split(',').map(p=>{const[w,m]=p.split(':');return{w,m}})):x);
+const LV=[{t:'Kolay',x:1,at:0,b:BK1,s:4.600,min:2.300},{t:'Orta',x:1.250,at:8,b:BK2,s:4.200,min:2.100},{t:'Zor',x:1.500,at:18,b:BK3,s:4.200,min:2}];
+const lvOf=n=>n>=LV[2].at?2:n>=LV[1].at?1:0,xs=x=>'×'+String(x).replace('.',',');
 let gm=null;
-function gameStart(){gm={score:0,hp:3,x:.5,left:0,seen:[],missed:[],n:0,last:0,wait:0};hub=true;show(true)}
+function gameStart(){gm={score:0,hp:3,x:.5,left:0,seen:[],missed:[],n:0,last:0,wait:0,pts:0,lv:0,k:0,lane:-1,run:0};hub=true;show(true)}
 function waveNew(){
   const G=gm,mine=wordsOf().map(n=>({w:n.w.trim(),m:n.m.trim()})).filter(x=>x.w.length<=16&&x.m.length<=30);
-  // Dörtte bir ihtimalle kendi defterinden; aynı kelime yakın aralıkla sorulmaz
-  let group=BANK[Math.random()*BANK.length|0],ask;
-  const free=l=>l.filter(x=>!G.seen.includes(x.w.toLowerCase())),my=free(mine);
-  if(my.length&&Math.random()<.25){ask=my[Math.random()*my.length|0];group=BANK.flat()}
-  else{const l=free(group);ask=l.length?l[Math.random()*l.length|0]:group[0]}
+  const lv=lvOf(G.score),L=LV[lv],pick=l=>l[Math.random()*l.length|0];if(lv!==G.lv){G.lv=lv;G.k=0}
+  // Dörtte bir ihtimalle kendi defterinden; aynı kelime yakın aralıkla sorulmaz. Zor seviyede ara sıra orta kelime de gelir.
+  const free=l=>l.filter(x=>!G.seen.includes(x.w.toLowerCase())),my=free(mine),bank=lv===2&&Math.random()<.3?LV[1].b:L.b;let group,ask;
+  if(my.length&&Math.random()<.25){ask=pick(my);const all=BK1.flat().filter(x=>x.w!==ask.w),near=all.filter(x=>x.w[0]===ask.w[0].toLowerCase());group=lv&&near.length>3?near:all}
+  else{const left=bank.filter(g=>free(g).length);group=pick(left.length?left:bank);ask=pick(left.length?free(group):group)}
   const others=mix(group.filter(x=>x.w.toLowerCase()!==ask.w.toLowerCase()&&x.m!==ask.m)).slice(0,2);
   G.seen=[...G.seen,ask.w.toLowerCase()].slice(-25);
-  G.ask=ask;G.opts=mix([ask,...others]);G.y=-70;G.done=false;G.n++;
-  G.dur=Math.max(1.900,4.600*.965**(G.n-1));
+  // Doğru cevap aynı sütuna üst üste en fazla 2 kez düşer
+  const lane=pick([0,1,2].filter(i=>G.run<2||i!==G.lane));G.run=lane===G.lane?G.run+1:1;G.lane=lane;
+  G.ask=ask;G.opts=others;G.opts.splice(lane,0,ask);G.y=-70;G.n++;
+  G.dur=Math.max(L.min,L.s*.97**G.k++);
   $('gfield').querySelectorAll('.w').forEach(e=>e.remove());
   G.els=G.opts.map((o,i)=>{const e=document.createElement('div');e.className='w';e.innerHTML=`<span lang="en">${esc(o.w)}</span>`;e.style.transform=`translate(${i*100}%,-90px)`;$('gfield').append(e);return e});
-  $('gask').innerHTML=`<b>${esc(ask.m)}</b>${G.n<3?'Parmağını kaydır, İngilizcesini yakala':'&nbsp;'}`;
+  $('gask').innerHTML=`<b>${esc(ask.m)}</b>${G.n<3?'Parmağını kaydır, İngilizcesini yakala':lv&&G.k<3?`${L.t} seviye! Kelimeler artık ${xs(L.x)}`:'&nbsp;'}`;
 }
-function gameHead(){$('ghp').innerHTML=`<span class="sr">${gm.hp} can</span><span aria-hidden="true">${'♥'.repeat(gm.hp)}${'♡'.repeat(3-gm.hp)}</span>`;$('gscore').textContent=`${gm.score} yakaladın`}
+function gameHead(){$('ghp').innerHTML=`<span class="sr">${gm.hp} can</span><span aria-hidden="true">${'♥'.repeat(gm.hp)}${'♡'.repeat(3-gm.hp)}</span>`;const L=LV[lvOf(gm.score)];$('gscore').textContent=`${gm.score} kelime · ${L.t} ${xs(L.x)}`}
 function gameView(){
-  drawn='';$('gbox').hidden=true;$('gbun').innerHTML=`<svg viewBox="28 0 184 252" aria-hidden="true">${bunny('happy',new Set([...wearing()].filter(i=>!THING[i])))}</svg>`;
+  drawn='';$('gbox').hidden=true;$('gbun').innerHTML=`<svg viewBox="28 0 184 252" aria-hidden="true">${bunny('happy',new Set([...wearing()].filter(i=>!isRoom(i))))}</svg>`;
   gameHead();waveNew();const G=gm;
   const step=now=>{
     if(gm!==G||G.over)return;const dt=Math.min(.05,(now-(G.last||now))/1000);G.last=now;
@@ -1068,7 +1374,7 @@ function gameView(){
       if(G.y>=end){
         const i=Math.max(0,Math.min(2,Math.floor(G.at/W*3))),ok=G.opts[i]===G.ask;
         G.els[G.opts.indexOf(G.ask)].classList.add('good');
-        if(ok){G.score++;G.wait=.45;$('gask').innerHTML=`<b>${esc(G.ask.w)} ✓</b>${esc(G.ask.m)}`}
+        if(ok){G.score++;G.pts+=LV[G.lv].x;G.wait=.45;$('gask').innerHTML=`<b>${esc(G.ask.w)} ✓</b>${esc(G.ask.m)}`}
         else{G.els[i].classList.add('bad');G.hp--;G.wait=1.700;if(!G.missed.some(x=>x.w===G.ask.w))G.missed.push(G.ask);$('gask').innerHTML=`<b lang="en">${esc(G.ask.w)}</b>${esc(G.ask.m)} demekti`}
         gameHead();
       }
@@ -1078,11 +1384,11 @@ function gameView(){
   requestAnimationFrame(step);
 }
 function gameOver(){
-  const G=gm;G.over=true;const had=mb().days[day()]?.g||0,add=Math.min(G.score,Math.max(0,GMAX-had)),old=mb().best,he=pb().best;
+  const G=gm;G.over=true;const had=mb().days[day()]?.g||0,add=Math.min(Math.round(G.pts),Math.max(0,GMAX-had)),old=mb().best,he=pb().best;
   bunSave(x=>{const d=today(x);d.g=(d.g||0)+add;x.best=Math.max(x.best,G.score)});
   $('gask').innerHTML='';$('gfield').querySelectorAll('.w').forEach(e=>e.remove());
   const know=new Set(b.notes.filter(isW).map(n=>n.w.trim().toLowerCase()));
-  $('gbox').hidden=false;$('gbox').innerHTML=`<h1 tabindex="-1">${G.score>old&&G.score?'Yeni rekor!':'Güzel oyundu!'}</h1><p>${G.score} kelime yakaladın.${add?` +${add} ⭐`:had>=GMAX?' Bugünkü oyun yıldızlarını tamamladın, yarın yenileri var.':''}${he?`<br>${esc(pa.name)} rekoru: ${he}${G.score>he?', geçtin!':''}`:''}</p>
+  $('gbox').hidden=false;$('gbox').innerHTML=`<h1 tabindex="-1">${G.score>old&&G.score?'Yeni rekor!':'Güzel oyundu!'}</h1><p>${G.score} kelime yakaladın, ${LV[lvOf(G.score)].t.toLowerCase()} seviyeye ulaştın.${add?` +${add} ⭐`:had>=GMAX?' Bugünkü oyun yıldızlarını tamamladın, yarın yenileri var.':''}${he?`<br>${esc(pa.name)} rekoru: ${he}${G.score>he?', geçtin!':''}`:''}</p>
 <button class="go" data-g="again">Tekrar oyna</button><button class="ghost" data-g="quit">Tavşana dön</button>${G.missed.length?`<h2>Kaçırdıkların</h2><ul class="missed">${G.missed.map(x=>`<li><b lang="en">${esc(x.w)}</b>: ${esc(x.m)}</li>`).join('')}</ul>${G.missed.some(x=>!know.has(x.w.toLowerCase()))?'<button class="ghost" data-g="add">Defterime ekle</button>':''}`:''}`;
   $('gbox').querySelector('h1').focus({preventScroll:true});
 }
