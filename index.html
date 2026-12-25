@@ -87,21 +87,39 @@ label{display:block;font-weight:600;margin:22px 0 6px}
 #fb{margin-top:14px;border:2px solid var(--sun);border-radius:14px;padding:12px 16px}
 #fb b{display:block}
 #opts button:disabled{cursor:default;color:inherit}
+#duo,#duoitems,#notes,#claim{display:grid;gap:12px}
+#duo{margin-bottom:20px}
+#duo table{width:100%;border-collapse:collapse;font-size:16px}
+#duo th,#duo td{text-align:left;padding:10px 8px 10px 0;border-top:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+#duo thead th{border-top:0;font-size:15px;color:var(--soft)}
+#duo th:first-child{width:42%}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:6px}
+.card small{font-size:15px;color:var(--soft)}
+.new{background:var(--sun);color:#111a3a;border-radius:8px;padding:2px 8px;font-size:14px;font-weight:600;margin-right:6px}
+.card div>b{display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+#claim{background:var(--pick);border-radius:14px;padding:14px 16px;margin-bottom:12px}
 @media(max-width:480px){.in{padding-inline:16px}.steps{height:120px}.steps div{font-size:18px;padding:6px 10px}#intro .blue .in{padding-block:24px;gap:14px}h1{font-size:32px}#q{font-size:22px;margin-bottom:16px}#test main{padding-block:18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 
 <section id="hub" hidden><div class="blue"><div class="in">
 <h1 id="hello">Merhaba, bugün hangisini çözelim?</h1>
+<button class="out" id="fresh" hidden></button>
 <div id="cards"></div>
+<p id="sync" role="status" hidden></p>
 </div></div>
-<main class="in"><h2>Defterim</h2>
+<main class="in">
+<div id="claim" hidden><b>Bu telefonda daha önce çözülmüş testler var. Senin mi?</b><div class="row"><button class="go" id="claimyes">Evet, profilime ekle</button><button class="ghost" id="claimno">Hayır, benim değil</button></div></div>
+<section id="duo" hidden><h2>Birlikte</h2><table><thead></thead><tbody></tbody></table><div id="duoitems"></div></section>
+<h2>Defterim</h2>
 <p class="soft">Test dışında aklına takılanları buraya yaz: anlamadığın bir kelime, bir kural, duyduğun bir cümle.</p>
-<textarea id="book" rows="6" aria-label="Defterim" placeholder="Örneğin: for ile since farkını karıştırıyorum"></textarea>
+<div id="notes"></div>
+<button class="ghost" id="addnote">Yeni not ekle</button>
 <a class="go" id="bookwa" target="_blank" rel="noopener">Defterimi WhatsApp ile gönder</a>
 <button class="ghost" id="bookcopy">Defterimi kopyala</button>
-<label for="name">Adın (sadece bu telefonda görünür)</label><input id="name" maxlength="30" autocomplete="off">
-<p class="soft">Yazdıkların sadece bu telefonda durur, sen göndermeden kimse görmez.</p></main></section>
+<div id="namebox"><label for="name">Adın (sadece bu telefonda görünür)</label><input id="name" maxlength="30" autocomplete="off"></div>
+<p class="soft" id="priv">Yazdıkların sadece bu telefonda durur, sen göndermeden kimse görmez.</p></main></section>
 
 <section id="intro" class="blue" hidden><div class="blue"><div class="in">
 <div id="art"></div>
@@ -117,19 +135,19 @@ label{display:block;font-weight:600;margin:22px 0 6px}
 <main class="in"><p id="text" lang="en"></p><div id="aid"><button id="hear">Dinle</button><details id="words"><summary>Kelime yardımı</summary><ul></ul></details></div>
 <p id="hint"></p><h2 id="q" lang="en" tabindex="-1"></h2><div id="opts"></div>
 <div id="fb" role="status" hidden></div>
-<label for="note">Düşüncen (isteğe bağlı)</label><textarea id="note" rows="3" placeholder="Neden bunu seçtin? Nerede takıldın?"></textarea></main>
+<label for="note">Düşüncen (isteğe bağlı)</label><textarea id="note" rows="3" placeholder="Neden bunu seçtin? Nerede takıldın?"></textarea><div id="nsh"></div></main>
 <div id="nav" class="foot"><div class="in"><button class="ghost" id="back">Geri</button><button class="go" id="next">Sonraki</button></div></div>
 </section>
 
 <section id="done" hidden><div class="blue"><div class="in">
 <h1 id="end" tabindex="-1">Bitti, eline sağlık!</h1>
 <p id="sum"></p>
-<p>Açıklamaları oku, anlamadıklarını işaretle, sonra aşağıdaki butonla gönder. Bu kod, düşüncelerin ve soruların tek mesajda gider.</p>
+<p id="how">Açıklamaları oku, anlamadıklarını işaretle, sonra aşağıdaki butonla gönder. Bu kod, düşüncelerin ve soruların tek mesajda gider.</p>
 <p id="code" translate="no"></p>
 <button class="ghost" id="home">Testlere ve defterime dön</button>
 </div></div>
 <main class="in"><h2>Cevapların ve açıklamaları</h2><ol id="list"></ol></main>
-<div class="foot"><div class="in"><button class="ghost" id="copy">Kopyala</button><a class="go" id="wa" target="_blank" rel="noopener">WhatsApp ile gönder</a></div></div></section>
+<div class="foot" id="sendbar"><div class="in"><button class="ghost" id="copy">Kopyala</button><a class="go" id="wa" target="_blank" rel="noopener">WhatsApp ile gönder</a></div></div></section>
 
 <script>
 {
@@ -258,12 +276,24 @@ rules:['Sorular giderek zorlaşıyor, sonlara doğru zorlanman normal.','Sözlü
 ];
 const $=i=>document.getElementById(i),NAV='en-nav',BOOK='en-notebook';
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const raw=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+// Kişisel link: adresin sonundaki #k=<anahtar>. API boşsa ya da anahtar yoksa sayfa profilsiz çalışır.
+// Aynı cihazda iki profil karışmasın diye her profilin kayıtları kendi ön ekiyle saklanır.
+const API='https://kayit.onur-1df.workers.dev/';
+const hk=new URLSearchParams(location.hash.slice(1)).get('k')||'';
+const KEY=API?(/^[\w-]{20,64}$/.test(hk)?hk:raw('en-profile-key')||''):'';
+if(KEY)put('en-profile-key',KEY);
+const P=KEY?`p-${KEY.slice(0,8)}:`:'';
+const read=k=>raw(P+k),write=(k,v)=>put(P+k,v);
 // Her testin durumu ayrı saklanır. a[i]: 'A'-'D', 'X' (bilmiyorum) ya da yazmalı soruda {w}
 // n: soruya yazılan düşünce, u: "anlamadım" işareti ve sorusu, c: cevabı gösterilen sorular, f: test bitti
-const load=t=>{const o=read(t.key),ok=o&&['intro','test','done'].includes(o.v)&&Array.isArray(o.a)&&t.Q[o.i];return{v:'intro',i:0,a:[],n:{},u:{},c:{},...(ok?{f:o.v==='done',...o}:{f:false})}};
-let t=T[0],s=load(t),b={text:'',name:''},hub=true;
-const save=()=>write(t.key,s),nav=()=>write(NAV,{id:hub?'':t.id}),saveBook=()=>write(BOOK,b);
+const load=t=>{const o=read(t.key),ok=o&&['intro','test','done'].includes(o.v)&&Array.isArray(o.a)&&t.Q[o.i];return{v:'intro',i:0,a:[],n:{},u:{},c:{},sh:{n:{},u:{}},...(ok?{f:o.v==='done',...o}:{f:false})}};
+// sh: karşı tarafla paylaşılan düşünceler (n) ve anlamadıkları (u); ts: son değişiklik, eşitlemede yeni olan kazanır
+const newNote=(x='')=>({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:x});
+const toBook=o=>({name:String(o?.name||''),ts:o?.ts||0,notes:Array.isArray(o?.notes)?o.notes:o?.text?[newNote(String(o.text))]:[]});
+let t=T[0],s=load(t),b=toBook(read(BOOK)),hub=true;
+let me=KEY&&read('en-me')||{},pa=KEY&&read('en-pa')||null,rep=read('en-rep')||{ts:0,m:{}},seen=read('en-seen')||{ts:0,m:{}};
+const save=()=>{s.ts=Date.now();s.r=score(t,s);write(t.key,s);queue()},nav=()=>write(NAV,{id:hub?'':t.id}),saveBook=()=>{b.ts=Date.now();write(BOOK,b);queue()};
 const word=x=>x&&x.w?x.w.trim().toLowerCase().replace(/[\s-]+/g,'_'):'';
 const has=x=>typeof x==='string'||!!word(x);
 const right=(T,S,i)=>T.Q[i].o?S.a[i]===T.K[i][0]:word(S.a[i])===T.K[i][0];
@@ -276,14 +306,89 @@ function code(){
 const au=new Audio();au.preload='none';
 const quiet=()=>{au.pause();if(au.currentTime)au.currentTime=0};
 function show(focus){
-  const v=hub?'hub':s.v;quiet();
+  const v=hub?'hub':s.v;quiet();if(!hub)markSeen();
   for(const x of['hub','intro','test','done'])$(x).hidden=x!==v;
   ({hub:cards,intro,test:ask,done})[v](focus);
   if(focus){scrollTo(0,0);const e={intro:'tname',done:'end'}[v];if(e)$(e).focus({preventScroll:true})}
 }
-const hello=()=>{$('hello').textContent=`Merhaba${b.name?' '+b.name:''}, bugün hangisini çözelim?`};
+const hello=()=>{const n=KEY?me.name:b.name;$('hello').textContent=`Merhaba${n?' '+n:''}, bugün hangisini çözelim?`};
+const shText=on=>on?'Paylaşıldı ✓':`${pa.with} paylaş`;
+const shBtn=(k,i,on,show)=>pa?`<button class="ghost un" data-sh="${k}" data-i="${i}" aria-pressed="${!!on}" ${show?'':'hidden'}>${esc(shText(on))}</button>`:'';
+function notes(){
+  $('notes').innerHTML=(b.notes.length?b.notes:[{id:'',t:''}]).map(n=>`<div class="card" data-id="${n.id}"><textarea rows="3" aria-label="Defter notu" placeholder="Örneğin: for ile since farkını karıştırıyorum">${esc(n.t)}</textarea><div class="row">${shBtn('b',n.id,n.sh,n.t.trim())}${n.id?'<button class="ghost un" data-del>Sil</button>':''}</div></div>`).join('');
+}
+const legacy=()=>[...T.filter(x=>{const o=raw(x.key);return Array.isArray(o?.a)&&o.a.some(has)}),...(toBook(raw(BOOK)).notes.length?[BOOK]:[])];
+// "Birlikte": karşı tarafın durumu, paylaştıkları ve bana yazdığı cevaplar
+const hash=x=>{let h=0;for(const c of x)h=h*31+c.codePointAt(0)|0;return h};
+const isNew=x=>seen.m[x.k]!==hash(x.text);
+const ago=ts=>{if(!ts)return'henüz yok';const d=x=>new Date(x).setHours(0,0,0,0),n=Math.round((d(Date.now())-d(ts))/864e5);return n<1?'bugün':n===1?'dün':n+' gün önce'};
+const about=(id,kind,i)=>{const x=T.find(x=>x.id===id);return x?.Q[i]?`<small><span lang="en">${x.name}</span>, soru ${i+1}${kind==='u'?' · anlamadı':' · düşüncesi'}</small><b lang="en">${esc(x.Q[i].q.replace('___','_____'))}</b>`:''};
+let shown=[],duoSeen=false;
+function answersToMe(){
+  return Object.entries(pa.rep||{}).filter(e=>String(e[1]).trim()).map(([k,text])=>{
+    const[id,kind,i]=k.split(':');let mine;
+    if(id==='b'){const n=b.notes.find(n=>n.id===kind);mine=n?.sh?n.t:undefined}
+    else{const x=T.find(x=>x.id===id),o=x&&load(x);mine=o?.sh?.[kind]?.[i]&&o[kind]?.[i]!==undefined?o[kind][i]:undefined}
+    return mine===undefined?null:{k:'r:'+k,text:String(text),mine,head:id==='b'?'<small>Defterindeki not</small>':about(id,kind,+i).replace(' · anlamadı',' · anlamadığın yer').replace(' · düşüncesi',' · düşüncen')}}).filter(Boolean);
+}
+function duo(){
+  $('duo').hidden=$('fresh').hidden=!pa;shown=[];if(!pa)return;
+  const cell=(o,x)=>!o||!o.f&&!o.n?'başlamadı':o.f?`✓ ${o.r} / ${x.Q.length}`:`${o.n} / ${x.Q.length} çözdü`;
+  const last=Math.max(b.ts,...T.map(x=>read(x.key)?.ts||0));
+  $('duo').querySelector('thead').innerHTML=`<tr><th></th><th>Sen</th><th>${esc(pa.name)}</th></tr>`;
+  $('duo').querySelector('tbody').innerHTML=T.map(x=>{const o=load(x);return`<tr><th lang="en">${x.name}</th><td>${cell({f:o.f,n:o.a.filter(has).length,r:score(x,o)},x)}</td><td>${cell(pa.tests[x.id],x)}</td></tr>`}).join('')+`<tr><th>Son çalışma</th><td>${ago(last)}</td><td>${ago(pa.last)}</td></tr>`;
+  const back=answersToMe(),badge=x=>isNew(x)?'<span class="new">Yeni</span>':'';
+  shown=[...back,...pa.items];const n=shown.filter(isNew).length;
+  $('fresh').hidden=!n;$('fresh').textContent=`${n} yeni paylaşım var`;
+  $('duoitems').innerHTML=(shown.length?'':`<p class="soft">Paylaşılan notlar burada görünür. Bir notunu göndermek için altındaki "${esc(pa.with)} paylaş" butonuna dokun.</p>`)
+    +back.map(x=>`<div class="card"><div>${badge(x)}${x.head}</div>${flat(x.mine)?`<p class="mine">${esc(flat(x.mine))}</p>`:''}<p><b>${esc(pa.name)}:</b> ${esc(flat(x.text))}</p></div>`).join('')
+    +pa.items.map(x=>`<div class="card"><div>${badge(x)}${x.kind==='b'?`<small>${esc(pa.name)}, defterinden</small>`:about(x.test,x.kind,x.i)}</div><p class="mine">${flat(x.text)?esc(flat(x.text)):'Sadece işaretledi, not yazmadı.'}</p><textarea rows="2" data-k="${esc(x.k)}" aria-label="Cevabın" placeholder="Cevap yaz (isteğe bağlı)">${esc(rep.m[x.k]||'')}</textarea></div>`).join('');
+}
+function markSeen(){
+  const n=duoSeen?shown.filter(isNew):[];duoSeen=false;if(!n.length)return;
+  for(const x of n)seen.m[x.k]=hash(x.text);
+  seen.ts=Date.now();write('en-seen',seen);queue();
+}
+// Eşitleme: tüm bölümler gönderilir, sunucu yeni olanları yazar ve iki tarafın güncel halini döner
+let dirty=false,busy=false,again=false,fail='',timer;
+function queue(ms=3000){if(!KEY)return;dirty=true;clearTimeout(timer);timer=setTimeout(sync,ms);status()}
+function status(){
+  $('sync').hidden=!KEY;$('sync').textContent=fail==='link'?'Bu link geçersiz. Sana gönderilen linki yeniden aç.':fail?'Bağlantı kurulamadı. Cevapların bu telefonda duruyor, bağlanınca kaydedilecek.':dirty||busy?'Kaydediliyor…':'Kaydedildi ✓';
+  const own=!KEY||!!fail;
+  $('code').hidden=$('sendbar').hidden=!own;$('namebox').hidden=!!KEY;
+  $('how').textContent=own?'Açıklamaları oku, anlamadıklarını işaretle, sonra aşağıdaki butonla gönder. Bu kod, düşüncelerin ve soruların tek mesajda gider.':'Açıklamaları oku, anlamadıklarını işaretle. Hepsi kendiliğinden kaydedilir, göndermene gerek yok.';
+  if(KEY)$('priv').textContent=me.notice||'Cevapların ve notların kaydedilir.';
+}
+function adopt(d){
+  let ch=false;
+  for(const x of T){const o=d.tests?.[x.id];if(o&&o.ts>(read(x.key)?.ts||0)){write(x.key,o);if(x===t&&!hub){s=load(t);ch=true}}}
+  if(d.book?.ts>b.ts){b=toBook({...d.book,name:b.name});write(BOOK,b)}
+  if(d.rep?.ts>rep.ts){rep={ts:d.rep.ts,m:d.rep.m||{}};write('en-rep',rep)}
+  if(d.seen?.ts>seen.ts){seen={ts:d.seen.ts,m:d.seen.m||{}};write('en-seen',seen)}
+  return ch;
+}
+async function sync(){
+  if(!KEY)return;if(busy){again=true;return}
+  clearTimeout(timer);busy=true;dirty=false;status();
+  const tests={},was=JSON.stringify([me,pa,b,rep,seen,fail]);let ch=false;
+  for(const x of T){const o=read(x.key);if(o?.ts)tests[x.id]=o}
+  const body=JSON.stringify({tests,book:{ts:b.ts,notes:b.notes},rep,seen});
+  try{
+    const r=await fetch(API,{method:'POST',headers:{authorization:'Bearer '+KEY,'content-type':'application/json'},body,keepalive:body.length<20000});
+    if(r.status===401){fail='link';throw 0}
+    if(!r.ok)throw fail='ag';
+    const d=await r.json();ch=adopt(d.me);
+    me={name:d.name,notice:d.notice};pa=d.pa;write('en-me',me);write('en-pa',pa);fail='';
+  }catch{fail=fail==='link'?'link':'ag';dirty=true;if(fail!=='link'){clearTimeout(timer);timer=setTimeout(sync,20000)}}
+  busy=false;status();
+  if(again){again=false;queue(500)}
+  // Yazı yazarken ekran yenilenmez, yoksa imleç kaybolur
+  if(ch)show(false);
+  else if(was!==JSON.stringify([me,pa,b,rep,seen,fail])&&!/TEXTAREA|INPUT/.test(document.activeElement?.tagName)){if(hub)cards();else if(s.v==='done')done();else nshare()}
+}
 function cards(){
-  hello();$('book').value=b.text;$('name').value=b.name;links();
+  hello();notes();$('name').value=b.name;status();links();duo();
+  $('claim').hidden=!(KEY&&pa&&!fail&&!raw('en-legacy-done')&&!read('en-legacy-no')&&legacy().length);
   $('cards').innerHTML=T.map((x,i)=>{const o=load(x),n=o.a.filter(has).length;
     return `<button data-i="${i}">${ART[x.art]}<b lang="en">${x.name}</b><span>${x.info}</span><em>${o.f?`✓ Bitti: ${score(x,o)} / ${x.Q.length} doğru`:n?`Devam et: ${n} / ${x.Q.length}`:'Başla'}</em></button>`}).join('');
 }
@@ -295,7 +400,7 @@ function done(){
   const n=score(t,s),all=t.Q.length;
   $('end').textContent=!t.fun?'Bitti, eline sağlık!':n===all?'Harika, hepsi doğru!':n>=all*.6?'Çok iyi gidiyorsun!':'Eline sağlık, güzel başlangıç!';
   review();$('sum').textContent=`${all} sorudan ${n} doğru. Hangilerini bildiğin aşağıda, açıklamalarıyla birlikte.`;
-  $('code').textContent=code();links();
+  $('code').textContent=code();status();links();
 }
 const flat=x=>String(x||'').trim().replace(/\s*\n\s*/g,' / ');
 function message(){
@@ -303,7 +408,7 @@ function message(){
   const th=pick(Object.fromEntries(Object.entries(s.n).filter(e=>flat(e[1])))),un=pick(s.u);
   return['İngilizce testi kodum: '+code(),...(th.length?['','Düşüncelerim:',...th]:[]),...(un.length?['','Anlamadıklarım:',...un]:[])].join('\n');
 }
-const bookMessage=()=>'İngilizce defterim:\n'+b.text.trim();
+const bookMessage=()=>'İngilizce defterim:\n'+b.notes.map(n=>n.t.trim()).filter(Boolean).join('\n\n');
 // Çok uzun metin WhatsApp linkine sığmaz; o zaman kopyalayıp yapıştırılır
 function link(a,copy,text,label){
   const url='https://wa.me/?text='+encodeURIComponent(text),long=url.length>6000;
@@ -312,7 +417,7 @@ function link(a,copy,text,label){
 }
 function links(){
   if(!hub){link($('wa'),$('copy'),message(),'WhatsApp ile gönder');return}
-  const e=!b.text.trim();link($('bookwa'),$('bookcopy'),bookMessage(),'Defterimi WhatsApp ile gönder');
+  const e=KEY&&!fail||!b.notes.some(n=>n.t.trim());link($('bookwa'),$('bookcopy'),bookMessage(),'Defterimi WhatsApp ile gönder');
   if(e)$('bookwa').hidden=true;$('bookcopy').hidden=e;
 }
 async function copy(btn,text){
@@ -322,7 +427,19 @@ async function copy(btn,text){
 function review(){
   $('list').innerHTML=t.Q.map((q,i)=>{
     const x=s.a[i],[k,why]=t.K[i],ok=right(t,s,i),mine=x==='X'?'':q.o?say(q,x):x.w.trim(),first=q.x&&q.x!==t.Q[i-1]?.x;
-    return `<li><small>Soru ${i+1}</small>${first?`<span lang="en">${esc(q.x)}</span>`:''}<h3 lang="en">${esc(q.q.replace('___','_____'))}</h3><span class="${ok?'ok':'no'}">${ok?'✓ Doğru: ':x==='X'?'? Bilmiyorum dedin':'✗ Yanlış: '}<span lang="en">${esc(mine)}</span></span>${ok?'':`<span>Doğru cevap: <b lang="en">${esc(say(q,k))}</b></span>`}<span>${esc(why)}</span>${flat(s.n[i])?`<p class="mine">Düşüncen: ${esc(flat(s.n[i]))}</p>`:''}<button class="ghost un" data-i="${i}" aria-pressed="${i in s.u}">${i in s.u?'? Anlamadım, işaretli':'Burayı anlamadım'}</button><textarea data-i="${i}" rows="2" aria-label="Soru ${i+1}: neyi anlamadın?" placeholder="Neyi anlamadın? Türkçe yaz (isteğe bağlı)" ${i in s.u?'':'hidden'}>${esc(s.u[i]||'')}</textarea></li>`}).join('');
+    return `<li><small>Soru ${i+1}</small>${first?`<span lang="en">${esc(q.x)}</span>`:''}<h3 lang="en">${esc(q.q.replace('___','_____'))}</h3><span class="${ok?'ok':'no'}">${ok?'✓ Doğru: ':x==='X'?'? Bilmiyorum dedin':'✗ Yanlış: '}<span lang="en">${esc(mine)}</span></span>${ok?'':`<span>Doğru cevap: <b lang="en">${esc(say(q,k))}</b></span>`}<span>${esc(why)}</span>${theirs(q,i)}${flat(s.n[i])?`<p class="mine">Düşüncen: ${esc(flat(s.n[i]))}</p>${shBtn('n',i,s.sh.n[i],true)}`:''}<button class="ghost un" data-i="${i}" aria-pressed="${i in s.u}">${i in s.u?'? Anlamadım, işaretli':'Burayı anlamadım'}</button><textarea data-i="${i}" rows="2" aria-label="Soru ${i+1}: neyi anlamadın?" placeholder="Neyi anlamadın? Türkçe yaz (isteğe bağlı)" ${i in s.u?'':'hidden'}>${esc(s.u[i]||'')}</textarea>${shBtn('u',i,s.sh.u[i],i in s.u)}</li>`}).join('');
+}
+// Karşı tarafın cevabı: sunucu bunu ancak ikisi de testi bitirince gönderir
+function theirs(q,i){
+  const a=pa?.tests[t.id]?.a;if(!a)return'';
+  const x=a[i],ok=right(t,{a},i);
+  return`<small>${esc(pa.name)}: ${ok?'✓':x==='X'?'?':'✗'} ${x==='X'||!has(x)?'bilmiyorum dedi':`<span lang="en">${esc(q.o?say(q,x):x.w.trim())}</span>`}</small>`;
+}
+const nshare=()=>{$('nsh').innerHTML=shBtn('n',s.i,s.sh.n[s.i],flat(s.n[s.i]))};
+function toggle(x){
+  const box=s.sh[x.dataset.sh],i=x.dataset.i,on=!box[i];
+  if(on)box[i]=1;else delete box[i];
+  x.setAttribute('aria-pressed',on);x.textContent=shText(on);save();
 }
 function ask(focus){
   const q=t.Q[s.i];
@@ -333,7 +450,7 @@ function ask(focus){
   $('hint').textContent=q.h;$('q').textContent=q.q.replace('___','_____');
   $('opts').innerHTML=(q.o?q.o.map((o,i)=>`<button lang="en" data-o="${'ABCD'[i]}">${esc(o)}</button>`).join(''):'<input id="word" lang="en" maxlength="30" aria-label="Cevabın" placeholder="Cevabını yaz" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next">')+'<button class="dk" data-o="X">Bilmiyorum</button>';
   if(!q.o)$('word').value=s.a[s.i]?.w||'';
-  $('note').value=s.n[s.i]||'';
+  $('note').value=s.n[s.i]||'';nshare();
   $('back').hidden=s.i===0;
   mark();
   if(focus)$('q').focus({preventScroll:true});
@@ -366,13 +483,49 @@ $('hear').onclick=()=>{
 au.onplay=()=>{$('hear').textContent='Duraklat'};
 au.onpause=()=>{$('hear').textContent=au.ended||!au.currentTime?'Dinle':'Devam et'};
 au.onended=()=>{$('hear').textContent='Tekrar dinle'};
-$('note').oninput=e=>{s.n[s.i]=e.target.value;save()};
-$('book').oninput=e=>{b.text=e.target.value;saveBook();links()};
+$('note').oninput=e=>{s.n[s.i]=e.target.value;save();nshare()};
+$('nsh').onclick=e=>{const x=e.target.closest('button');if(x)toggle(x)};
+$('notes').oninput=e=>{
+  const c=e.target.closest('.card');let n=b.notes.find(n=>n.id===c.dataset.id);
+  if(!n){n=newNote();b.notes.push(n);c.dataset.id=n.id;c.querySelector('.row').innerHTML=shBtn('b',n.id,false,true)+'<button class="ghost un" data-del>Sil</button>'}
+  n.t=e.target.value;const x=c.querySelector('[data-sh]');if(x)x.hidden=!n.t.trim();
+  saveBook();links();
+};
+$('notes').onclick=e=>{
+  const x=e.target.closest('button');if(!x)return;
+  const id=x.closest('.card').dataset.id,n=b.notes.find(n=>n.id===id);if(!n)return;
+  if('del'in x.dataset){
+    if(n.t.trim()&&!x.dataset.sure){x.dataset.sure=1;x.textContent='Silinsin mi? Tekrar dokun';return}
+    b.notes=b.notes.filter(m=>m!==n);saveBook();notes();links();return;
+  }
+  n.sh=!n.sh;x.setAttribute('aria-pressed',n.sh);x.textContent=shText(n.sh);saveBook();
+};
+$('addnote').onclick=()=>{
+  if(b.notes.length&&b.notes.at(-1).t.trim()){b.notes.push(newNote());notes()}
+  [...$('notes').querySelectorAll('textarea')].at(-1).focus();
+};
+$('duoitems').oninput=e=>{rep.m[e.target.dataset.k]=e.target.value;rep.ts=Date.now();write('en-rep',rep);queue()};
+$('fresh').onclick=()=>$('duoitems').scrollIntoView({block:'start'});
+$('claimno').onclick=()=>{write('en-legacy-no',1);cards()};
+$('claimyes').onclick=()=>{
+  for(const x of legacy()){
+    if(x===BOOK){b.notes.push(...toBook(raw(BOOK)).notes);saveBook();continue}
+    if(read(x.key)?.a?.some(has))continue;
+    const o=raw(x.key);write(x.key,{f:o.v==='done',...o,ts:Date.now(),r:score(x,o)});
+  }
+  put('en-legacy-done',1);queue(0);cards();
+};
+new IntersectionObserver(e=>{if(e.at(-1).isIntersecting)duoSeen=true}).observe($('duoitems'));
+document.addEventListener('visibilitychange',()=>{if(!KEY)return;if(document.hidden){markSeen();if(dirty)sync()}else sync()});
+addEventListener('online',()=>sync());
+addEventListener('hashchange',()=>location.reload());
 $('name').oninput=e=>{b.name=e.target.value.trim();saveBook();hello()};
 $('bookcopy').onclick=e=>copy(e.target,bookMessage());
 $('list').onclick=e=>{
   const x=e.target.closest('.un');if(!x)return;
-  const i=x.dataset.i,on=!(i in s.u),area=x.nextElementSibling;
+  if(x.dataset.sh){toggle(x);return}
+  const i=x.dataset.i,on=!(i in s.u),area=x.nextElementSibling,sh=area.nextElementSibling;
+  if(sh){sh.hidden=!on;if(!on&&s.sh.u[i]){delete s.sh.u[i];sh.setAttribute('aria-pressed',false);sh.textContent=shText(false)}}
   // İşaret kalkınca yazılan silinmesin: metin kutuda durur, tekrar işaretlenirse geri gelir
   if(on)s.u[i]=area.value;else delete s.u[i];
   x.setAttribute('aria-pressed',on);x.textContent=on?'? Anlamadım, işaretli':'Burayı anlamadım';area.hidden=!on;save();links();
@@ -384,10 +537,9 @@ $('opts').onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='word'){e.preventDefau
 $('next').onclick=go;
 $('back').onclick=()=>{s.i--;save();show(true)};
 $('copy').onclick=e=>copy(e.target,message());
-const bk=read(BOOK);if(bk)b={text:String(bk.text||''),name:String(bk.name||'')};
 // Kaldığı yer. İlk sürümde tek test vardı: yarım kalan ya da biten seviye testi doğrudan açılır.
 const at=read(NAV),old=T.find(x=>x.id==='SV1'),cur=at?T.find(x=>x.id===at.id):load(old).v!=='intro'?old:null;
 if(cur){t=cur;s=load(t);hub=false}
-show(false);
+show(false);sync();
 }
 </script></body></html>
