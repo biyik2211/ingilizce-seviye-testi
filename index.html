@@ -69,9 +69,13 @@ label{display:block;font-weight:600;margin:22px 0 6px}
 .ok,.no{font-weight:600}.ok{color:var(--good)}.no{color:var(--bad)}
 .cards{display:grid;gap:10px}
 .cards button{display:grid;grid-template-columns:60px minmax(0,1fr);gap:1px 14px;align-items:center;text-align:left;background:var(--pick);padding:10px 12px;border-radius:18px}
-.cards svg,.cards img{grid-row:1/4;width:60px;height:60px;border-radius:14px}
+.cards button>svg,.cards img{grid-row:1/5;width:60px;height:60px;border-radius:14px}
 .pic{display:block;width:100%;aspect-ratio:1024/524;object-fit:cover;border-radius:16px;background:var(--pick)}
 #fb .pic{margin-top:10px}
+.lvl{font-style:normal;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;line-height:1.5}
+.lvl>i{display:flex;gap:3px;flex:none}.lvl>i>i{width:14px;height:8px;border-radius:3px;box-shadow:inset 0 0 0 1.500px var(--soft)}.lvl>i>i.on{background:var(--sun);box-shadow:none}
+#tinfo .lvl{margin-top:8px;font-size:17px}#tinfo .lvl>i>i{width:22px;height:11px;box-shadow:inset 0 0 0 1.500px #fff}#tinfo .lvl>i>i.on{box-shadow:none}
+#lvls{flex-wrap:nowrap;gap:6px}#lvls button{flex:1 1 auto;padding:6px 4px;white-space:nowrap}#lvls small{font-size:13px;opacity:.75}#lvlinfo{margin:8px 0 12px}
 .cards b{font-size:18px;line-height:1.2}
 .cards span{font-weight:400;font-size:15px;line-height:1.35}
 .cards em{font-style:normal;font-size:15px;line-height:1.35;color:var(--act)}
@@ -233,7 +237,7 @@ label{display:block;font-weight:600;margin:22px 0 6px}
 <button id="menu" aria-label="Menü"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><i id="bduo" hidden></i></button>
 </div><p id="sync" class="in" role="status" hidden></p></div>
 <main id="pager">
-<section class="pane" id="ptest"><div class="in"><h2>Bugün hangisini çözelim?</h2>
+<section class="pane" id="ptest"><div class="in"><h2>Bugün hangisini çözelim?</h2><div class="chips" id="lvls" role="group" aria-label="Seviye"></div><p class="soft" id="lvlinfo"></p>
 <div id="claim" hidden><b>Bu telefonda daha önce çözülmüş testler var. Senin mi?</b><div class="row"><button class="go" id="claimyes">Evet, profilime ekle</button><button class="ghost" id="claimno">Hayır, benim değil</button></div></div>
 <div id="cards" class="cards"></div></div></section>
 <section class="pane" id="pch" hidden><div class="in"><h2>Challenge</h2><div class="vs blue" id="vs"></div><div id="chcards" class="cards"></div></div></section>
@@ -458,6 +462,176 @@ const l2=[
 {h:C,q:'Dinner ___ ready yet.',o:["isn't","hasn't","doesn't","didn't"],a:'A',e:'Ready bir sıfattır, sıfatla "be" kullanılır: isn\'t ready yet, henüz hazır değil.'},
 {h:KE,q:'"I\'m broke." What does it mean?',o:['I am hurt.','I am angry.','I have no money.','I am late.'],a:'C',e:'Günlük dilde "I\'m broke" param yok, meteliksizim demektir. "Broken" kırık olandır.'},
 {h:C,q:'The house ___ by my grandfather in 1960.',o:['built','was built','has built','is building'],a:'B',e:'Evi dede yaptı, ev yapıldı: was + fiilin 3. hali. "By" yapanı gösterir.'}];
+// --- Yeni hikâyeler (OK5-OK10) ve alıştırmalar (GR1-GR7). v: kelime yardımı, a: doğru şık, e: açıklama ---
+const P1='This is Kiwi. Kiwi is a green parrot. He lives with Grandma Rose in a yellow house. Kiwi can talk! Every morning he says, "Good morning, beautiful!" Grandma Rose laughs and gives him an apple. Kiwi likes apples, but he doesn\'t like carrots.';
+const P2='Today the phone rings. Grandma Rose is in the garden. Kiwi answers the phone. "Hello, beautiful!" he says. It is the postman, Mr. Hill. Mr. Hill is very happy. He comes to the house with flowers. Grandma Rose opens the door. "Flowers? For me?" Now Kiwi has two friends, and Mr. Hill comes every Sunday.';
+const VP1=[['parrot','papağan'],['grandma','büyükanne'],['talk','konuşmak'],['laugh','gülmek'],['give','vermek'],['carrot','havuç']];
+const VP2=[['ring','çalmak (telefon)'],['answer the phone','telefonu açmak'],['postman','postacı'],['flower','çiçek'],['open','açmak']];
+const S5=[
+{x:P1,v:VP1,q:'What colour is Kiwi?',o:['Yellow','Red','Green','Blue'],a:'C',e:'"A green parrot" yeşil bir papağan demektir. Sarı olan ev.'},
+{x:P1,v:VP1,q:'Who does Kiwi live with?',o:['Grandma Rose','Mr. Hill','A cat','His mother'],a:'A',e:'"He lives with Grandma Rose." Live with biriyle yaşamak demektir.'},
+{x:P1,v:VP1,q:'What does Kiwi say every morning?',o:['"Good night!"','"Good morning, beautiful!"','"I\'m hungry!"','"Hello, Mr. Hill!"'],a:'B',e:'Her sabah "Günaydın güzellik!" diyor. Her sabah yapılan iş geniş zamandır, he ile fiil -s alır: says.'},
+{x:P1,v:VP1,q:'What doesn\'t Kiwi like?',o:['Apples','Flowers','Mornings','Carrots'],a:'D',e:'"He likes apples, but he doesn\'t like carrots." But (ama) kelimesinden sonrası tersini söyler.'},
+{x:P2,v:VP2,q:'Where is Grandma Rose when the phone rings?',o:['In the kitchen','At the shop','In bed','In the garden'],a:'D',e:'"Grandma Rose is in the garden." Bahçede olduğu için telefonu Kiwi açıyor.'},
+{x:P2,v:VP2,q:'Who answers the phone?',o:['The postman','Kiwi','Grandma Rose','Nobody'],a:'B',e:'"Kiwi answers the phone." Answer hem cevap vermek hem telefonu açmak demektir.'},
+{x:P2,v:VP2,q:'What does Mr. Hill bring?',o:['Flowers','A letter','Apples','A parrot'],a:'A',e:'"He comes to the house with flowers": çiçeklerle geliyor. Postacı ama bu sefer mektup yok!'},
+{x:P2,v:VP2,q:'Why is Mr. Hill happy?',o:['It is Sunday.','He has a new house.','He thinks Grandma Rose said "beautiful".','He likes carrots.'],a:'C',e:'Hikâye bunu doğrudan söylemez. Telefonda "Hello, beautiful!" diyeni Rose sanıyor, oysa konuşan papağan.'}
+];
+const R1='Mr. Fox has a small restaurant next to the river. His tomato soup is famous. Every day, a lot of animals come and wait at the door. "What is in this soup?" asks Mrs. Duck. "It\'s a secret," says Mr. Fox. "Only my grandmother and I know the recipe."';
+const R2='One night, Mrs. Duck goes to the restaurant and looks through the kitchen window. Mr. Fox isn\'t cooking. He is opening big cans of soup from the supermarket! Then he adds a little salt and smiles. The next day, Mrs. Duck eats her soup slowly. "It\'s wonderful!" she says to Mr. Fox. "Please say hello to your grandmother. I saw her picture at the supermarket. She was on the can!"';
+const VR1=[['next to','yanında'],['famous','ünlü'],['a lot of','bir sürü'],['secret','sır'],['only','sadece'],['recipe','yemek tarifi']];
+const VR2=[['through the window','pencereden (içinden)'],['can','konserve kutusu'],['add','eklemek'],['salt','tuz'],['smile','gülümsemek'],['wonderful','harika'],['picture','resim']];
+const S6=[
+{x:R1,v:VR1,q:'Where is the restaurant?',o:['Next to the supermarket','Next to the river','In the forest','Near the sea'],a:'B',e:'"Next to the river" nehrin yanında demektir. Next to hemen yanında, near ise yakınında.'},
+{x:R1,v:VR1,q:'What is the restaurant famous for?',o:['Its fish','Its cakes','Its tea','Its tomato soup'],a:'D',e:'"His tomato soup is famous." Famous for bir şeyiyle ünlü demektir.'},
+{x:R1,v:VR1,q:'What do the animals do every day?',o:['They wait at the door.','They cook soup.','They swim in the river.','They go to the supermarket.'],a:'A',e:'"A lot of animals come and wait at the door": her gün kapıda bekliyorlar.'},
+{x:R1,v:VR1,q:'Mr. Fox says that ___ know the recipe.',o:['Mrs. Duck and her friends','all the animals','he and his grandmother','only his customers'],a:'C',e:'"Only my grandmother and I": sadece büyükannem ve ben. Özne olduğu için "me" değil "I" denir.'},
+{x:R2,v:VR2,q:'When does Mrs. Duck look through the window?',o:['In the morning','At lunch time','In the afternoon','At night'],a:'D',e:'"One night" bir gece demektir. Morning, afternoon, evening "in" alır ama night "at" alır: at night.'},
+{x:R2,v:VR2,q:'What is Mr. Fox doing in the kitchen?',o:['Washing the plates','Opening cans of soup','Cutting tomatoes','Sleeping'],a:'B',e:'"He is opening big cans of soup." Can burada "-ebilmek" değil, konserve kutusu demektir.'},
+{x:R2,v:VR2,q:'What does Mr. Fox add to the soup?',o:['A little salt','A little sugar','Some milk','Two tomatoes'],a:'A',e:'"He adds a little salt": biraz tuz ekliyor. Sayılamayanlarda "a little", sayılanlarda "a few" kullanılır.'},
+{x:R2,v:VR2,q:'What is the real secret?',o:['The soup is very old.','The grandmother is a duck.','The soup comes from the supermarket.','The salt is very expensive.'],a:'C',e:'Çorba marketten geliyor. Mrs. Duck bunu kibarca söylüyor: büyükannen kutunun üstündeydi!'}
+];
+const N1='Last night, Elif thought she was alone at home. Her parents were at a wedding. At midnight, she heard a strange noise in the kitchen. Crunch, crunch, crunch! She was afraid, but she was also curious. She took an umbrella and walked down the stairs very slowly.';
+const N2='The kitchen was dark, but the fridge was open. Somebody was sitting on the floor! Elif turned on the light and shouted, "Stop!" It was her grandfather from next door. He had a carrot in one hand and a piece of cheese in the other. "Quiet, please!" he said. "I\'m on a diet. Please don\'t tell your grandmother." Elif laughed, sat next to him and took a piece of cheese.';
+const VN1=[['alone','yalnız'],['wedding','düğün'],['midnight','gece yarısı'],['strange noise','garip ses'],['curious','meraklı'],['stairs','merdiven']];
+const VN2=[['dark','karanlık'],['turned on','açtı (turn on, ışık)'],['shouted','bağırdı (shout)'],['next door','yan ev'],['a piece of','bir parça'],['on a diet','diyette'],['tell','söylemek']];
+const S7=[
+{x:N1,v:VN1,q:'Where were Elif\'s parents?',o:['At work','At a wedding','At the hospital','In the kitchen'],a:'B',e:'"Her parents were at a wedding": düğündeydiler. They ile geçmişte "were" kullanılır.'},
+{x:N1,v:VN1,q:'When did she hear the noise?',o:['At midnight','Early in the morning','At noon','At dinner time'],a:'A',e:'"At midnight" gece yarısı demektir. Noon ise öğlen, ikisi karışmasın.'},
+{x:N1,v:VN1,q:'How did Elif feel?',o:['Angry and tired','Happy and hungry','Bored and sad','Afraid but curious'],a:'D',e:'"She was afraid, but she was also curious": korkmuştu ama merak da ediyordu.'},
+{x:N1,v:VN1,q:'What did she take with her?',o:['A carrot','Her phone','An umbrella','A lamp'],a:'C',e:'"She took an umbrella": şemsiye aldı. Took, take fiilinin geçmişidir.'},
+{x:N2,v:VN2,q:'What was open in the kitchen?',o:['The fridge','The window','The door','A box'],a:'A',e:'"The fridge was open": buzdolabı açıktı. Burada open fiil değil sıfattır, bu yüzden "was" ile gelir.'},
+{x:N2,v:VN2,q:'Who was in the kitchen?',o:['A thief','Her grandmother','Her father','Her grandfather'],a:'D',e:'"It was her grandfather from next door": yan evde oturan dedesiydi.'},
+{x:N2,v:VN2,q:'Why was he eating secretly?',o:['He didn\'t like his dinner.','He was on a diet.','He was waiting for Elif.','He was cooking for a wedding.'],a:'B',e:'"I\'m on a diet. Please don\'t tell your grandmother." Diyette olduğu için gizli gizli yiyor.'},
+{x:N2,v:VN2,q:'What did Elif do at the end?',o:['She called her grandmother.','She went back to bed.','She ate some cheese with him.','She closed the fridge.'],a:'C',e:'Yanına oturdu ve bir parça peynir aldı: "took a piece of cheese". Artık suç ortağı oldular!'}
+];
+const Q1='Deniz couldn\'t find her phone. She looked in her bag, under the bed and behind the sofa. It wasn\'t there. She was late for work, so she asked her brother for help. "When did you last use it?" he asked. "Ten minutes ago," said Deniz. "I was making breakfast."';
+const Q2='They looked everywhere in the kitchen. Then her brother had an idea. He called Deniz\'s number, and they listened carefully. The music was coming from the fridge! Her phone was between the milk and the eggs. "Why did you put your phone in the fridge?" asked her brother. Deniz opened her bag and became very quiet. There was a cold piece of cheese in it.';
+const VQ1=[['behind','arkasında'],['late for work','işe geç kalmış'],['ask for help','yardım istemek'],['last','en son'],['ago','önce']];
+const VQ2=[['everywhere','her yer'],['idea','fikir'],['carefully','dikkatle'],['between','arasında'],['put','koymak'],['became','oldu (become)']];
+const S8=[
+{x:Q1,v:VQ1,q:'Where did Deniz NOT look?',o:['In her bag','Under the bed','On the table','Behind the sofa'],a:'C',e:'Metinde masa geçmiyor. Çantaya, yatağın altına ve koltuğun arkasına baktı.'},
+{x:Q1,v:VQ1,q:'Why did she need help quickly?',o:['She was late for work.','She was hungry.','The bus was full.','Her brother was angry.'],a:'A',e:'"She was late for work, so she asked for help": işe geç kalmıştı, bu yüzden yardım istedi.'},
+{x:Q1,v:VQ1,q:'When did she last use her phone?',o:['Yesterday','An hour ago','Last night','Ten minutes ago'],a:'D',e:'"Ten minutes ago" on dakika önce. Ago hep sürenin arkasına gelir ve geçmiş zaman ister.'},
+{x:Q1,v:VQ1,q:'What was she doing then?',o:['Sleeping','Making breakfast','Watching TV','Cleaning the house'],a:'B',e:'"I was making breakfast": o sırada kahvaltı hazırlıyordum. Geçmişte sürmekte olan iş: was + -ing.'},
+{x:Q2,v:VQ2,q:'Whose idea was it to call the phone?',o:['Deniz\'s','Her mother\'s','Her friend\'s','Her brother\'s'],a:'D',e:'"Her brother had an idea": fikir kardeşinden geldi. Whose kimin demektir.'},
+{x:Q2,v:VQ2,q:'Where was the phone?',o:['In the fridge','In the bathroom','In her bag','In the car'],a:'A',e:'"The music was coming from the fridge": telefon buzdolabında, sütle yumurtaların arasındaydı.'},
+{x:Q2,v:VQ2,q:'How did they find it?',o:['They saw its light.','They heard the music.','They smelled the cheese.','They asked a neighbour.'],a:'B',e:'Numarayı arayıp dikkatle dinlediler: "they listened carefully". Zil sesini duyunca buldular.'},
+{x:Q2,v:VQ2,q:'What probably happened that morning?',o:['Her brother hid the phone.','The fridge was broken.','She mixed up the phone and the cheese.','She bought a new phone.'],a:'C',e:'Hikâye ipucu verir: çantada peynir, dolapta telefon var. İkisini karıştırmış! Mix up karıştırmak demektir.'}
+];
+const H1_='Mert arrived at a small hotel late on a rainy evening. The receptionist looked at her computer and said, "I\'m sorry, the only free room is number thirteen. Nobody has stayed there for years." Mert was too tired to worry about it, so he took the key. While he was brushing his teeth, somebody knocked on the door three times.';
+const H2_='He opened the door, but the corridor was empty. When he went back to bed, he heard the knocking again. This time it was coming from inside the wardrobe! Mert slowly opened it and found a small door at the back. Behind it stood a cook with a tray. "Finally!" said the cook. "This used to be the door for room service. I\'ve been knocking for twenty years. Do you still want your soup?"';
+const VH1=[['arrive','varmak'],['free room','boş oda'],['nobody','hiç kimse'],['worry','endişelenmek'],['while','-iken'],['brush','fırçalamak'],['knock','kapıyı çalmak']];
+const VH2=[['corridor','koridor'],['empty','boş'],['wardrobe','gardırop'],['at the back','arka tarafta'],['tray','tepsi'],['finally','sonunda'],['used to be','eskiden ... idi']];
+const S9=[
+{x:H1_,v:VH1,q:'What was the weather like?',o:['Snowy','Sunny','Rainy','Windy'],a:'C',e:'"On a rainy evening" yağmurlu bir akşamda demektir. "What was the weather like?" hava nasıldı diye sorar, buradaki like sevmek değil.'},
+{x:H1_,v:VH1,q:'Why did Mert get room thirteen?',o:['It was the only free room.','It was the cheapest room.','He asked for it.','It was the biggest room.'],a:'A',e:'"The only free room": tek boş oda. Free hem bedava hem boş / müsait demektir.'},
+{x:H1_,v:VH1,q:'Why didn\'t he worry about the room?',o:['He loved ghost stories.','He knew the receptionist.','The room had a sea view.','He was very tired.'],a:'D',e:'"Too tired to worry": endişelenemeyecek kadar yorgun. Too + sıfat + to, "o kadar ... ki yapamaz" anlamı verir.'},
+{x:H1_,v:VH1,q:'What was Mert doing when he first heard the knock?',o:['Sleeping','Brushing his teeth','Eating soup','Having a shower'],a:'B',e:'"While he was brushing his teeth, somebody knocked": uzun iş was + -ing, araya giren kısa iş geçmiş zaman.'},
+{x:H2_,v:VH2,q:'Who did he see when he opened the room door?',o:['A cook','The receptionist','Nobody','A little girl'],a:'C',e:'"The corridor was empty": koridor boştu, yani kimse yoktu. Aşçı sonradan gardıroptan çıkıyor.'},
+{x:H2_,v:VH2,q:'Where did the second knocking come from?',o:['The bathroom','The wardrobe','The window','The corridor'],a:'B',e:'"From inside the wardrobe": gardırobun içinden geliyordu.'},
+{x:H2_,v:VH2,q:'"This used to be the door for room service." What does it mean?',o:['The door is new.','They still use it every day.','The door is broken.','It was for room service in the past.'],a:'D',e:'"Used to" eskiden öyleydi, artık değil demektir. "Be used to" (alışkın olmak) ile karıştırma.'},
+{x:H2_,v:VH2,q:'What is funny about the cook?',o:['He has waited years to bring the soup.','He can\'t cook soup.','He wants to sleep in the room.','He is afraid of Mert.'],a:'A',e:'"I\'ve been knocking for twenty years": yirmi yıldır çalıyormuş. Başlayıp hâlâ süren iş: have been + -ing.'}
+];
+const W1='Selin had been working at the same office for two years when her lunch began to disappear. At first, she blamed herself, thinking she had left it at home. However, after it had happened four times, she was certain that someone was taking it. None of her colleagues admitted anything, although Kerem from accounting suddenly looked very interested in the ceiling.';
+const W2='Instead of complaining, Selin came up with a plan. She prepared a delicious-looking sandwich and filled it with the hottest peppers she could find. By one o\'clock, the sandwich was gone. A few minutes later, a terrible scream was heard from the meeting room. Everyone rushed in, expecting to see Kerem. But it was the manager, standing by the water machine, his face as red as a tomato. "If I had known it was yours," he whispered, "I would have asked for the recipe."';
+const VW1=[['disappear','ortadan kaybolmak'],['blame','suçlamak'],['however','ancak, fakat'],['certain','emin'],['colleague','iş arkadaşı'],['admit','itiraf etmek'],['although','-e rağmen'],['ceiling','tavan']];
+const VW2=[['instead of','-mek yerine'],['complain','şikâyet etmek'],['pepper','biber'],['hot','acı (yemek)'],['gone','gitmiş, yok olmuş'],['scream','çığlık'],['rush in','içeri koşmak'],['expect','beklemek, ummak'],['whisper','fısıldamak']];
+const S10=[
+{x:W1,v:VW1,q:'What did Selin think at first?',o:['Kerem was hungry.','She had forgotten her lunch at home.','The fridge was broken.','Someone was joking with her.'],a:'B',e:'"She blamed herself, thinking she had left it at home": önce kendini suçladı, evde unuttum sandı.'},
+{x:W1,v:VW1,q:'When was she sure that someone was taking it?',o:['On her first day','After two years','When Kerem told her','After the fourth time'],a:'D',e:'"After it had happened four times, she was certain." Certain emin demektir, sure ile aynı.'},
+{x:W1,v:VW1,q:'"None of her colleagues admitted anything." What does it mean?',o:['Nobody said "I did it."','Everybody said sorry.','One person told the truth.','Nobody was at work.'],a:'A',e:'None of hiçbiri, admit itiraf etmek demektir: kimse "ben yaptım" demedi. None zaten olumsuz olduğu için fiil olumlu kalır.'},
+{x:W1,v:VW1,q:'Why does the writer mention Kerem and the ceiling?',o:['The ceiling needed paint.','Kerem was ill.','Kerem looked guilty.','Kerem was very tall.'],a:'C',e:'Göz göze gelmemek için tavana bakan biri suçlu görünür (guilty). Yazar bizi bilerek yanlış kişiye yönlendiriyor.'},
+{x:W2,v:VW2,q:'What does "came up with a plan" mean?',o:['She cancelled a plan.','She forgot a plan.','She followed a friend\'s plan.','She thought of a plan.'],a:'D',e:'"Come up with" bir fikir bulmak, akıl etmek demektir. Kelimelere tek tek bakınca anlamı çıkmaz, bütün olarak öğrenilir.'},
+{x:W2,v:VW2,q:'What was special about the sandwich?',o:['It was very expensive.','It was full of very hot peppers.','It was three days old.','It had no bread.'],a:'B',e:'"Filled it with the hottest peppers." Yemek için hot hem sıcak hem acı demektir, pepper ile acı anlamına gelir.'},
+{x:W2,v:VW2,q:'What did everyone expect?',o:['To see Kerem in the meeting room','To see a fire','To get free lunch','To hear good news'],a:'A',e:'"Expecting to see Kerem": Kerem\'i göreceklerini sandılar. Expect fiilinden sonra "to + fiil" gelir.'},
+{x:W2,v:VW2,q:'What do the manager\'s words tell us?',o:['He never eats lunch.','He wants to cook for Selin.','He didn\'t know whose sandwich it was.','He knew about the peppers.'],a:'C',e:'"If I had known": bilseydim (ama bilmiyordum). Olmamış geçmişi hayal eden 3. tip koşul cümlesi.'}
+];
+const KD='Havaalanındasın. Hangisi doğru?',KA='Bu cümle ne demek?';
+const G1=[
+{h:C,q:'Hello! ___ name is Can.',o:['I','My','Me','Mine'],a:'B',e:'İsimden önce "my" (benim) gelir: my name. I ben, me beni / bana, mine benimki demektir.'},
+{h:C,q:'We ___ from Turkey.',o:['am','is','are','be'],a:'C',e:'We, you, they ile "are" kullanılır. I ile am; he, she, it ile is.'},
+{h:KE,q:'Which day comes after Tuesday?',o:['Wednesday','Thursday','Monday','Sunday'],a:'A',e:'Tuesday salı, Wednesday çarşamba demektir. Thursday perşembe, Tuesday ile çok karışır.'},
+{h:C,q:'This is my sister. ___ is a nurse.',o:['He','It','Her','She'],a:'D',e:'Kız kardeş için "she". Her ise onun / onu demektir, cümlenin öznesi olamaz.'},
+{h:C,q:'___ you have a pet?',o:['Are','Does','Do','Is'],a:'C',e:'Geniş zamanda you ile soru "Do" ile kurulur. "Are you" ise sıfat ya da isimle gelir: Are you tired?'},
+{h:KE,q:'Where do you sleep?',o:['In the bathroom','In the bedroom','In the kitchen','In the garden'],a:'B',e:'Bedroom yatak odası, bathroom banyo demektir. Bed yatak, bath banyo.'},
+{h:C,q:'I have ___ orange in my bag.',o:['a','two','many','an'],a:'D',e:'Ünlü sesle başlayan kelimeden önce "an" gelir. Yazılışa değil sese bakılır: an hour ama a university.'},
+{h:C,q:'My father ___ work on Sundays.',o:["doesn't","don't","isn't",'not'],a:'A',e:'He, she, it ile olumsuz "doesn\'t" olur, fiil yalın kalır. "Isn\'t" fiille değil sıfat ve isimle kullanılır.'},
+{h:DC,q:'Which sentence is correct?',o:['There is three books.','There are three book.','There are three books.','There have three books.'],a:'C',e:'Birden fazlası için "there are" ve çoğul isim: books. Türkçede "üç kitaplar" denmez ama İngilizcede -s şart.'},
+{h:KM,x:"Hi! I'm Lucy. I'm nine. I have a brother. He is six.",q:'Who is older?',o:['Lucy','Her brother','They are the same age.',"We don't know."],a:'A',e:'Older daha büyük demektir. Lucy dokuz, kardeşi altı yaşında.'}
+];
+const G2=[
+{h:KE,q:'What do you use to open a door?',o:['A spoon','A key','A pillow','A plate'],a:'B',e:'Key anahtar demektir. Spoon kaşık, pillow yastık, plate tabak.'},
+{h:KE,q:'Which one is usually hot?',o:['Ice','Snow','Soup','Ice cream'],a:'C',e:'Soup çorba demektir. Ice buz, snow kar, ice cream dondurma. Soap ise sabundur, dikkat!'},
+{h:KE,q:"Your mother's mother is your ___.",o:['aunt','sister','daughter','grandmother'],a:'D',e:'Annenin annesi grandmother. İngilizcede anneanne ve babaanne aynı kelimedir. Daughter kız evlat.'},
+{h:KE,q:'Which one can you wear?',o:['A scarf','A fork','A shelf','A wall'],a:'A',e:'Wear giymek demektir; atkı, gözlük, takı için de kullanılır. Fork çatal, shelf raf, wall duvar.'},
+{h:KE,q:'What is the opposite of "early"?',o:['Fast','Late','Long','New'],a:'B',e:'Early erken, late geç demektir.'},
+{h:KE,q:'You are thirsty. What do you need?',o:['A blanket','A chair','Some water','A map'],a:'C',e:'Thirsty susamış, hungry aç demektir. Blanket battaniye, map harita.'},
+{h:KE,q:'Who helps people in a hospital?',o:['A nurse','A driver','A waiter','A farmer'],a:'A',e:'Nurse hemşire, waiter garson, farmer çiftçi demektir.'},
+{h:KE,q:'Which one do you NOT usually find in a kitchen?',o:['A fridge','An oven','A sink','A pillow'],a:'D',e:'Pillow yastıktır. Fridge buzdolabı, oven fırın, sink lavabo. NOT kelimesi soruyu tersine çevirir.'},
+{h:C,q:"I can't hear you. Can you speak ___?",o:['shorter','darker','louder','smaller'],a:'C',e:'Loud yüksek sesli, louder daha yüksek sesle demektir. Türkçedeki "yüksek" için tall ya da high denmez.'},
+{h:KA,q:'"I\'m starving!"',o:["I'm very tired.","I'm very hungry.","I'm very cold.","I'm very happy."],a:'B',e:'Starving açlıktan ölüyorum demektir, günlük dilde çok acıktım anlamına gelir.'}
+];
+const G3=[
+{h:C,q:'I ___ my grandmother last weekend.',o:['visit','visited','visiting','have visited'],a:'B',e:'"Last weekend" bitmiş bir zamandır, geçmiş zaman ister. Belli bir geçmiş zamanla "have visited" kullanılmaz.'},
+{h:C,q:'___ you sleep well last night?',o:['Do','Were','Did','Have'],a:'C',e:'Geçmişte fiille soru "Did" ile kurulur ve fiil yalın kalır: sleep. "Were" ise sıfatla gelir: Were you tired?'},
+{h:C,q:'She ___ to the party because she was ill.',o:["didn't come","didn't came","doesn't came",'not came'],a:'A',e:'Geçmişi "didn\'t" zaten gösterir, bu yüzden fiil yalın kalır: come.'},
+{h:KE,q:'What is the past form of "think"?',o:['Thinked','Taught','Through','Thought'],a:'D',e:'Think, thought (düşündü). Taught öğretti, through içinden demektir, yazılışları karışır.'},
+{h:C,q:'There ___ a lot of people at the concert last night.',o:['was','were','is','did'],a:'B',e:'People çoğuldur, geçmişte "there were" olur. Persons yerine neredeyse hep people denir.'},
+{h:DC,q:'Which sentence is correct?',o:['He did went home.','He go home an hour ago.','He went home an hour ago.','He was went home.'],a:'C',e:'Go, went. Home kelimesinden önce "to" gelmez: went home. Ama went to school, went to work.'},
+{h:C,q:'We had dinner and then we ___ a film.',o:['watched','watch','watching','were watch'],a:'A',e:'Peş peşe olan işlerin ikisi de geçmiş zaman olur: had, watched.'},
+{h:C,q:'When I was a child, I ___ play in the street every day.',o:['use to','used','am used to','used to'],a:'D',e:'Eskiden yapılan, artık yapılmayan alışkanlık: used to + yalın fiil. "Am used to" alışkınım demektir.'},
+{h:KM,x:'Ada left home at eight. The bus was late, and she got to school at nine. The lesson started at half past eight.',q:'How late was Ada?',o:['Fifteen minutes','Thirty minutes','One hour','She was not late.'],a:'B',e:'Half past eight sekiz buçuk demektir (dokuz buçuk değil). Dokuzda vardı: otuz dakika geç.'},
+{h:C,q:'She ___ her leg while she was skiing.',o:['breaks','was breaking','broke','has broken'],a:'C',e:'Süren iş "was skiing", araya giren kısa olay geçmiş zaman: broke (break).'}
+];
+const G4=[
+{h:KD,q:'What do you show before you get on the plane?',o:['Your boarding pass','Your suitcase','Your seat belt','Your hotel key'],a:'A',e:'Boarding pass biniş kartı, suitcase bavul, seat belt emniyet kemeri demektir. Uçağa binmek get on.'},
+{h:KD,q:'"Window or aisle?" What is the person asking about?',o:['Your food','Your bag','Your seat','Your passport'],a:'C',e:'Koltuğunu soruyor: cam kenarı mı, koridor mu? Aisle "ayl" diye okunur, s harfi söylenmez.'},
+{h:KD,q:'You want to give your big suitcase to the airline. Where do you go?',o:['To the gate','To the check-in desk','To the duty-free shop','To passport control'],a:'B',e:'Bavul check-in desk\'e verilir. Gate uçağa bindiğin kapıdır. Airline hava yolu şirketi.'},
+{h:C,q:'Our flight ___ at 10:30 tomorrow morning.',o:['leave','leaving','left','leaves'],a:'D',e:'Tarifeli uçuş, tren ve ders saatlerinde gelecek için bile geniş zaman kullanılır: leaves.'},
+{h:KA,q:'"The flight is delayed."',o:['It is cancelled.','It is full.','It will leave later.','It has landed.'],a:'C',e:'Delayed rötarlı demektir: uçak daha geç kalkacak. Cancelled iptal, landed indi.'},
+{h:C,q:'Excuse me, ___ is gate 12?',o:['where','who','when','what'],a:'A',e:'Yer sorulduğu için where (nerede). Söze "Excuse me" ile başlamak kibardır.'},
+{h:C,q:"You ___ fasten your seat belt. It's the rule.",o:['might','can',"don't have to",'must'],a:'D',e:'Kural ve zorunluluk "must" ile söylenir. "Don\'t have to" ise tam tersi, gerek yok demektir. Fasten kelimesinde t okunmaz.'},
+{h:KE,q:'What is "hand luggage"?',o:['A bag for your gloves','A small bag you take on the plane','A bag you send to the hotel','A lost bag'],a:'B',e:'Hand luggage el bagajı, yani kabine aldığın küçük çanta. Luggage sayılamaz, "luggages" denmez.'},
+{h:KM,x:'Passengers for flight 208 to Rome, please go to gate 7. The gate closes in fifteen minutes.',q:'What should the passengers do?',o:['Go to gate 7 now','Wait for fifteen minutes','Go to check-in','Take another flight'],a:'A',e:'"Closes in fifteen minutes" on beş dakika sonra kapanıyor demektir. Gelecekte "in" sonra anlamı verir.'},
+{h:KD,q:'Which one is the most polite?',o:['Give me water!','I want water.','Water, now!','Could I have some water, please?'],a:'D',e:'Bir şey isterken "Could I have ..., please?" en kibar yoldur. "I want" İngilizcede kaba gelebilir.'}
+];
+const G5=[
+{h:C,q:"Could you ___ me your pen? I'll give it back.",o:['borrow','lend','find','rent'],a:'B',e:'Lend ödünç vermek, borrow ödünç almak demektir. Aynı şey "Can I borrow your pen?" diye de sorulur.'},
+{h:C,q:"It's very ___ in here. The children are sleeping.",o:['quite','quit','quiet','quick'],a:'C',e:'Quiet sessiz, quite oldukça, quit bırakmak, quick hızlı demektir. Quiet iki hecedir: "kvayıt".'},
+{h:C,q:"I'm ___ in history.",o:['interested','interesting','interest','interests'],a:'A',e:'Kişinin hissettiği -ed: interested (ilgili). Buna sebep olan şey -ing: history is interesting.'},
+{h:C,q:"Don't ___ your passport! You need it for the flight.",o:['loose','lost','loss','lose'],a:'D',e:'Lose kaybetmek (fiil), loose bol / gevşek (sıfat), lost kaybetti, loss kayıp (isim). Don\'t sonrası yalın fiil gelir.'},
+{h:C,q:'She is taller ___ me.',o:['then','that','than','as'],a:'C',e:'Karşılaştırmada "than" kullanılır. Then ise sonra / o zaman demektir. As eşitlikte gelir: as tall as me.'},
+{h:C,q:'He ___ me a funny story yesterday.',o:['said','told','spoke','talked'],a:'B',e:'Tell kime söylendiğini doğrudan alır: told me. Say almaz: said to me. Hikâye ve şaka hep "tell" ile gider.'},
+{h:C,q:'The film was so ___ that I fell asleep.',o:['bored','boredom','bore','boring'],a:'D',e:'Film sıkıcıydı: boring. Sıkılan ben olsaydım: I was bored. "I am boring" dersen ben sıkıcıyım demiş olursun!'},
+{h:C,q:'Can you ___ a photo of us, please?',o:['take','make','do','pull'],a:'A',e:'Fotoğraf çekmek "take a photo" ile söylenir. Türkçedeki çekmek yüzünden "pull" denmez.'},
+{h:C,q:'I ___ my homework before dinner.',o:['made','played','did','built'],a:'C',e:'Ödev "do" ile gider: do homework. Make bir şey üretince kullanılır: make a cake. İstisna çoktur, kalıp olarak öğrenilir.'},
+{h:C,q:'I ___ the bus, so I was late.',o:['lost','missed','passed','dropped'],a:'B',e:'Otobüsü kaçırmak "miss the bus". Lose eşya kaybetmektir. Miss özlemek anlamına da gelir: I miss you.'}
+];
+const G6=[
+{h:C,q:"I'll call you when I ___ home.",o:['will get','got','get','would get'],a:'C',e:'Gelecekten söz ederken bile when, after, before, if tarafında "will" kullanılmaz: when I get home.'},
+{h:C,q:'If I ___ rich, I would travel around the world.',o:['were','am','will be','have been'],a:'A',e:'Hayalî durum (zengin değilim): if + geçmiş zaman, would + fiil. Burada I ile bile "were" kullanılır, konuşmada "was" da duyulur.'},
+{h:C,q:'Have you ever ___ sushi?',o:['ate','eat','eating','eaten'],a:'D',e:'Have ile fiilin 3. hali gelir: eat, ate, eaten. "Have you ever ...?" hayatında hiç ... yaptın mı diye sorar.'},
+{h:C,q:"I've known her ___ ten years.",o:['since','for','from','during'],a:'B',e:'Süre "for" alır: for ten years. Başlangıç noktası "since" alır: since 2015.'},
+{h:C,q:"You won't pass the exam ___ you study.",o:['if','when','unless','because'],a:'C',e:'Unless "-medikçe" demektir, içinde olumsuzluk vardır: çalışmadıkça geçemezsin. If not ile aynıdır.'},
+{h:C,q:'If you heat ice, it ___.',o:['would melt','melts','melted','melting'],a:'B',e:'Her zaman doğru olan şeylerde iki taraf da geniş zaman olur: heat, melts (erir).'},
+{h:C,q:'She ___ already finished her homework.',o:['has','is','have','did'],a:'A',e:'Already (çoktan) sık sık have / has + 3. hal ile gelir. She ile "has" olur.'},
+{h:DC,q:'Which sentence is correct?',o:['I have seen him yesterday.','I am knowing him for years.','I have been to Paris last year.','I saw him yesterday.'],a:'D',e:'Yesterday, last year gibi belli geçmiş zamanlar "have" ile kullanılmaz. Know ise -ing almaz: I have known him for years.'},
+{h:C,q:'What would you do if you ___ a wallet in the street?',o:['find','have found','found','will find'],a:'C',e:'Sonuç tarafında "would" varsa if tarafı geçmiş zaman olur: found. Anlamı geçmiş değil, hayaldir.'},
+{h:KM,x:'If I had more time, I would learn the piano.',q:'Which one is true?',o:['I am learning the piano.',"I don't have enough time.",'I learned the piano in the past.','I will learn it tomorrow.'],a:'B',e:'"If I had" gerçeğin tersini hayal eder: daha çok vaktim olsaydı. Demek ki şu an vaktim yok.'}
+];
+const G7=[
+{h:KA,q:'"It\'s a piece of cake."',o:["It's delicious.","It's very small.","It's very easy.","It's a birthday."],a:'C',e:'Günlük dilde "çocuk oyuncağı, çok kolay" demektir. Pasta gerçekten ortadaysa düz anlamı da olabilir.'},
+{h:KA,q:'"I\'m running out of milk."',o:['My milk is almost finished.',"I'm running with milk.","I'm buying milk.","I don't like milk."],a:'A',e:'"Run out of" bir şeyin tükenmesi demektir. Koşmakla ilgisi yok: run out of time, run out of money.'},
+{h:C,q:'We had to ___ the meeting because the manager was ill.',o:['put on','put off','take off','turn on'],a:'B',e:'Put off ertelemek demektir. Put on giymek, take off çıkarmak ya da (uçak) kalkmak, turn on açmak.'},
+{h:KA,q:'"He was pulling my leg."',o:['He hurt me.','He helped me to stand up.','He was following me.','He was joking with me.'],a:'D',e:'Bacağımı çekiyordu değil, benimle dalga geçiyordu / şaka yapıyordu demektir.'},
+{h:KA,q:'"I\'m feeling under the weather."',o:["I'm outside.","I'm a little ill.","I'm cold.","I'm very happy."],a:'B',e:'Biraz hastayım, keyifsizim demektir. Ağır hastalıklar için kullanılmaz.'},
+{h:C,q:"I'm looking forward ___ from you.",o:['to hear','hearing','to hearing','for hearing'],a:'C',e:'"Look forward to" kalıbındaki "to" edattır, ardından -ing gelir. Resmî maillerin sonunda çok kullanılır.'},
+{h:KA,q:'"She gave up coffee."',o:['She stopped drinking coffee.','She gave someone a coffee.','She made coffee.','She ordered a coffee.'],a:'A',e:'Give up bırakmak, vazgeçmek demektir. Ardından fiil gelirse -ing alır: gave up smoking.'},
+{h:KA,q:'"Let\'s call it a day."',o:["Let's choose a date.","Let's phone someone.","Let's start early.","Let's stop working for today."],a:'D',e:'Bugünlük bu kadar yeter, paydos demektir. Gece için "call it a night" denir.'},
+{h:KA,q:'"It cost an arm and a leg."',o:['It was dangerous.','It was very expensive.','It was painful.','It was very cheap.'],a:'B',e:'Ateş pahasıydı, çok pahalıydı demektir. Cost geçmişte de değişmez: cost, cost.'},
+{h:C,q:'You look just like your father. You really ___ him.',o:['take off','look after','take after','get over'],a:'C',e:'Take after ailedeki birine benzemek / çekmek demektir. Look after bakmak, get over atlatmak.'}
+];
 const svg=t=>`<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#cfdaff"/>${t}</svg>`;
 const ART={
 cup:svg('<path d="M12 14h40v6c0 9-6 14-12 15H24c-6-1-12-6-12-15z" fill="none" stroke="#1f3fc4" stroke-width="4"/><path d="M19 9h26v15c0 9-5 15-13 15s-13-6-13-15z" fill="#ffc933"/><path d="M29 38h6v9h-6zM21 47h22v7H21z" fill="#1f3fc4"/>'),
@@ -466,10 +640,25 @@ court:'<img src="img/forest-thumb.jpg" alt="">',
 level:svg('<path d="M8 56V44h12v12zM20 56V34h12v22zM32 56V24h12v32z" fill="#1f3fc4"/><path d="M44 56V14h12v42z" fill="#ffc933"/>'),
 cake:svg('<ellipse cx="32" cy="52" rx="25" ry="5" fill="#fff"/><path d="M12 32h40v17a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3z" fill="#7a4528"/><path d="M12 41h40v4H12z" fill="#ffe9c9"/><path d="M12 28a4 4 0 0 1 4-4h32a4 4 0 0 1 4 4v7a4 4 0 0 1-8 0 4 4 0 0 1-8 0 4 4 0 0 1-8 0 4 4 0 0 1-8 0 4 4 0 0 1-8 0z" fill="#ff9fb8"/><path d="M30 13h4v11h-4z" fill="#1f3fc4"/><path d="M32 4c4 5 3 8 0 8s-4-3 0-8z" fill="#ffc933"/>'),
 cat:svg('<path d="M13 30 15 10l13 10zM51 30 49 10 36 20z" fill="#e87a1d"/><circle cx="32" cy="35" r="20" fill="#f7973a"/><path d="M29 16h6l-3 9z" fill="#d9680f"/><path d="M20 33q4 4 8 0M36 33q4 4 8 0" fill="none" stroke="#111a3a" stroke-width="2.5" stroke-linecap="round"/><path d="M29 40h6l-3 4z" fill="#111a3a"/><path d="M32 44q-4 5-7 1M32 44q4 5 7 1M6 38l11 2M6 46l11-2M58 38l-11 2M58 46l-11-2" fill="none" stroke="#111a3a" stroke-width="1.8" stroke-linecap="round"/>'),
+parrot:svg('<path d="M14 54 50 40" stroke="#7a4528" stroke-width="5" stroke-linecap="round"/><path d="M22 52 16 62h8l6-14z" fill="#1f3fc4"/><path d="M20 24a13 13 0 0 1 26 0v8a13 17 0 0 1-26 14z" fill="#2f9e6b"/><path d="M36 30q8 8 0 17-9-4-9-12z" fill="#1c7c7d"/><path d="M44 19q10 1 7 12-8-1-9-6z" fill="#ffc933"/><circle cx="38" cy="21" r="4.500" fill="#fff"/><circle cx="39" cy="21" r="2.200" fill="#111a3a"/>'),
+soup:svg('<path d="M22 6q-5 6 0 11t0 10M34 6q-5 6 0 11t0 10M46 8q-5 5 0 9t0 9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><ellipse cx="32" cy="33" rx="25" ry="7" fill="#1f3fc4"/><ellipse cx="32" cy="33" rx="20" ry="4.500" fill="#e87a1d"/><path d="M7 34h50q-2 20-17 23H24Q9 54 7 34z" fill="#1f3fc4"/><path d="M13 42q19 8 38 0" fill="none" stroke="#ffc933" stroke-width="3"/>'),
+noise:svg('<rect x="14" y="6" width="36" height="52" rx="5" fill="#fff" stroke="#1f3fc4" stroke-width="3"/><path d="M14 26h36" stroke="#1f3fc4" stroke-width="3"/><path d="M20 13v8M20 32v12" stroke="#1f3fc4" stroke-width="4" stroke-linecap="round"/><path d="M28 47 42 33l4 4-14 14z" fill="#e87a1d"/><path d="M44 34l7-6M45 36l8-1" stroke="#2f9e6b" stroke-width="3" stroke-linecap="round"/><path d="M42 12a6 6 0 1 0 4 9 7 7 0 0 1-4-9z" fill="#ffc933"/>'),
+phone:svg('<rect x="19" y="6" width="26" height="50" rx="6" fill="#111a3a"/><rect x="22" y="12" width="20" height="36" rx="2" fill="#8fd0f2"/><path d="M29 40V25l9-2v14" fill="none" stroke="#1f3fc4" stroke-width="3"/><circle cx="27" cy="40" r="3" fill="#1f3fc4"/><circle cx="36" cy="37" r="3" fill="#1f3fc4"/><path d="M8 24v16M13 28v8M56 24v16M51 28v8" stroke="#ffc933" stroke-width="4" stroke-linecap="round"/>'),
+room:svg('<path d="M16 8h32v50H16z" fill="#7a4528"/><path d="M21 13h22v14H21z" fill="#ffc933"/><path d="M27 17v7M24 19l3-2M33 17h4l-2 3q3 0 2 3-2 2-4 0" fill="none" stroke="#111a3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 32h22v20H21z" fill="#94593a"/><circle cx="42" cy="36" r="3" fill="#ffc933"/><path d="M8 58h48" stroke="#1f3fc4" stroke-width="4" stroke-linecap="round"/>'),
+lunch:svg('<path d="M8 40h48v6a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6z" fill="#f0b562"/><path d="M6 36q6 6 13 0t13 0 13 0 13 0v5H6z" fill="#2f9e6b"/><path d="M8 32h48v4H8z" fill="#e87a1d"/><path d="M8 31Q8 14 32 14t24 17z" fill="#f0b562"/><path d="M42 8q12-4 14 8-8 4-14-8z" fill="#d63a63"/><path d="M42 8l-4-4" stroke="#2f9e6b" stroke-width="3" stroke-linecap="round"/>'),
+steps:svg('<path d="M8 54h14V42h14V30h14V18h8" fill="none" stroke="#1f3fc4" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 34V12l14 6-14 6" fill="#ffc933" stroke="#1f3fc4" stroke-width="3" stroke-linejoin="round"/>'),
+words:svg('<path d="M8 12h30v24H22l-8 8v-8H8z" fill="#1f3fc4"/><path d="M28 28h28v22h-6v8l-8-8H28z" fill="#ffc933"/><path d="M17 31l6-14 6 14M19.500 26h7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 34v11h5a3 3 0 0 0 0-6h-5 4a2.500 2.500 0 0 0 0-5z" fill="none" stroke="#111a3a" stroke-width="2.500" stroke-linejoin="round"/>'),
+past:svg('<circle cx="34" cy="33" r="21" fill="#fff" stroke="#1f3fc4" stroke-width="5"/><path d="M34 20v13l-9 6" fill="none" stroke="#111a3a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 26l9 10 9-10z" fill="#ffc933"/>'),
+plane:svg('<path d="M6 50h52" stroke="#1f3fc4" stroke-width="4" stroke-linecap="round"/><path d="M6 24l7-2 6 6 12-4L20 8l6-2 19 14 9-3q7-1 6 4-1 3-6 5L18 38q-4 1-6-2z" fill="#ffc933" stroke="#1f3fc4" stroke-width="3" stroke-linejoin="round"/>'),
+twins:svg('<circle cx="22" cy="24" r="12" fill="#ffc933"/><circle cx="42" cy="24" r="12" fill="#58b7e8"/><path d="M6 56q2-18 16-18 7 0 10 5 3-5 10-5 14 0 16 18z" fill="#1f3fc4"/><g fill="#111a3a"><circle cx="18" cy="23" r="2"/><circle cx="26" cy="23" r="2"/><circle cx="38" cy="23" r="2"/><circle cx="46" cy="23" r="2"/></g><path d="M18 28q4 4 8 0M38 28q4 4 8 0" fill="none" stroke="#111a3a" stroke-width="2" stroke-linecap="round"/>'),
+fork:svg('<path d="M32 58V38M32 40 16 24V12M32 40l16-16V12" fill="none" stroke="#1f3fc4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 15 16 5l8 10zM40 15l8-10 8 10z" fill="#ffc933" stroke="#ffc933" stroke-width="2" stroke-linejoin="round"/>'),
+talk:svg('<path d="M8 12a6 6 0 0 1 6-6h36a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H32L18 56V42h-4a6 6 0 0 1-6-6z" fill="#1f3fc4"/><path d="M19 30h26v5H19zM22 22h20l3 8H19z" fill="#ffc933"/><path d="M32 13v6" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M22 22q5 5 10 0t10 0" fill="none" stroke="#fff" stroke-width="3"/>'),
 bus:svg('<path d="M0 46 18 14l10 16 9-13 27 29v4a14 14 0 0 1-14 14H14A14 14 0 0 1 0 50z" fill="#7f97ec"/><path d="M18 14l6 10-5 3-6-3zM37 17l9 10-6 2-6-7z" fill="#fff"/><rect x="8" y="30" width="48" height="22" rx="5" fill="#ffc933"/><path d="M13 35h9v8h-9zM25 35h9v8h-9zM37 35h14v8H37z" fill="#fff"/><path d="M8 46h48v3H8z" fill="#1f3fc4"/><circle cx="19" cy="52" r="5" fill="#111a3a"/><circle cx="45" cy="52" r="5" fill="#111a3a"/>')
 };
 const story=(id,name,art,info,qs)=>({id,key:'en-test-'+id.toLowerCase(),name,art,info,fun:true,chunk:4,Q:qs.map(q=>({...q,h:H})),K:qs.map(q=>[q.a,q.e]),
 rules:['Önce hikâyeyi oku, sonra soruyu cevapla. Her soruda hikâye ekranda kalır.','Bilmediğin kelime için <b>Kelime yardımı</b> butonuna, sesli duymak için <b>Dinle</b> butonuna dokun.','Cevabının doğru olup olmadığını hemen göreceksin. Acele yok, keyfini çıkar.']});
+const drill=(n,name,art,qs)=>({id:'GR'+n,key:'en-test-gr'+n,name,art,info:'Alıştırma · 10 soru',fun:true,chunk:5,Q:qs,K:qs.map(q=>[q.a,q.e]),
+rules:['10 kısa soru. Cevabının doğru olup olmadığını hemen göreceksin, altında kuralı yazacak.','Emin değilsen <b>Bilmiyorum</b> seçeneğine dokun, tahmin etmekten daha çok işine yarar.','Düşünceni sorunun altına yazabilirsin. Acele yok.']});
 // ch: süreli ve puanlı, sadece profille görünür. lv: canlı oynanır, sonucu normal test gibi saklanır.
 const duel=(n,qs,lv)=>({id:(lv?'LV':'CH')+n,key:`en-test-${lv?'lv':'ch'}${n}`,name:`${lv?'Live ':''}Challenge ${n}`,art:lv?'live':'cup',info:lv?'Canlı oynandı, sonucu gör':'10 soru, her soru 30 saniye',ch:true,lv,lim:lv?20000:30000,chunk:5,Q:qs,K:qs.map(q=>[q.a,q.e]),
 rules:['İkiniz de aynı 10 soruyu çözersiniz, istediğiniz saatte.','Her soru için 30 saniyen var. Doğru cevap 10 puan, hızlı doğruya en fazla 5 puan ek.','Bir şıkka dokunduğun an cevabın verilmiş olur, geri dönüş yok.','Başlayınca ara verme: çıksan bile açık sorunun süresi işler.','Karşılaştırma ikiniz de bitirince açılır.']});
@@ -480,8 +669,20 @@ story('OK2','Limon the Lazy Cat','cat','Hikâye · 8 soru',S2),
 story('OK3','The Wrong Bus','bus','Hikâye · 8 soru',S3),
 {id:'SV1',key:'en-level-test-sv1',name:'Level Test',art:'level',info:'20 soru, yaklaşık 10 dakika',chunk:5,Q,K,
 rules:['Sorular giderek zorlaşıyor, sonlara doğru zorlanman normal.','Sözlük, çeviri ya da yardım kullanma.','Emin değilsen tahmin etme, <b>Bilmiyorum</b> seçeneğine dokun. Sonuç böyle daha doğru çıkar.','Her sorunun altına düşünceni yazabilirsin: neden o cevabı seçtin, nerede takıldın? Türkçe yaz.','Bitince doğru ve yanlışlarını göreceksin. Anlamadıklarını işaretle, hepsini tek mesajla WhatsApp\'tan gönder.']},
-duel(1,c1),duel(2,c2),duel(1,l1,true),duel(2,l2,true)
+duel(1,c1),duel(2,c2),duel(1,l1,true),duel(2,l2,true),
+story('OK5','The Talking Parrot','parrot','Hikâye · 8 soru',S5),
+story('OK6','The Secret Recipe','soup','Hikâye · 8 soru',S6),
+story('OK7','The Midnight Noise','noise','Hikâye · 8 soru',S7),
+story('OK8','The Lost Phone','phone','Hikâye · 8 soru',S8),
+story('OK9','Room Thirteen','room','Hikâye · 8 soru',S9),
+story('OK10','The Lunch Thief','lunch','Hikâye · 8 soru',S10),
+drill(1,'First Steps','steps',G1),drill(2,'Everyday Words','words',G2),drill(3,'Yesterday','past',G3),drill(4,'At the Airport','plane',G4),
+drill(5,'Tricky Twins','twins',G5),drill(6,'If and When','fork',G6),drill(7,'Like a Local','talk',G7)
 ];
+// Zorluk: testteki soruların seviye aralığı (0 A1, 1 A2, 2 B1, 3 B2). Yeni test ekleyince buraya da yaz.
+const CEFR=['A1','A2','B1','B2'],LEVEL={OK5:[0,0],GR1:[0,0],OK1:[0,0],OK2:[0,1],OK4:[0,1],OK6:[0,1],GR2:[0,1],OK3:[1,1],OK7:[1,1],OK8:[1,1],GR3:[1,1],GR4:[1,1],GR5:[1,2],OK9:[1,2],GR6:[2,2],GR7:[2,3],OK10:[2,3],SV1:[0,3],CH1:[0,2],CH2:[0,2],LV1:[0,2],LV2:[0,2]};
+const levelOf=x=>{const[a,z]=LEVEL[x.id],m=a+z;return{a,z,m,t:a===z?CEFR[a]:`${CEFR[a]}-${CEFR[z]}`,w:z-a>1?'Karışık':['Çok kolay','Kolay','Orta','Orta üstü','Zor','Çok zor'][m]}};
+const gauge=x=>{const l=levelOf(x);return`<i class="lvl"><i aria-hidden="true">${CEFR.map((_,i)=>`<i${i>=l.a&&i<=l.z?' class="on"':''}></i>`).join('')}</i>${l.t} · ${l.w}</i>`};
 const $=i=>document.getElementById(i),NAV='en-nav',BOOK='en-notebook';
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const raw=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
@@ -569,7 +770,7 @@ function duo(){
   const cell=(o,x)=>!o||!o.f&&!o.n?'başlamadı':o.f?x.ch?`✓ ${o.r} puan`:`✓ ${o.r} / ${x.Q.length}`:`${o.n} / ${x.Q.length} çözdü`;
   const last=Math.max(b.ts,...T.map(x=>read(x.key)?.ts||0));
   $('duo').querySelector('thead').innerHTML=`<tr><th></th><th>Sen</th><th>${esc(pa.name)}</th></tr>`;
-  $('duo').querySelector('tbody').innerHTML=T.filter(x=>!x.ch).map(x=>{const o=load(x);return`<tr><th lang="en">${x.name}</th><td>${cell({f:o.f,n:o.a.filter(has).length,r:total(x,o)},x)}</td><td>${cell(pa.tests[x.id],x)}</td></tr>`}).join('')+`<tr><th>Son çalışma</th><td>${ago(last)}</td><td>${ago(pa.last)}</td></tr>`;
+  $('duo').querySelector('tbody').innerHTML=T.filter(x=>!x.ch&&(load(x).a.some(has)||load(x).f||pa.tests[x.id]?.n||pa.tests[x.id]?.f)).map(x=>{const o=load(x);return`<tr><th lang="en">${x.name}</th><td>${cell({f:o.f,n:o.a.filter(has).length,r:total(x,o)},x)}</td><td>${cell(pa.tests[x.id],x)}</td></tr>`}).join('')+`<tr><th>Son çalışma</th><td>${ago(last)}</td><td>${ago(pa.last)}</td></tr>`;
   const back=answersToMe(),badge=x=>isNew(x)?'<span class="new">Yeni</span>':'';
   shown=[...back,...pa.items];const n=shown.filter(isNew).length;
   $('bduo').hidden=!n;$('bduo').innerHTML=`${n}<span class="sr"> yeni</span>`;
@@ -619,18 +820,24 @@ async function sync(){
   if(ch)show(false);
   else if(was!==JSON.stringify([me,pa,b,rep,seen,fail,canLive])&&!/TEXTAREA|INPUT/.test(document.activeElement?.tagName)){if(hub)cards();else if(s.v==='done')done();else nshare()}
 }
+let lvl=read('en-level');if(![0,1,2,3].includes(lvl))lvl='';
+$('lvls').onclick=e=>{const c=e.target.closest('button');if(!c)return;lvl=c.dataset.l===''?'':+c.dataset.l;write('en-level',lvl);cards();$('lvls').querySelector(`[data-l="${lvl}"]`).focus({preventScroll:true})};
 function cards(){
   hello();notes();$('name').value=b.name;status();links();duo();bun();tabName();
   $('claim').hidden=!(KEY&&pa&&!fail&&!raw('en-legacy-done')&&!read('en-legacy-no')&&legacy().length);
   const was=panes().length;$('pch').hidden=$('pbun').hidden=!pa;if(panes().length!==was)place();
   // Canlı oyunların sadece oynanmış olanları listelenir, dokununca sonucu açılır
   const card=(x,i)=>{const o=load(x),n=o.a.filter(has).length;if(x.lv&&!o.f)return'';
-    return `<button data-i="${i}">${ART[x.art]}<b lang="en">${x.name}</b><span>${x.info}</span><em>${o.f?x.ch?duelText(x,o):`✓ Bitti: ${score(x,o)} / ${x.Q.length} doğru`:n?`Devam et: ${n} / ${x.Q.length}`:x.ch&&pa.tests[x.id]?.f?`${esc(pa.name)} bitirdi, sıra sende`:'Başla'}</em></button>`};
-  $('cards').innerHTML=T.map((x,i)=>x.ch?'':card(x,i)).join('');
+    return `<button data-i="${i}">${ART[x.art]}<b lang="en">${x.name}</b>${gauge(x)}<span>${x.info}</span><em>${o.f?x.ch?duelText(x,o):`✓ Bitti: ${score(x,o)} / ${x.Q.length} doğru`:n?`Devam et: ${n} / ${x.Q.length}`:x.ch&&pa.tests[x.id]?.f?`${esc(pa.name)} bitirdi, sıra sende`:'Başla'}</em></button>`};
+  // Filtre: seçilen seviyeyi içeren testler, kolaydan zora. Biten testler sona iner.
+  const list=T.map((x,i)=>({x,i,l:levelOf(x),f:load(x).f})).filter(y=>!y.x.ch),fits=(y,k)=>k===''||y.l.a<=k&&k<=y.l.z;
+  $('lvls').innerHTML=['',0,1,2,3].map(k=>`<button data-l="${k}" aria-pressed="${k===lvl}">${k===''?'Hepsi':CEFR[k]} <small>${list.filter(y=>fits(y,k)).length}</small></button>`).join('');
+  $('lvlinfo').textContent=lvl===''?'Kolaydan zora sıralı. Seviyene göre süzebilirsin.':['A1: ilk adımlar. Kısa ve basit cümleler.','A2: günlük konular, geçmiş zaman, karşılaştırma.','B1: hikâyeyi yorumlama, koşul cümleleri, benzer kelimeler.','B2: deyimler, uzun cümleler, satır arası anlam.'][lvl];
+  $('cards').innerHTML=list.filter(y=>fits(y,lvl)).sort((p,q)=>p.f-q.f||(p.x.id==='SV1')-(q.x.id==='SV1')||p.l.m-q.l.m).map(y=>card(y.x,y.i)).join('');
   if(!pa)return;
   const wins=T.filter(x=>x.ch).map(x=>versus(x,load(x))).filter(Boolean),count=d=>wins.filter(v=>v.d===d).length;
   $('vs').innerHTML=`<b>Sen</b><span></span><b>${esc(pa.name)}</b><strong>${count(1)}</strong><span>-</span><strong>${count(-1)}</strong><p>${wins.length?`Kazanılan challenge${count(0)?`, ${count(0)} berabere`:''}. Takım puanınız: ${wins.reduce((n,v)=>n+v.m+v.p,0)}`:'İlk challenge\'ı ikiniz de bitirince skor burada başlar.'}</p>`;
-  $('chcards').innerHTML=(canLive?`<button data-live>${ART.live}<b lang="en">Live Challenge</b><span>10 soru, ikiniz aynı anda</span><em>${pwait?`${esc(pa.name)} seni bekliyor, hemen gir!`:'Canlı oyna'}</em></button>`:'')+T.map((x,i)=>x.ch?card(x,i):'').join('');
+  $('chcards').innerHTML=(canLive?`<button data-live>${ART.live}<b lang="en">Live Challenge</b>${gauge(T.find(x=>x.lv))}<span>10 soru, ikiniz aynı anda</span><em>${pwait?`${esc(pa.name)} seni bekliyor, hemen gir!`:'Canlı oyna'}</em></button>`:'')+T.map((x,i)=>x.ch?card(x,i):'').join('');
   const turn=T.filter(x=>x.ch&&!x.lv&&pa.tests[x.id]?.f&&!load(x).f).length+(pwait?1:0);
   $('bch').hidden=!turn;$('bch').innerHTML=`${turn}<span class="sr"> oyun seni bekliyor</span>`;
 }
@@ -644,7 +851,7 @@ function duelDone(){
   $('sum').textContent=v?`Sen ${v.m}, ${n} ${v.p} puan. Takım puanınız: ${v.m+v.p} / ${t.Q.length*30}.${both.length?` İkinizin de takıldığı: ${both.join(', ')}. soru.`:''}`:`${t.Q.length} sorudan ${score(t,s)} doğru, ${m} puan. ${n} bitirince karşılaştırma burada açılır.`;
 }
 function intro(){
-  $('art').innerHTML=t.img?`<img class="pic" src="${t.img}" alt="">`:ART[t.art];$('tname').textContent=t.name;$('tinfo').textContent=t.info;
+  $('art').innerHTML=t.img?`<img class="pic" src="${t.img}" alt="">`:ART[t.art];$('tname').textContent=t.name;$('tinfo').innerHTML=`${esc(t.info)}<br>${gauge(t)}`;
   $('rules').innerHTML=t.rules.map(r=>`<li>${r}</li>`).join('');
 }
 function done(){
