@@ -221,6 +221,10 @@ label{display:block;font-weight:600;margin:22px 0 6px}
 #mbox li{display:flex;align-items:center;justify-content:space-between;gap:10px}#mbox li span{overflow-wrap:anywhere}#mbox li small{display:block;color:var(--soft)}#mbox li button{min-height:44px;padding:4px 14px;width:auto;flex:none}
 #mynotes{display:grid;gap:12px}#coach #cnote{margin-top:12px}#coach p{margin:4px 0 10px}#coach p:empty{display:none}#coach h3{margin:20px 0 10px}#bookpart{margin-bottom:14px}#bookpart button{flex:1}
 #tbox{display:grid;gap:12px}#tbox p,#tbox h3,#tbox ul{margin:0}#tbox h3{margin-top:8px}#tbox table{width:100%;border-collapse:collapse;font-size:16px}#tbox th{text-align:left;color:var(--soft);font-size:14px}#tbox th,#tbox td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.sheet header h2{flex:1}#ghome{display:grid;gap:8px}#gmbox{display:grid;gap:12px}#gmbox p,#gmbox h3{margin:0}.big{font-size:22px;line-height:1.4;font-weight:600;overflow-wrap:anywhere}.big b{color:var(--act)}.gap{text-align:center;font-size:26px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pick button{background:var(--pick);padding:10px 12px;text-align:left;min-width:0;overflow-wrap:anywhere;line-height:1.25}.pick span{display:block;font-weight:400;font-size:14px;color:var(--soft)}.story small{color:var(--soft);font-size:13px}
+.memo{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.memo button{position:relative;min-width:0;min-height:68px;padding:4px 2px;font-size:15px;line-height:1.15;overflow-wrap:anywhere;background:var(--pick);color:var(--ink);opacity:1}.memo small{color:var(--soft);font-size:15px}.memo .up{background:var(--sun);color:#111a3a}.memo .ok{background:none;border:2px solid var(--act)}.memo i{position:absolute;top:2px;right:5px;font-size:12px;font-style:normal}
+.paper{display:block;width:100%;max-width:min(100%,40dvh);margin:0 auto;aspect-ratio:1;background:#fff;border-radius:16px}.paper polyline{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}#paper{touch-action:none}.inks{gap:6px}.inks button{padding:6px 10px;display:flex;align-items:center;gap:6px;font-size:14px}.inks i{width:16px;height:16px;border-radius:50%;border:2px solid #fff;outline:1px solid var(--line)}#gform{display:grid;gap:10px}
 .ex{list-style:none;padding:0;display:grid;gap:10px}.ex li{background:var(--pick);border-radius:14px;padding:10px 14px}.ex .en{font-weight:400}.ex .en b{color:var(--act,inherit)}.ex span{display:block;color:var(--soft);font-size:15px}.ex s{opacity:.8}.ex div+div{margin-top:4px}
 .topics{display:grid;gap:8px}.topics button{display:grid;grid-template-columns:1fr auto;gap:0 12px;text-align:left;align-items:center;background:var(--pick);border:0;padding:10px 14px}.topics span{font-size:15px;color:var(--soft);font-weight:400;grid-row:2}.topics em{grid-column:2;grid-row:1/3;font-style:normal;font-weight:700;color:var(--act)}
 #place{border:2px solid var(--line);border-radius:18px;padding:0 12px;margin-bottom:18px}
@@ -262,7 +266,7 @@ label{display:block;font-weight:600;margin:22px 0 6px}
 <div id="scene"><button id="pet" aria-label="Tavşanı sev"></button><button id="tell" aria-label="Tavşana mesaj bırak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8.500 10.500v.1M12 10.500v.1M15.500 10.500v.1"/></svg></button><button id="survey"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5v16h14V5h-3M8 3h8v4H8zM9 12v.1M15 12v.1M8.500 15.500c2 2 5 2 7 0"/></svg><i id="bwish" hidden></i></button><p id="say" role="status"><b lang="en"></b><span></span></p></div>
 <div class="need" id="need"></div>
 <button class="ghost" id="gift" hidden>Bugünün hediyesini al: +5 ⭐</button>
-<button class="go" id="play">Kelime yakala, yıldız kazan</button>
+<button class="go" id="games">Oyunlar</button>
 <div class="two"><button class="ghost" id="feed">Besle</button><button class="ghost" id="shop">Mağaza</button></div>
 <p class="soft" id="bunlog"></p></div></section>
 <section class="pane" id="pbook"><div class="in"><h2>Defterim</h2>
@@ -292,6 +296,8 @@ label{display:block;font-weight:600;margin:22px 0 6px}
 <div class="row" id="nact"></div></dialog>
 <dialog class="sheet" id="dcard" aria-label="Kelime çalış"><header><h2 id="chead" tabindex="-1" autofocus></h2><button class="ghost" data-x>Kapat</button></header><div id="cbox"></div></dialog>
 <dialog class="sheet up" id="dmsg" aria-label="Tavşanla mesaj gönder"><header><h2 tabindex="-1" autofocus>Tavşana mesaj bırak</h2><button class="ghost" data-x>Kapat</button></header><div id="mbox"></div></dialog>
+<dialog class="sheet" id="dgames" aria-label="Oyunlar"><header><h2 id="ghead" tabindex="-1" autofocus></h2><button class="ghost" id="gback" hidden>Geri</button><button class="ghost" data-x>Kapat</button></header>
+<div id="ghome"><div class="topics"><button id="play"></button></div><div id="glist" class="topics"></div><p class="soft" id="gnote"></p></div><div id="gmbox" hidden></div></dialog>
 <dialog class="sheet" id="dtopic" aria-label="Konu anlatımı"><header><h2 id="thead" tabindex="-1" autofocus></h2><button class="ghost" data-x>Kapat</button></header><div id="tbox"></div></dialog>
 <dialog class="sheet" id="dwish" aria-label="Dilek kartları"><header><h2 id="whead" tabindex="-1" autofocus></h2><button class="ghost" data-x>Kapat</button></header><div id="wbox"></div></dialog>
 <dialog class="sheet" id="dsurvey" aria-label="Memnuniyet anketi"><header><h2 id="vhead" tabindex="-1" autofocus></h2><button class="ghost" data-x>Kapat</button></header><div id="vbox"></div></dialog>
@@ -1892,7 +1898,7 @@ const testStars=(x,f,r)=>!f?0:x.ch?5+Math.round((r||0)/10):(isSV(x)?10:5)+(r||0)
 function stars(){
   const A=mb(),B=pb();let n=0;
   for(const x of T){const o=load(x),p=pa?.tests[x.id];n+=testStars(x,o.f,total(x,o))+testStars(x,p?.f,p?.r)+(o.f&&p?.f?5:0)}
-  for(const D of[A,B])for(const d of Object.values(D.days))n+=(d.v||0)+Math.min(GMAX,d.g||0)+(d.c||0)+(d.p||0);
+  for(const D of[A,B])for(const d of Object.values(D.days))n+=(d.v||0)+Math.min(GMAX,d.g||0)+(d.c||0)+(d.p||0)+Math.min(FMAX,d.f||0);
   for(const d in A.days)if(B.days[d])n+=10; // ikisi de aynı gün uğradıysa
   return Math.max(0,n-(A.sp||0)-(B.sp||0));
 }
@@ -2119,8 +2125,8 @@ function bun(){
   $('say').querySelector('b').textContent=line[0];$('say').querySelector('span').textContent=line.slice(1).join('\n');$('say').classList.toggle('long',line[0].length>42);
   const bar=(t,v,c)=>`<span>${t}</span><div><i class="${c}" style="width:${v}%"></i></div><span>%${Math.round(v)}</span>`;
   $('need').innerHTML=bar('Tokluk',eat,'')+bar('Su',drink,'w');
-  $('gift').hidden=!!d.v;const wn=wishNew(),nw=fresh().length+!d.v+wn;$('survey').ariaLabel=`${giver()} memnuniyet anketi${wn?`, ${wn} yeni`:''}`;$('bwish').hidden=!wn;$('bwish').textContent=wn;$('bbun').hidden=!nw;$('bbun').innerHTML=`${nw}<span class="sr"> yeni: ${[d.v?'':'hediye',fresh().length?'mesaj':'',wn?'dilek kartı':''].filter(Boolean).join(', ')}</span>`;
-  $('play').textContent=(d.g||0)<GMAX?'Kelime yakala, yıldız kazan':'Kelime yakala (bugünkü yıldızların tamam)';
+  $('gift').hidden=!!d.v;const wn=wishNew(),dn=due().length,nw=fresh().length+!d.v+wn+dn;$('games').textContent=dn?`Oyunlar (${dn} oyunda sıra sende)`:'Oyunlar';gamesFresh();$('survey').ariaLabel=`${giver()} memnuniyet anketi${wn?`, ${wn} yeni`:''}`;$('bwish').hidden=!wn;$('bwish').textContent=wn;$('bbun').hidden=!nw;$('bbun').innerHTML=`${nw}<span class="sr"> yeni: ${[d.v?'':'hediye',fresh().length?'mesaj':'',wn?'dilek kartı':'',dn?'oyun':''].filter(Boolean).join(', ')}</span>`;
+  $('play').innerHTML=`<b>Kelime yakala</b><span>${(d.g||0)<GMAX?`Tek kişilik. Bugün ${GMAX-(d.g||0)} ⭐ daha alabilirsin`:'Tek kişilik. Bugünkü yıldızların tamam'}</span><em>Oyna</em>`;
   const me_=mb(),he=pb(),f=[...me_.food.map(x=>({...x,who:'Sen'})),...he.food.map(x=>({...x,who:pa.name}))].filter(x=>FOOD[x.i]).sort((a,b)=>b.t-a.t)[0];
   $('bunlog').innerHTML=[f?`${esc(f.who)} ${when(f.t)} ${FOOD[f.i][2].toLowerCase()} verdi${f.who==='Sen'?'n':''} ${FOOD[f.i][0]}`:'İlk mamayı kim verecek?',he.days[day()]?`${esc(pa.name)} bugün uğradı.`:`İkiniz de aynı gün uğrarsanız +10 ⭐.`,me_.best||he.best?`Oyun rekoru: sen ${me_.best}, ${esc(pa.name)} ${he.best}.`:''].filter(Boolean).join('<br>');
 }
@@ -2409,7 +2415,225 @@ $('gbox').onclick=e=>{
 const steer=e=>{if(!gm||gm.over)return;const r=$('gfield').getBoundingClientRect();gm.x=(e.clientX-r.left)/r.width};
 $('gfield').addEventListener('pointerdown',steer);$('gfield').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons)steer(e)});
 addEventListener('keydown',e=>{if(gm&&!gm.over&&/^Arrow(Left|Right)$/.test(e.key))gm.x=Math.max(1/6,Math.min(5/6,(Math.floor(gm.x*3)+.5)/3+(e.key==='ArrowLeft'?-1/3:1/3)))});
-$('play').onclick=gameStart;$('gquit').onclick=()=>{gm=null;toHub()};
+// --- Birlikte oyunlar: aynı anda çevrimiçi olmak gerekmez. Herkes sadece kendi hamlesini kendi kaydına yazar (rep.m.bun.fun), sıra iki kaydın birleşiminden hesaplanır. ---
+// fun: k kendi cevaplarım, g onun hakkındaki tahminlerim, s hikâye cümlelerim, c kart hamlelerim, d çizimlerim, h onun çizimlerine cevabım.
+// KNOW, WHO, DID, PLACE, START ve DRAW listelerinin sadece SONUNA ekleme yapılır: kayıtlar sıra numarası tutar.
+const FMAX=40,F=o=>({k:{},g:{},s:{},c:{},d:[],h:{},...(o.fun||{})});
+const funSave=(f,ms)=>{bunSave(m=>{const x=m.fun=F(m);f(x,m);today(m)});if(ms)queue(ms)};
+const pay=(m,n)=>{const d=today(m);d.f=Math.min(FMAX,(d.f||0)+n);setTimeout(bun)};
+const loc=n=>abl(n).slice(0,-1),role=()=>namer()?0:1,nm=p=>p===role()?me.name:pa.name;
+const seeded=n=>{let a=(n+1)*2654435761>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const deal=(l,n,seed)=>{l=[...l];const r=seeded(seed);for(let i=l.length-1;i>0;i--){const j=r()*(i+1)|0;[l[i],l[j]]=[l[j],l[i]]}return l.slice(0,n)};
+// 1. Beni ne kadar tanıyorsun: [benim cümlem, onun cümlesi (@ = ad), Türkçesi, seçenekler]
+const KNOW=`My favourite season is _.|@'s favourite season is _.|En sevdiğim mevsim|spring:ilkbahar,summer:yaz,autumn:sonbahar,winter:kış
+I drink _ in the morning.|@ drinks _ in the morning.|Sabahları içtiğim|tea:çay,coffee:kahve,water:su,milk:süt
+My favourite colour is _.|@'s favourite colour is _.|En sevdiğim renk|blue:mavi,black:siyah,green:yeşil,pink:pembe
+I want to visit _.|@ wants to visit _.|Gezmek istediğim yer|Italy:İtalya,Japan:Japonya,Egypt:Mısır,Norway:Norveç
+I am afraid of _.|@ is afraid of _.|Korktuğum şey|spiders:örümcekler,the dark:karanlık,heights:yükseklik,nothing:hiçbir şey
+On Sundays I like to _.|On Sundays @ likes to _.|Pazar günleri sevdiğim|sleep late:geç kalkmak,go out:dışarı çıkmak,watch films:film izlemek,cook:yemek yapmak
+My favourite food is _.|@'s favourite food is _.|En sevdiğim yemek|pizza:pizza,meatballs:köfte,pasta:makarna,fish:balık
+I would like to have a _.|@ would like to have a _.|Sahip olmak istediğim hayvan|cat:kedi,dog:köpek,rabbit:tavşan,bird:kuş
+When I am sad, I _.|When @ is sad, @ _s.|Üzgünken yaptığım|eat:yemek yerim,sleep:uyurum,walk:yürürüm,sing:şarkı söylerim
+I usually wake up _.|@ usually wakes up _.|Genelde uyandığım zaman|very early:çok erken,at eight:sekizde,at ten:onda,at noon:öğlen
+I am good at _.|@ is good at _.|İyi olduğum şey|cooking:yemek yapmak,dancing:dans etmek,driving:araba kullanmak,listening:dinlemek
+I am bad at _.|@ is bad at _.|Kötü olduğum şey|singing:şarkı söylemek,drawing:çizim yapmak,waiting:beklemek,maths:matematik
+My favourite snack is _.|@'s favourite snack is _.|En sevdiğim atıştırmalık|chocolate:çikolata,crisps:cips,nuts:kuruyemiş,fruit:meyve
+I prefer the _.|@ prefers the _.|Tercih ettiğim yer|sea:deniz,mountains:dağlar,city:şehir,village:köy
+I spend too much money on _.|@ spends too much money on _.|Çok para harcadığım şey|clothes:kıyafet,food:yemek,phones:telefon,gifts:hediye
+I love _ films.|@ loves _ films.|Sevdiğim film türü|funny:komik,scary:korku,romantic:romantik,action:aksiyon
+I hate _.|@ hates _.|Nefret ettiğim şey|washing up:bulaşık yıkamak,ironing:ütü yapmak,shopping:alışveriş,traffic:trafik
+I always lose my _.|@ always loses a _.|Hep kaybettiğim şey|phone:telefon,key:anahtar,charger:şarj aleti,sock:çorap
+My dream home is _.|@'s dream home is _.|Hayalimdeki ev|by the sea:deniz kenarında,in a forest:ormanda,in the city:şehirde,on a farm:çiftlikte
+I would like to learn to _.|@ would like to learn to _.|Öğrenmek istediğim|swim:yüzmek,dance:dans etmek,play the guitar:gitar çalmak,ski:kayak yapmak
+I am usually _.|@ is usually _.|Genelde nasılım|late:geç kalırım,early:erken gelirim,on time:tam zamanında,at home:evde
+In the evening I like _.|In the evening @ likes _.|Akşamları sevdiğim|a long walk:uzun yürüyüş,a good film:güzel bir film,a hot tea:sıcak çay,a video game:video oyunu
+My favourite fruit is _.|@'s favourite fruit is _.|En sevdiğim meyve|strawberry:çilek,watermelon:karpuz,banana:muz,cherry:kiraz
+I get angry when _.|@ gets angry when _.|Kızdığım an|I am hungry:açken,people are late:insanlar geç kalınca,it is noisy:gürültüde,the phone rings:telefon çalınca
+The best gift for me is _.|The best gift for @ is _.|Bana en güzel hediye|flowers:çiçek,a book:kitap,a surprise:sürpriz,money:para
+I can't live without _.|@ can't live without _.|Onsuz yaşayamadığım|coffee:kahve,my phone:telefonum,music:müzik,sleep:uyku
+I like _ weather.|@ likes _ weather.|Sevdiğim hava|sunny:güneşli,rainy:yağmurlu,snowy:karlı,windy:rüzgârlı
+For breakfast I want _.|For breakfast @ wants _.|Kahvaltıda istediğim|eggs:yumurta,cheese:peynir,pancakes:krep,nothing:hiçbir şey
+My superpower would be to _.|@'s superpower would be to _.|Süper gücüm|fly:uçmak,be invisible:görünmez olmak,stop time:zamanı durdurmak,read minds:zihin okumak
+On holiday I want to _.|On holiday @ wants to _.|Tatilde istediğim|swim:yüzmek,sleep:uyumak,see new places:yeni yerler görmek,eat well:güzel yemek`.split('\n').map(l=>{const[a,b,t,o]=l.split('|');return{a,b,t,o:o.split(',').map(x=>x.split(':'))}});
+const fill=(s,w)=>esc(s).replace('_',()=>`<b>${esc(w)}</b>`),them=s=>s.replaceAll('@',pa.name);
+const knowSt=()=>{const A=F(mb()),B=F(pb()),ids=KNOW.map((_,i)=>i);return{A,B,todo:ids.filter(i=>A.k[i]===undefined),guess:ids.filter(i=>B.k[i]!==undefined&&A.g[i]===undefined),done:ids.filter(i=>B.k[i]!==undefined&&A.g[i]!==undefined),his:ids.filter(i=>A.k[i]!==undefined&&B.g[i]!==undefined)}};
+// 2. Tavşanın hikâyesi: 8 cümle, sırayla
+const START=[['One morning, the rabbit found a big red box.','Bir sabah tavşan büyük kırmızı bir kutu buldu.'],['Last night, somebody knocked on the door.','Dün gece biri kapıyı çaldı.'],['It was a very cold day.','Çok soğuk bir gündü.'],['The rabbit got a letter from the moon.','Tavşana aydan bir mektup geldi.'],['Yesterday, all the carrots disappeared.','Dün bütün havuçlar kayboldu.'],['There was a party in the forest.','Ormanda bir parti vardı.'],['The rabbit bought a very old car.','Tavşan çok eski bir araba aldı.'],['On Monday, it rained chocolate.','Pazartesi günü çikolata yağdı.'],['A strange ship arrived.','Garip bir gemi geldi.'],['The rabbit wanted to be a cook.','Tavşan aşçı olmak istedi.']];
+const LINK=[['Suddenly,','Birden'],['Then','Sonra'],['After that,','Ondan sonra'],['An hour later,','Bir saat sonra'],['But','Ama'],['At the same time,','Aynı anda'],['Luckily,','Neyse ki'],['In the end,','Sonunda']];
+const WHO=[['the rabbit','tavşan'],['a tiny dragon','minik bir ejderha'],['my grandmother','büyükannem'],['a sleepy police officer','uykulu bir polis'],['a talking cat','konuşan bir kedi'],['the king','kral'],['a hungry bear','aç bir ayı'],['a purple chicken','mor bir tavuk'],['the teacher','öğretmen'],['a robot','bir robot'],['an old pirate','yaşlı bir korsan'],['a small ghost','küçük bir hayalet'],['the neighbour','komşu'],['a lazy wizard','tembel bir büyücü'],[0],[1]];
+const whoIs=i=>WHO[i].length>1?WHO[i]:[nm(WHO[i][0]),nm(WHO[i][0])];
+// [yalın, geçmiş, yanlışlar, devamı, mastar, geçmiş Türkçe]
+const DID=`eat|ate|eated,eats|all the cake|bütün pastayı yemek|bütün pastayı yedi
+lose|lost|losed,loses|a shoe|bir ayakkabı kaybetmek|bir ayakkabı kaybetti
+find|found|finded,finds|a gold key|altın bir anahtar bulmak|altın bir anahtar buldu
+buy|bought|buyed,buys|a flying bike|uçan bir bisiklet almak|uçan bir bisiklet aldı
+sing|sang|singed,sings|a love song|aşk şarkısı söylemek|aşk şarkısı söyledi
+fall|fell|falled,falls|asleep|uyuyakalmak|uyuyakaldı
+see|saw|seed,sees|a giant carrot|dev bir havuç görmek|dev bir havuç gördü
+steal|stole|stealed,steals|the king's hat|kralın şapkasını çalmak|kralın şapkasını çaldı
+drink|drank|drinked,drinks|ten cups of tea|on bardak çay içmek|on bardak çay içti
+write|wrote|writed,writes|a secret letter|gizli bir mektup yazmak|gizli bir mektup yazdı
+break|broke|breaked,breaks|the window|camı kırmak|camı kırdı
+dance|danced|danceded,dances|with a penguin|bir penguenle dans etmek|bir penguenle dans etti
+open|opened|openned,opens|a magic door|sihirli bir kapı açmak|sihirli bir kapı açtı
+run|ran|runned,runs|very fast|çok hızlı koşmak|çok hızlı koştu
+make|made|maked,makes|a huge soup|kocaman bir çorba yapmak|kocaman bir çorba yaptı
+hear|heard|heared,hears|a strange noise|garip bir ses duymak|garip bir ses duydu
+give|gave|gived,gives|everyone a balloon|herkese balon vermek|herkese balon verdi
+forget|forgot|forgetted,forgets|everything|her şeyi unutmak|her şeyi unuttu
+catch|caught|catched,catches|a small star|küçük bir yıldız yakalamak|küçük bir yıldız yakaladı
+sleep|slept|sleeped,sleeps|for three days|üç gün uyumak|üç gün uyudu
+wear|wore|weared,wears|a red dress|kırmızı bir elbise giymek|kırmızı bir elbise giydi
+cry|cried|cryed,cries|like a baby|bebek gibi ağlamak|bebek gibi ağladı
+drive|drove|drived,drives|a pink bus|pembe bir otobüs sürmek|pembe bir otobüs sürdü
+cook|cooked|cookd,cooks|a shoe|bir ayakkabı pişirmek|bir ayakkabı pişirdi`.split('\n').map(l=>{const[b,p,w,o,t,g]=l.split('|');return{b,p,w:w.split(','),o,t,g}});
+const PLACE=[['in the kitchen','mutfakta'],['under the bed','yatağın altında'],['at the airport','havaalanında'],['on the moon','ayda'],['in the supermarket','süpermarkette'],['behind the school','okulun arkasında'],['at midnight','gece yarısı'],['in a big pot','büyük bir tencerede'],['on the roof','çatıda'],['next to the river','nehrin yanında'],['at the wedding','düğünde'],['in the lift','asansörde'],['in front of the bank','bankanın önünde'],['during the lesson','ders sırasında']];
+const up1=s=>s[0].toLocaleUpperCase('en')+s.slice(1);
+function tline(t,v){const[w,d,p]=v,L=LINK[t],W=whoIs(w),D=DID[d];return[`${L[0]} ${W[0]} ${D.p} ${D.o} ${PLACE[p][0]}.`,`${L[1]} ${W[1]} ${PLACE[p][1]} ${D.g}.`]}
+const TALE=8;
+function tale(i){const M=[F(mb()).s[i]||[],F(pb()).s[i]||[]],l=[];for(let t=0;t<TALE;t++){const p=(t+i)%2,v=M[p===role()?0:1][t>>1];if(!v)break;l.push({p,v})}return{i,l,done:l.length===TALE,mine:l.length<TALE&&(l.length+i)%2===role()}}
+const nowOf=f=>{let i=0;while(f(i).done)i++;return f(i)};
+// 3. Kelime eşleştirme: 8 çift, 4 yanlışta sıra karşıya geçer
+const PAIRS=(()=>{const e=new Set(),r=new Set();return BANK.flat().map(x=>[x.w,x.m]).filter(([w,m])=>w&&m&&w.length<11&&m.length<11&&!e.has(w)&&!r.has(m)&&e.add(w)&&r.add(m))})();
+function board(i){const w=deal(PAIRS,8,i*2+1);return deal(w.flatMap((x,n)=>[{n,x:x[0],en:true},{n,x:x[1]}]),16,i*2+2)}
+function match(i){
+  const M=[F(mb()).c[i]||[],F(pb()).c[i]||[]],B=board(i),open=new Set(),log=[];let miss=0;
+  for(let t=0;t<200;t++){
+    const p=(t+i)%2,l=M[p===role()?0:1][t>>1]||[];let bad=0;const seen=[];
+    for(const m of l){const[a,b]=String(m).split('-').map(Number);if(!B[a]||!B[b])continue;if(B[a].n===B[b].n){open.add(a).add(b)}else{bad++;miss++;seen.push(a,b)}}
+    if(seen.length)log.push({p,seen:[...new Set(seen)]});
+    if(open.size===16)return{i,B,open,miss,log,done:true,t};
+    if(bad<4)return{i,B,open,miss,log,t,left:4-bad,mine:p===role(),fresh:!t&&!l.length};
+  }
+}
+const matchPay=m=>m<=12?15:m<=20?10:5;
+// 4. Çiz ve tahmin et
+const DRAW='apple:elma,house:ev,tree:ağaç,sun:güneş,moon:ay,star:yıldız,fish:balık,cat:kedi,car:araba,boat:tekne,flower:çiçek,cup:bardak,key:anahtar,book:kitap,clock:saat,chair:sandalye,table:masa,door:kapı,window:pencere,ball:top,hat:şapka,shoe:ayakkabı,sock:çorap,umbrella:şemsiye,cloud:bulut,rain:yağmur,snowman:kardan adam,mountain:dağ,bird:kuş,egg:yumurta,cake:pasta,banana:muz,carrot:havuç,cheese:peynir,pizza:pizza,ice cream:dondurma,bed:yatak,lamp:lamba,phone:telefon,bag:çanta,glasses:gözlük,eye:göz,hand:el,heart:kalp,ring:yüzük,crown:taç,snake:yılan,spider:örümcek,butterfly:kelebek,elephant:fil,rabbit:tavşan,mouse:fare,duck:ördek,bridge:köprü,ladder:merdiven,scissors:makas,pencil:kurşun kalem,guitar:gitar,rocket:roket,balloon:balon,candle:mum,bicycle:bisiklet,train:tren,plane:uçak,island:ada,octopus:ahtapot,toothbrush:diş fırçası,watermelon:karpuz'.split(',').map(x=>x.split(':'));
+const INKS=[['#111a3a','Siyah'],['#1f3fc4','Mavi'],['#e87a1d','Turuncu'],['#ffc933','Sarı'],['#1c7c7d','Turkuaz']],INKMAX=1200;
+const drawing=p=>`<svg viewBox="0 0 300 300" class="paper">${String(p).split(';').filter(Boolean).map(q=>{const[c,l='']=q.split(':'),pts=l.replace(/[^\d, ]/g,'');return`<polyline points="${pts} ${pts.split(' ').pop()}" stroke="${INKS[+c]?.[0]||INKS[0][0]}"/>`}).join('')}</svg>`;
+const drawSt=()=>{const A=F(mb()),B=F(pb());return{A,B,todo:B.d.filter(x=>x.p&&DRAW[x.w]&&!A.h[x.t]).sort((a,b)=>a.t-b.t),wait:A.d.filter(x=>!B.h[x.t]).length,last:A.d.at(-1)}};
+const plain=s=>s.toLocaleLowerCase('en').replace(/[^a-z ]/g,'').replace(/^(a|an|the) /,'').replace(/ +/g,' ').trim();
+// Sıra bende olan oyunlar (rozet için). Hiç başlamamış oyun sayılmaz.
+function due(){
+  if(!pa)return[];const s=nowOf(tale),c=nowOf(match);
+  return[knowSt().guess.length&&'know',s.mine&&s.l.length&&'tale',c.mine&&!c.fresh&&'match',drawSt().todo.length&&'draw'].filter(Boolean);
+}
+let gv='',st={};
+const GAMES={know:'Beni ne kadar tanıyorsun?',tale:'Tavşanın hikâyesi',match:'Kelime eşleştirme',draw:'Çiz ve tahmin et'};
+const opts=(l,a)=>`<div class="pick">${l.map(([v,x,y])=>`<button data-${a}="${v}"><b lang="en">${esc(x)}</b>${y?`<span>${esc(y)}</span>`:''}</button>`).join('')}</div>`;
+const goBtn=(t,a)=>`<button class="go" data-${a}>${t}</button>`,waiting=()=>`<p class="soft">Sıra ${esc(loc(pa.name))}. O oynayınca burada görünür, beklemen gerekmez.</p>`;
+function gamesDraw(){
+  const d=due(),on=k=>d.includes(k);$('ghead').textContent=gv?GAMES[gv]:'Oyunlar';$('gback').hidden=!gv;$('ghome').hidden=!!gv;$('gmbox').hidden=!gv;
+  if(!gv){
+    const K=knowSt(),s=nowOf(tale),c=nowOf(match),D=drawSt(),n=esc(pa.name),row=(k,t)=>`<button data-g="${k}"><b>${GAMES[k]}</b><span>${t}</span><em>${on(k)?'Sıra sende':'Aç'}</em></button>`;
+    $('glist').innerHTML=row('know',K.guess.length?`${n} ${K.guess.length} cümle doldurdu, tahmin et`:K.todo.length?'Kendini anlatan cümleleri doldur, o tahmin etsin':'Bütün cümleleri doldurdun')
+      +row('tale',s.l.length?`${s.i+1}. hikâye, ${s.l.length} / ${TALE} cümle. ${s.mine?'Sıradaki cümle senin':`Sıra ${esc(loc(pa.name))}`}`:s.mine?'Yeni hikâyenin ilk cümlesi senin':`Yeni hikâyeye ${n} başlayacak`)
+      +row('match',`${c.i+1}. masa, ${c.open.size/2} / 8 çift. ${c.mine?'Sıra sende':`Sıra ${esc(loc(pa.name))}`}`)
+      +row('draw',D.todo.length?`${n} sana ${D.todo.length} çizim gönderdi`:'Bir kelime çiz, o İngilizcesini bulsun');
+    $('gnote').textContent=`Aynı anda girmeniz gerekmez. Bu dört oyundan günde kişi başı en fazla ${FMAX} ⭐ gelir, bugün ${Math.min(FMAX,mb().days[day()]?.f||0)} aldın.`;return;
+  }
+  $('gmbox').innerHTML=GVIEW[gv]();GVIEW[gv+'Go']?.();
+}
+const GVIEW={
+  know(){
+    const K=knowSt(),n=esc(pa.name);
+    if(st.r!==undefined){const i=st.r,q=KNOW[i],ok=K.A.g[i]===K.B.k[i],r=q.o[K.B.k[i]];return`<h3>${ok?'✓ Bildin! +2 ⭐':'✗ Bilemedin'}</h3><p class="big" lang="en">${fill(them(q.b),r[0])}</p><p class="soft">${esc(q.t)}: ${esc(r[1])}</p>${ok?'':`<p class="soft">Senin tahminin: ${esc(q.o[K.A.g[i]][1])}</p>`}${goBtn(K.guess.length?'Sıradaki tahmin':'Tamam','ok')}`}
+    if(st.me&&K.todo.length&&st.n<5){const i=K.todo[0],q=KNOW[i];return`<p class="soft">Kendini anlat, ${st.n+1} / 5</p><p class="big" lang="en">${fill(q.a,'____')}</p><p class="soft">${esc(q.t)}: ?</p>${opts(q.o.map((x,j)=>[j,...x]),'me')}`}
+    if(K.guess.length&&!st.home){const i=K.guess[0],q=KNOW[i];return`<p class="soft">Tahmin et: ${n} ne demiş?</p><p class="big" lang="en">${fill(them(q.b),'____')}</p>${opts(q.o.map((x,j)=>[j,...x]),'gu')}`}
+    const good=(ids,g,k)=>ids.filter(i=>g[i]===k[i]).length;
+    return`${st.me?`<p>Cevapların kaydedildi. ${n} sayfayı açınca tahmin edecek.</p>`:''}${K.done.length?`<p>Sen ${n} hakkında ${K.done.length} tahminden <b>${good(K.done,K.A.g,K.B.k)}</b> tanesini bildin.</p>`:''}${K.his.length?`<p>${n} senin hakkında ${K.his.length} tahminden <b>${good(K.his,K.B.g,K.A.k)}</b> tanesini bildi.</p>`:''}${!K.done.length&&!K.his.length&&!st.me?`<p>İngilizce cümleleri kendin için doldurursun, ${n} senin ne dediğini tahmin eder. Sonra yer değiştirirsiniz.</p>`:''}${K.todo.length?goBtn('5 cümle doldur','fill'):'<p class="soft">Bütün cümleleri doldurdun.</p>'}${K.his.length?`<h3>${n} senin için ne dedi?</h3><ul class="ex">${K.his.slice(-8).reverse().map(i=>{const q=KNOW[i],g=q.o[K.B.g[i]],r=q.o[K.A.k[i]];return`<li>${g===r?'✓':'✗'} <span class="en" lang="en">${fill(q.a,r[0])}</span>${g===r?'':`<span>Tahmini: ${esc(g[1])}</span>`}</li>`}).join('')}</ul>`:''}`;
+  },
+  tale(){
+    const cur=nowOf(tale),i=st.i??cur.i,S=tale(i),b=START[i%START.length],t=S.l.length,row=(x,p)=>`<li><b lang="en" class="en">${esc(x[0])}</b><span>${esc(x[1])}</span>${p===undefined?'':`<small>${esc(nm(p))}</small>`}</li>`;
+    let h=`<ul class="ex story">${row(b)}${S.l.map((y,k)=>row(tline(k,y.v),y.p)).join('')}</ul>`;
+    if(S.done)h+=`<h3>Son. Hikâyeniz bitti!</h3>${st.paid?'<p>Takıma +10 ⭐</p>':''}${goBtn('Yeni hikâye','new')}`;
+    else if(!S.mine)h+=waiting();
+    else{
+      const used=new Set(S.l.map(y=>y.v[1])),seed=i*50+t,pickN=(l,n,s)=>deal(l.map((_,j)=>j),n,s),v=st.v||=[];
+      h+=`<p class="big" lang="en">${LINK[t][0]} ${v[0]===undefined?'____':esc(whoIs(v[0])[0])} ${v[1]===undefined?'____':st.past?`${DID[v[1]].p} ${esc(DID[v[1]].o)}`:`(${DID[v[1]].b})`} ____.</p>`;
+      if(v[0]===undefined)h+='<p class="soft">Kim?</p>'+opts(pickN(WHO,4,seed).map(j=>[j,...whoIs(j)]).map(x=>x[1]===x[2]?[x[0],x[1]]:x),'v');
+      else if(v[1]===undefined)h+='<p class="soft">Ne yaptı?</p>'+opts(pickN(DID,DID.length,seed+7000).filter(j=>!used.has(j)).slice(0,4).map(j=>[j,`${DID[j].b} ${DID[j].o}`,DID[j].t]),'v');
+      else if(!st.past){const D=DID[v[1]];h+=`<p class="soft">Hikâye geçmişte. <b lang="en">${D.b}</b> fiilinin geçmiş hali hangisi?</p>${opts(deal([D.p,...D.w],3,seed+9000).map(x=>[x,x]),'past')}<p class="soft" role="status">${st.no?`${esc(st.no)} değil, bir daha dene.`:''}</p>`}
+      else h+='<p class="soft">Nerede, ne zaman?</p>'+opts(pickN(PLACE,PLACE.length,seed+3000).filter(j=>!S.l.some(y=>y.v[2]===j)).slice(0,4).map(j=>[j,...PLACE[j]]),'v');
+    }
+    const old=[...Array(cur.i)].map((_,k)=>k).filter(k=>k!==i).reverse().slice(0,6);
+    return h+(old.length?`<h3>Eski hikâyeler</h3><div class="chips">${old.map(k=>`<button data-tale="${k}">${k+1}. hikâye</button>`).join('')}</div>`:'');
+  },
+  taleGo(){const l=$('gmbox').querySelector('.pick')||$('gmbox').querySelector('.story li:last-child');if(st.paid)$('dgames').scrollTop=1e6;else if(st.i===undefined)l?.scrollIntoView({block:'end'})},
+  match(){
+    const M=st.end?match(st.end-1):nowOf(match),o=st.o||[];if(st.b!==undefined&&st.b!==M.i&&!st.end){st={}}st.b=M.i;
+    const last=M.log.filter(l=>l.p!==role()).slice(-1);
+    return`<p class="soft">${M.done?`Bitti! ${M.miss} yanlışla tamamladınız.`:M.mine||o.length?`Bir İngilizce, bir Türkçe kart aç. ${M.left??0} yanlış hakkın kaldı, sonra sıra ${esc(loc(pa.name))}.`:''}</p>
+<div class="memo">${M.B.map((c,j)=>{const up=M.open.has(j)||o.includes(j);return`<button data-c="${j}" class="${M.open.has(j)?'ok':up?'up':''}" ${up||M.done?'disabled':''} aria-label="${j+1}. kart${up?`: ${esc(c.x)}`:', kapalı'}" ${up&&c.en?'lang="en"':''}>${up?`${M.open.has(j)?'<i>✓</i>':''}${esc(c.x)}`:`<small>${j+1}</small>`}</button>`}).join('')}</div>
+${M.done?`<p><b>Takıma +${matchPay(M.miss)} ⭐</b></p>${goBtn('Yeni masa','new')}`:!M.mine&&!o.length?waiting():''}
+${M.i&&!M.done&&!M.open.size&&!M.log.length?`<p class="soft">${M.i}. masa bitti: ${match(M.i-1).miss} yanlış, takıma +${matchPay(match(M.i-1).miss)} ⭐.</p>`:''}
+${last.length&&!M.done?`<h3>Onun açtığı kartlar</h3>${last.map(l=>`<p class="soft">${esc(nm(l.p))}: ${l.seen.filter(j=>!M.open.has(j)).map(j=>`${j+1} ${esc(M.B[j].x)}`).join(' · ')||'hepsi eşleşti'}</p>`).join('')}`:''}`;
+  },
+  draw(){
+    const D=drawSt(),n=esc(pa.name);
+    if(st.r){const w=DRAW[st.r.w];return`<h3>${st.r.ok?'✓ Bildin! +5 ⭐':'Cevap buydu:'}</h3>${drawing(st.r.p)}<p class="big"><b lang="en">${esc(w[0])}</b></p><p class="soft">${esc(w[1])}</p>${goBtn('Devam','ok')}`}
+    if(st.w!==undefined){const w=DRAW[st.w];return`<p><b lang="en">${esc(w[0])}</b> (${esc(w[1])}) çiz. Harf yazmak yok :)</p><svg viewBox="0 0 300 300" class="paper" id="paper" role="img" aria-label="Çizim alanı"></svg><div class="chips inks">${INKS.map((c,j)=>`<button data-ink="${j}" aria-pressed="${j===(st.c||0)}"><i style="background:${c[0]}"></i>${c[1]}</button>`).join('')}</div><div class="two"><button class="ghost" data-undo>Geri al</button><button class="go" data-send disabled>Gönder</button></div>`}
+    if(D.todo.length){const x=D.todo[0],w=DRAW[x.w],k=st.k||0;
+      return`<p class="soft">${n} çizdi. İngilizcesi ne?</p>${drawing(x.p)}<p class="big gap" aria-label="${w[0].length} harf">${[...w[0]].map((c,j)=>c===' '?'&nbsp;':k>1&&!j?c:'_').join(' ')}</p>${k>3?opts(deal(DRAW.map((_,j)=>j).filter(j=>j!==x.w),3,x.t%1e6).concat(x.w).sort((a,b)=>a-b).map(j=>[j,DRAW[j][0]]),'say'):`<form id="gform"><input id="gw" lang="en" aria-label="Cevabın" maxlength="30" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done"><button class="go">Tahmin et</button></form>`}<p class="soft" role="status">${k?`${esc(st.t)} değil. ${k<2?'Bir daha dene, sonra ilk harfi vereceğim.':k<4?'İlk harfi verdim.':'Seçeneklerden birini seç.'}`:''}</p>`}
+    const L=D.last,a=L&&D.B.h[L.t];
+    return`${st.sent?`<p>Gönderildi. ${n} açınca tahmin edecek.</p>`:''}${L?`<p>Son çizimin <b lang="en">${esc(DRAW[L.w][0])}</b>: ${a?a[0]?`${n} bildi${a[1]>1?` (${a[1]}. denemede)`:', hem de ilk denemede!'}`:`${n} bilemedi`:'henüz cevap yok'}</p>`:`<p>Seçtiğin kelimeyi parmağınla çizersin, ${n} İngilizcesini yazar.</p>`}${D.wait>2?`<p class="soft">${n} için bekleyen ${D.wait} çizim var. Önce onları tahmin etsin.</p>`:`<h3>Hangisini çizeceksin?</h3>${opts(deal(DRAW.map((_,j)=>j).filter(j=>!D.A.d.slice(-30).some(y=>y.w===j)),3,D.A.d.length*31+role()+(st.mix||0)*977).map(j=>[j,...DRAW[j]]),'w')}<button class="ghost" data-mix>Başka kelimeler</button>`}`;
+  },
+  drawGo(){
+    const f=$('gform');if(f)f.onsubmit=e=>{e.preventDefault();const v=$('gw').value;if(plain(v)){$('gw').blur();sayIt(v)}};
+    const p=$('paper');if(!p)return;st.ink||=[];
+    const paint=()=>{p.innerHTML=drawing(st.ink.map(q=>`${q.c}:${q.l.join(' ')}`).join(';')).replace(/^<svg[^>]*>|<\/svg>$/g,'');$('gmbox').querySelector('[data-send]').disabled=!st.ink.length};st.paint=paint;paint();
+    const at=e=>{const r=p.getBoundingClientRect(),q=v=>Math.max(0,Math.min(300,Math.round(v*300)));return[q((e.clientX-r.left)/r.width),q((e.clientY-r.top)/r.height)]};let cur=null,last;
+    p.onpointerdown=e=>{e.preventDefault();if(cur)return;try{p.setPointerCapture(e.pointerId)}catch{}last=at(e);cur={c:st.c||0,l:[last.join()]};st.ink.push(cur);paint()};
+    p.onpointermove=e=>{if(!cur)return;const q=at(e);if(Math.hypot(q[0]-last[0],q[1]-last[1])<4||st.ink.reduce((n,x)=>n+x.l.length,0)>=INKMAX)return;last=q;cur.l.push(q.join());paint()};
+    p.onpointerup=p.onpointercancel=()=>{cur=null};
+  }
+};
+function sayIt(v){
+  const x=drawSt().todo[0];if(!x)return;const w=DRAW[x.w][0],k=(st.k||0)+1,ok=plain(v)===plain(w)||plain(v)===plain(w)+'s';
+  if(!ok&&k<5){st={k,t:v.trim()};gamesDraw();return}
+  funSave((f,m)=>{f.h[x.t]=[+ok,k];if(ok)pay(m,5)},300);st={r:{...x,ok}};gamesDraw();$('dgames').scrollTop=0;
+}
+function flip2(j){
+  const M=nowOf(match);if(st.lock||!M.mine||M.open.has(j))return;const o=st.o=[...(st.o||[]),j];if(o.length<2){gamesDraw();return}
+  const hit=M.B[o[0]].n===M.B[o[1]].n,key=o.join('-'),last=!hit&&M.left===1,end=hit&&M.open.size===14;st.lock=true;
+  funSave((f,m)=>{const l=f.c[M.i]=[...(f.c[M.i]||[])],k=M.t>>1;l[k]=[...(l[k]||[]),key];if(end)pay(m,matchPay(M.miss))},last||end?300:0);
+  if(end)st.end=M.i+1;gamesDraw();const mine=st;
+  setTimeout(()=>{if(st!==mine)return;st.o=[];st.lock=false;if(gv==='match'&&$('dgames').open)gamesDraw()},hit?500:1800);
+}
+$('gmbox').onclick=e=>{
+  const c=e.target.closest('button');if(!c||c.disabled)return;const D=c.dataset,has_=k=>k in D;
+  if(gv==='know'){
+    if(has_('fill')){st={me:true,n:0};}
+    else if(has_('me')){const i=knowSt().todo[0];funSave(f=>{f.k[i]=+D.me});st.n++;if(st.n>4)queue(300)}
+    else if(has_('gu')){const K=knowSt(),i=K.guess[0],v=+D.gu;funSave((f,m)=>{f.g[i]=v;if(v===K.B.k[i])pay(m,2)});st={r:i}}
+    else if(has_('ok'))st={};
+  }else if(gv==='tale'){
+    if(has_('tale'))st={i:+D.tale};else if(has_('new'))st={};
+    else if(has_('past')){const d=DID[st.v[1]];if(D.past===d.p){st.past=true;st.no=''}else st.no=D.past}
+    else if(has_('v')){st.v=[...(st.v||[]),+D.v];
+      if(st.v.length===3){const S=nowOf(tale),v=st.v,end=S.l.length===TALE-1;funSave((f,m)=>{f.s[S.i]=[...(f.s[S.i]||[]),v];if(end)pay(m,10)},300);st=end?{i:S.i,paid:true}:{}}}
+  }else if(gv==='match'){if(has_('c')){flip2(+D.c);return}if(has_('new'))st={}}
+  else{
+    if(has_('w'))st={w:+D.w,c:0,ink:[]};else if(has_('mix'))st={mix:(st.mix||0)+1};else if(has_('ok'))st={};
+    else if(has_('ink')){st.c=+D.ink;for(const x of c.parentNode.children)x.setAttribute('aria-pressed',x===c);return}
+    else if(has_('undo')){st.ink.pop();st.paint();return}
+    else if(has_('say')){sayIt(DRAW[+D.say][0]);return}
+    else if(has_('send')){const x={t:Date.now(),w:st.w,p:st.ink.map(q=>`${q.c}:${q.l.join(' ')}`).join(';')},h=F(pb()).h;
+      // Cevaplanan eski çizimlerin çizgileri atılır, kayıt büyümesin
+      funSave(f=>{f.d=[...f.d,x];f.d=f.d.map((y,k)=>h[y.t]&&k<f.d.length-4?{t:y.t,w:y.w}:y).slice(-60)},300);st={sent:true}}
+  }
+  gamesDraw();if(gv!=='tale')$('dgames').scrollTop=0;
+};
+$('glist').onclick=e=>{const c=e.target.closest('[data-g]');if(c){gv=c.dataset.g;st={};gamesDraw();$('dgames').scrollTop=0}};
+$('gback').onclick=()=>{gv='';st={};gamesDraw();$('dgames').scrollTop=0};
+let ticks=0;
+$('games').onclick=()=>{gv='';st={};ticks=0;gamesDraw();$('dgames').showModal();$('dgames').scrollTop=0;sync()};
+$('dgames').onclose=()=>{gv='';st={};bun()};
+// Pencere açıkken karşı tarafın hamlesi 10 saniyede bir yoklanır (en fazla 10 dakika)
+setInterval(()=>{if(!$('dgames').open||document.hidden||ticks++>60||st.ink||st.lock)return;sync()},10000);
+// Sunucudan yeni bilgi gelince: çizim, açık kart ya da yarım cümle varsa ekrana dokunulmaz
+const gamesFresh=()=>{if($('dgames').open&&!st.ink&&!st.lock&&!st.o?.length&&!st.v?.length&&!st.r&&st.r!==0&&!st.k&&!/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName))gamesDraw()};
+$('play').onclick=()=>{$('dgames').close();gameStart()};$('gquit').onclick=()=>{gm=null;toHub()};
 
 // Kaldığı yer. İlk sürümde tek test vardı: yarım kalan ya da biten seviye testi doğrudan açılır.
 const at=read(NAV),old=T.find(x=>x.id==='SV1'),cur=at?T.find(x=>x.id===at.id):load(old).v!=='intro'?old:null;
