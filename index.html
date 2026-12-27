@@ -1704,6 +1704,16 @@ new IntersectionObserver(e=>{if(e.at(-1).isIntersecting)duoSeen=true}).observe($
 document.addEventListener('visibilitychange',()=>{if(!KEY)return;if(document.hidden){markSeen();if(dirty)sync()}else sync()});
 addEventListener('online',()=>sync());
 addEventListener('hashchange',()=>location.reload());
+// Telefon eski sürümü 10 dakika saklıyor: ana ekrandayken sunucuda daha yeni sayfa varsa bir kez kendini yeniler.
+async function renew(){
+  try{
+    const h=(await fetch(location.pathname,{cache:'no-cache'})).headers.get('last-modified'),n=Date.parse(h);
+    if(!(n>Date.parse(document.lastModified)+1000)||sessionStorage.getItem('en-renew')===h)return;
+    if(!hub||lv||gm||document.hidden||document.querySelector('dialog[open]')||/^(TEXTAREA|INPUT)$/.test(document.activeElement?.tagName))return;
+    sessionStorage.setItem('en-renew',h);location.reload();
+  }catch{}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)renew()});
 $('name').oninput=e=>{b.name=e.target.value.trim();saveBook();hello()};
 $('bookcopy').onclick=e=>copy(e.target,bookMessage());
 $('list').onclick=e=>{
@@ -2054,7 +2064,7 @@ const wishNew=()=>pa&&!namer()?wishes().filter(w=>Math.max(w.t,w.s?.t||0)>(+read
 const wishSeen=()=>{if(!namer())write('en-wish-seen',Date.now())};
 function wishTile(n){
   const l=wishes().length;
-  if(!namer())return l?`<div class="wish"><em aria-hidden="true">🎟️</em><div><b>${esc(pa.name)} senden ${l} dilek hakkı aldı</b><button class="ghost" data-w="see">Kartları gör</button></div></div>`:'';
+  if(!namer())return`<div class="wish"><em aria-hidden="true">🎟️</em><div><b>${esc(abl(me.name))} bir dilek hakkı</b><small>${l?`${esc(pa.name)} şimdiye kadar ${l} tane aldı`:`${WISH} ⭐. Bunu sadece ${esc(pa.name)} alabilir, henüz almadı`}</small>${l?'<button class="ghost" data-w="see">Kartları gör</button>':''}</div></div>`;
   return`<div class="wish"><em aria-hidden="true">🎟️</em><div><b>${esc(abl(pa.name))} bir dilek hakkı</b><small>${l?`Şimdiye kadar ${l} tane aldın`:'Henüz hiç almadın'}, istediğin kadar alabilirsin</small>
 <button class="go" data-w="buy" ${n<WISH?'disabled':''}>${n<WISH?`${WISH-n} ⭐ daha lazım`:armed?`Emin misin? ${WISH} ⭐ gidecek`:`Satın al, ${WISH} ⭐`}</button>${l?'<button class="ghost" data-w="see">Kartlarını gör</button>':''}</div></div>`;
 }
@@ -2325,6 +2335,6 @@ $('play').onclick=gameStart;$('gquit').onclick=()=>{gm=null;toHub()};
 // Kaldığı yer. İlk sürümde tek test vardı: yarım kalan ya da biten seviye testi doğrudan açılır.
 const at=read(NAV),old=T.find(x=>x.id==='SV1'),cur=at?T.find(x=>x.id===at.id):load(old).v!=='intro'?old:null;
 if(cur){t=cur;s=load(t);hub=false}
-show(false);sync();
+show(false);sync();renew();
 }
 </script></body></html>
