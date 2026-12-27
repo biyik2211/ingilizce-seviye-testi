@@ -2513,7 +2513,7 @@ const DRAW='apple:elma,house:ev,tree:ağaç,sun:güneş,moon:ay,star:yıldız,fi
 const INKS=[['#111a3a','Siyah'],['#1f3fc4','Mavi'],['#e87a1d','Turuncu'],['#ffc933','Sarı'],['#1c7c7d','Turkuaz'],['#2f9e44','Yeşil'],['#d62839','Kırmızı'],['#7a4528','Kahve'],['#f58fb0','Pembe'],['#7b52c7','Mor'],['#6cc4f0','Açık mavi'],['#9aa1b5','Gri'],['#ffffff','Silgi']],INKROW=[0,1,10,5,3,2,6,8,9,7,11,12],PENS=[[6,'İnce'],[14,'Kalın'],[32,'Fırça']],INKMAX=1200;
 const drawing=p=>`<svg viewBox="0 0 300 300" class="paper">${String(p).split(';').filter(Boolean).map(q=>{const[c,l='']=q.split(':'),pts=l.replace(/[^\d, ]/g,'');return`<polyline points="${pts} ${pts.split(' ').pop()}" stroke="${INKS[c%100]?.[0]||INKS[0][0]}" stroke-width="${PENS[c/100|0]?.[0]||6}"/>`}).join('')}</svg>`;
 const drawSt=()=>{const A=F(mb()),B=F(pb());return{A,B,todo:B.d.filter(x=>x.p&&DRAW[x.w]&&!A.h[x.t]).sort((a,b)=>a.t-b.t),wait:A.d.filter(x=>!B.h[x.t]).length,last:A.d.at(-1)}};
-const plain=s=>s.toLocaleLowerCase('en').replace(/[^a-z ]/g,'').replace(/^(a|an|the) /,'').replace(/ +/g,' ').trim();
+const plain=s=>s.toLocaleLowerCase('en').replace(/ı/g,'i').replace(/[^a-z ]/g,'').replace(/^(a|an|the) /,'').replace(/ +/g,' ').trim();
 // Sıra bende olan oyunlar (rozet için). Hiç başlamamış oyun sayılmaz.
 function due(){
   if(!pa)return[];const s=nowOf(tale),c=nowOf(match);
@@ -2575,7 +2575,7 @@ ${last.length&&!M.done?`<h3>Onun açtığı kartlar</h3>${last.map(l=>`<p class=
     if(st.r){const w=DRAW[st.r.w];return`<h3>${st.r.ok?'✓ Bildin! +5 ⭐':'Cevap buydu:'}</h3>${drawing(st.r.p)}<p class="big"><b lang="en">${esc(w[0])}</b></p><p class="soft">${esc(w[1])}</p>${goBtn('Devam','ok')}`}
     if(st.w!==undefined){const w=DRAW[st.w];return`<p><b lang="en">${esc(w[0])}</b> (${esc(w[1])}) çiz. Harf yazmak yok :)</p><svg viewBox="0 0 300 300" class="paper" id="paper" role="img" aria-label="Çizim alanı"></svg><div class="inks" role="group" aria-label="Renk">${INKROW.map(j=>`<button data-ink="${j}" aria-pressed="${j===(st.c||0)}"><i style="background:${INKS[j][0]}"></i>${INKS[j][1]}</button>`).join('')}</div><div class="pens" role="group" aria-label="Kalınlık">${PENS.map((p,j)=>`<button data-pen="${j}" aria-pressed="${j===(st.pw||0)}"><i style="width:${8+j*6}px;height:${8+j*6}px"></i>${p[1]}</button>`).join('')}<button data-undo>↶ Geri al</button></div><button class="go" data-send disabled>Gönder</button>`}
     if(D.todo.length){const x=D.todo[0],w=DRAW[x.w],k=st.k||0;
-      return`<p class="soft">${n} çizdi. İngilizcesi ne?</p>${drawing(x.p)}<p class="big gap" aria-label="${w[0].length} harf">${[...w[0]].map((c,j)=>c===' '?'&nbsp;':k>1&&!j?c:'_').join(' ')}</p>${k>3?opts(deal(DRAW.map((_,j)=>j).filter(j=>j!==x.w),3,x.t%1e6).concat(x.w).sort((a,b)=>a-b).map(j=>[j,DRAW[j][0]]),'say'):`<form id="gform"><input id="gw" lang="en" aria-label="Cevabın" maxlength="30" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done"><button class="go">Tahmin et</button></form>`}<p class="soft" role="status">${k?`${esc(st.t)} değil. ${k<2?'Bir daha dene, sonra ilk harfi vereceğim.':k<4?'İlk harfi verdim.':'Seçeneklerden birini seç.'}`:''}</p>`}
+      return`<p class="soft">${n} çizdi. İngilizcesi ne?</p>${drawing(x.p)}<p class="big gap" aria-label="${w[0].length} harf">${[...w[0]].map((c,j)=>c===' '?'&nbsp;':k>1&&!j?c:'_').join(' ')}</p>${k>3?opts(deal(DRAW.map((_,j)=>j).filter(j=>j!==x.w),3,x.t%1e6).concat(x.w).sort((a,b)=>a-b).map(j=>[j,DRAW[j][0]]),'say'):`<form id="gform"><input id="gw" lang="en" aria-label="Cevabın" maxlength="30" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done"><button class="go">Tahmin et</button></form>`}<p class="soft" role="status">${k||st.tr?`${st.tr?`Doğru, ama Türkçesini yazdın. İngilizcesi lazım.`:`${esc(st.t)} değil.`} ${!k?'':k<2?'Bir daha dene, sonra ilk harfi vereceğim.':k<4?'İlk harfi verdim.':'Seçeneklerden birini seç.'}`:''}</p>`}
     const L=D.last,a=L&&D.B.h[L.t];
     return`${st.sent?`<p>Gönderildi. ${n} açınca tahmin edecek.</p>`:''}${L?`<p>Son çizimin <b lang="en">${esc(DRAW[L.w][0])}</b>: ${a?a[0]?`${n} bildi${a[1]>1?` (${a[1]}. denemede)`:', hem de ilk denemede!'}`:`${n} bilemedi`:'henüz cevap yok'}</p>`:`<p>Seçtiğin kelimeyi parmağınla çizersin, ${n} İngilizcesini yazar.</p>`}${D.wait>2?`<p class="soft">${n} için bekleyen ${D.wait} çizim var. Önce onları tahmin etsin.</p>`:`<h3>Hangisini çizeceksin?</h3>${opts(deal(DRAW.map((_,j)=>j).filter(j=>!D.A.d.slice(-30).some(y=>y.w===j)),3,D.A.d.length*31+role()+(st.mix||0)*977).map(j=>[j,...DRAW[j]]),'w')}<button class="ghost" data-mix>Başka kelimeler</button>`}`;
   },
@@ -2591,6 +2591,7 @@ ${last.length&&!M.done?`<h3>Onun açtığı kartlar</h3>${last.map(l=>`<p class=
 };
 function sayIt(v){
   const x=drawSt().todo[0];if(!x)return;const w=DRAW[x.w][0],k=(st.k||0)+1,ok=plain(v)===plain(w)||plain(v)===plain(w)+'s';
+  const tr=!ok&&v.trim().toLocaleLowerCase('tr')===DRAW[x.w][1];if(tr){st={k:st.k||0,t:v.trim(),tr};gamesDraw();return}
   if(!ok&&k<5){st={k,t:v.trim()};gamesDraw();return}
   funSave((f,m)=>{f.h[x.t]=[+ok,k];if(ok)pay(m,5)},300);st={r:{...x,ok}};gamesDraw();$('dgames').scrollTop=0;
 }
@@ -2602,7 +2603,7 @@ function flip2(j){
   setTimeout(()=>{if(st!==mine)return;st.o=[];st.lock=false;if(gv==='match'&&$('dgames').open)gamesDraw()},hit?500:1800);
 }
 $('gmbox').onclick=e=>{
-  const c=e.target.closest('button');if(!c||c.disabled)return;const D=c.dataset,has_=k=>k in D;
+  const c=e.target.closest('button');if(!c||c.disabled||c.form)return;const D=c.dataset,has_=k=>k in D;
   if(gv==='know'){
     if(has_('fill')){st={me:true,n:0};}
     else if(has_('me')){const i=knowSt().todo[0];funSave(f=>{f.k[i]=+D.me});st.n++;if(st.n>4)queue(300)}
@@ -2633,7 +2634,7 @@ $('dgames').onclose=()=>{gv='';st={};bun()};
 // Pencere açıkken karşı tarafın hamlesi 10 saniyede bir yoklanır (en fazla 10 dakika)
 setInterval(()=>{if(!$('dgames').open||document.hidden||ticks++>60||st.ink||st.lock)return;sync()},10000);
 // Sunucudan yeni bilgi gelince: çizim, açık kart ya da yarım cümle varsa ekrana dokunulmaz
-const gamesFresh=()=>{if($('dgames').open&&!st.ink&&!st.lock&&!st.o?.length&&!st.v?.length&&!st.r&&st.r!==0&&!st.k&&!/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName))gamesDraw()};
+const gamesFresh=()=>{if($('dgames').open&&!st.ink&&!st.lock&&!st.o?.length&&!st.v?.length&&!st.r&&st.r!==0&&!st.k&&!st.tr&&!/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName))gamesDraw()};
 $('play').onclick=()=>{$('dgames').close();gameStart()};$('gquit').onclick=()=>{gm=null;toHub()};
 
 // Kaldığı yer. İlk sürümde tek test vardı: yarım kalan ya da biten seviye testi doğrudan açılır.
