@@ -8,6 +8,7 @@ action||eylem, hareket
 active||aktif, hareketli
 actually||aslında
 add||eklemek
+added|add|ekledi
 adds|add|ekler
 adjective||sıfat
 admitted|admit|kabul etti, itiraf etti
@@ -27,6 +28,7 @@ airline||havayolu şirketi
 airport||havalimanı
 aisle||koridor, koridor tarafı
 all||hepsi, bütün
+allergic||alerjisi olan
 allowed|allow|izin verildi, izinli
 almost||neredeyse
 alone||yalnız, tek başına
@@ -36,6 +38,7 @@ also||ayrıca, de, da
 although||olmasına rağmen
 always||her zaman
 am|be|-im (olmak)
+ambulance||ambulans
 an||bir
 and||ve
 angry||kızgın
@@ -71,6 +74,7 @@ at||-de, -da
 ate|eat|yedi
 attention||dikkat
 aunt||teyze, hala
+awake||uyanık, bilinci açık
 away||uzakta, uzağa
 baby||bebek
 back||geri, sırt
@@ -123,6 +127,8 @@ bit||biraz, küçük parça
 black||siyah
 blamed|blame|suçladı
 blanket||battaniye
+bleed||kanamak
+bleeding|bleed|kanıyor
 blue||mavi
 body||vücut
 book||kitap, ayırtmak
@@ -134,15 +140,20 @@ born|bear|doğmuş
 borrow||ödünç almak
 boss||patron
 both||ikisi de
+bother||rahatsız etmek
+bothering|bother|rahatsız ediyor
 bought|buy|satın aldı
 box||kutu
 boy||erkek çocuk
+boyfriend||erkek arkadaş, sevgili
 boys|boy|erkek çocuklar
 brave||cesur
 bread||ekmek
 break||mola, kırmak
 breakfast||kahvaltı
 breaks|break|molalar, kırar
+breathe||nefes almak
+breathing|breathe|nefes alıyor
 bridge||köprü
 bring||getirmek
 broke|break|kırdı, bozdu
@@ -176,6 +187,7 @@ can||-ebilmek, teneke kutu
 can't||-emez, yapamaz
 cancelled|cancel|iptal edildi, iptal etti
 cans|can|teneke kutular
+canva||Canva (tasarım programı)
 cappuccino||cappuccino (sütlü kahve)
 car||araba
 card||kart
@@ -188,10 +200,12 @@ carrots|carrot|havuçlar
 carry||taşımak
 cars|car|arabalar
 case||durum, kılıf
+cashier||kasiyer
 cat||kedi
 catch||yakalamak, yetişmek
 cats|cat|kediler
 ceiling||tavan
+cent||yüzdenin parçası (per cent: yüzde)
 certain||emin, belirli
 certainly||kesinlikle, tabii
 chair||sandalye
@@ -209,6 +223,7 @@ checked|check|kontrol etti
 cheer||tezahürat etmek, neşe
 cheese||peynir
 cheesecake||peynirli pasta
+chest||göğüs
 chicken||tavuk
 child||çocuk
 children|child|çocuklar
@@ -220,6 +235,7 @@ city||şehir
 claps|clap|alkışlar
 class||sınıf, ders
 clean||temiz, temizlemek
+clearly||açıkça, net
 clinic||klinik
 close||kapatmak, yakın
 closed|close|kapalı, kapattı
@@ -250,9 +266,11 @@ completes|complete|tamamlar
 computer||bilgisayar
 concert||konser
 conditioning||klima (air conditioning)
+confident||kendinden emin, rahat
 confused||kafası karışmış
 container||kap, konteyner
 control||kontrol, yönetmek
+conversation||konuşma, sohbet
 cook||yemek pişirmek, aşçı
 cookie||kurabiye
 cookies|cookie|kurabiyeler
@@ -264,6 +282,7 @@ correctly||doğru şekilde
 corridor||koridor
 cost||fiyat, mal olmak
 costs|cost|mal olur, masraflar
+cough||öksürük; öksürmek
 could|can|-ebilirdi, -ebilir miydi
 couldn't||-emedi, yapamadı
 countries|country|ülkeler
@@ -287,6 +306,7 @@ cut||kesmek
 cuts|cut|keser, kesikler
 cutting|cut|kesmek (-ing), kesiyor
 dad||baba
+daily||günlük
 dance||dans etmek, dans
 dancing|dance|dans etmek (-ing)
 dark||karanlık, koyu
@@ -299,6 +319,8 @@ decided|decide|karar verdi
 degrees|degree|dereceler, derece
 delayed|delay|gecikti, rötarlı
 delicious||lezzetli
+deliveries|delivery|teslimatlar
+delivery||teslimat
 denied|deny|inkâr etti, reddetti
 dentist||diş hekimi
 depends|depend|bağlıdır, değişir
@@ -319,6 +341,7 @@ dirty||kirli
 disappear||kaybolmak
 discouraged|discourage|cesareti kırılmış
 dishes|dish|bulaşıklar, yemekler
+dizzy||başı dönen
 do||yapmak, geniş zaman yardımcısı
 doctor||doktor
 doctors|doctor|doktorlar
@@ -347,6 +370,7 @@ ear||kulak
 earlier|early|daha erken, daha önce
 early||erken
 earrings||küpe
+easier|easy|daha kolay
 easy||kolay
 eat||(yemek) yemek
 eaten|eat|yenmiş, yemiş
@@ -361,6 +385,7 @@ elephant||fil
 eleven||on bir
 email||e-posta
 emails|email|e-postalar
+emergency||acil durum
 empty||boş
 end||son, bitmek
 ended|end|bitti, sona erdi
@@ -386,6 +411,7 @@ everywhere||her yer
 exactly||tam olarak, aynen
 exam||sınav
 example||örnek
+excel||Excel (tablo programı)
 except||hariç, dışında
 exchange||değiştirmek
 excuse||bahane, affetmek
@@ -394,6 +420,8 @@ expect||beklemek, ummak
 expecting|expect|beklemek (-ing), bekliyor
 expensive||pahalı
 experience||deneyim
+explain||açıklamak
+explained|explain|açıkladı
 explanation||açıklama
 expressions|expression|ifadeler
 extra||ekstra, fazladan
@@ -421,7 +449,9 @@ feels|feel|hisseder
 feet|foot|ayaklar
 fell|fall|düştü
 ferry||feribot, vapur
+fever||ateş (hastalık)
 few||az, birkaç
+fewer||daha az (sayılanlar için)
 fifteen||on beş
 fifty||elli
 fight||kavga etmek; kavga
@@ -435,6 +465,7 @@ fine||iyi, para cezası
 finger||parmak
 finished|finish|bitirdi, bitti
 finishes|finish|biter, bitirir
+fire||yangın, ateş; itfaiye
 first||ilk, önce
 fish||balık
 five||beş
@@ -449,6 +480,7 @@ fly||uçmak, sinek
 flying|fly|uçmak (-ing), uçuyor
 follow||takip etmek
 followed|follow|takip etti
+following|follow|takip ediyor
 food||yemek, yiyecek
 foot||ayak
 football||futbol
@@ -504,6 +536,7 @@ going|go|gitmek (-ing), gidecek
 gold||altın
 gone|go|gitmiş
 good||iyi, güzel
+goodbye||hoşça kal
 got|get|aldı, oldu
 gran||nine, babaanne
 grandfather||dede, büyükbaba
@@ -523,6 +556,7 @@ half||yarım, yarı
 halves|half|yarımlar, yarılar
 hand||el, uzatıp vermek
 hands|hand|eller
+happen||olmak, meydana gelmek
 happened|happen|oldu, yaşandı
 happens|happen|olur, meydana gelir
 happier|happy|daha mutlu
@@ -540,6 +574,7 @@ he||o (erkek)
 he'll||o -ecek (he will)
 he's||o (he is, he has)
 head||kafa
+headache||baş ağrısı
 headphones||kulaklık
 heads|head|başlar, kafalar
 health||sağlık
@@ -566,6 +601,7 @@ hill||tepe
 him|he|onu, ona (erkek)
 his||onun (erkek)
 history||tarih, geçmiş
+hit||vurmak, çarpmak
 holiday||tatil
 home||ev, eve
 homemade||ev yapımı
@@ -588,6 +624,7 @@ however||ancak, bununla birlikte
 hungry||aç
 hurry||acele etmek, acele
 hurt||incitmek, acıtmak
+hurts|hurt|acıyor, ağrıyor
 husband||koca, eş
 i|I|ben
 i'd||I would, I had kısaltması
@@ -595,6 +632,7 @@ i'll||ben -eceğim (I will)
 i'm||ben (I am)
 i've||I have kısaltması
 ice||buz
+id||kimlik
 idea||fikir
 idiom||deyim
 idioms|idiom|deyimler
@@ -605,9 +643,13 @@ improve||geliştirmek, gelişmek
 in||içinde, -de/-da
 included||dahil
 inside||içeride, içinde
+instagram||Instagram
 instead||onun yerine
+insurance||sigorta
 interested||ilgili, meraklı
 interesting||ilginç
+interview||görüşme, mülakat
+into||içine
 introduce||tanıtmak
 invited|invite|davet etti, davetli
 inviting|invite|davet etmek (-ing)
@@ -667,6 +709,7 @@ laughs|laugh|güler
 law||yasa, hukuk
 lawyer||avukat
 lazy||tembel
+leader||lider
 learn||öğrenmek
 learned|learn|öğrendi, öğrenilmiş
 learning|learn|öğreniyor
@@ -690,6 +733,7 @@ lights|light|ışıklar
 like||sevmek, gibi
 likes|like|sever, beğenir
 lion||aslan
+list||liste
 listen||dinlemek
 listened|listen|dinledi
 little||küçük, az
@@ -714,6 +758,7 @@ love||sevmek, aşk
 loved|love|sevdi, sevilen
 lovely||çok güzel, hoş
 loves|love|çok sever
+lucky||şanslı
 luggage||bagaj, valizler
 lunch||öğle yemeği
 machine||makine
@@ -737,6 +782,8 @@ maths||matematik
 may||-ebilir, mayıs
 maybe||belki
 me|I|beni, bana
+meal||öğün, yemek
+meals|meal|öğünler
 mean||demek istemek, cimri
 meaning||anlam
 meanings|meaning|anlamlar
@@ -766,6 +813,7 @@ miss||özlemek, kaçırmak
 missed|miss|kaçırdı, özledi
 missing|miss|kayıp, eksik
 mistake||hata, yanlış
+mistakes|mistake|hatalar
 model||model, manken
 moment||an
 monday|Monday|pazartesi
@@ -854,6 +902,8 @@ open||açmak, açık
 opened|open|açtı, açıldı
 opening||açılış, açmak (-ing)
 opens|open|açar, açılır
+operation||işlem, operasyon
+operations|operation|işlemler, operasyonlar
 opposite||karşısında, zıt
 opposites|opposite|zıtlar, zıt anlamlılar
 or||veya, ya da
@@ -872,6 +922,7 @@ owl||baykuş
 owner||sahip, mal sahibi
 oxford||Oxford (şehir)
 paid|pay|ödedi, ödenmiş
+pain||ağrı, acı
 paint||boyamak, boya
 painting||tablo, boyama
 pair||çift (iki parça)
@@ -898,8 +949,10 @@ pay||ödemek, maaş
 pays|pay|öder
 pen||tükenmez kalem
 penguins|penguin|penguenler
+penicillin||penisilin (antibiyotik)
 people|person|insanlar
 peppers|pepper|biberler
+per||her, başına
 perfect||mükemmel
 person||kişi, insan
 pet||evcil hayvan
@@ -940,15 +993,20 @@ polite||kibar
 pool||havuz
 poor||fakir, zavallı
 popcorn||patlamış mısır
+position||pozisyon, görev
 post||posta, paylaşım
 postman||postacı
+posts|post|paylaşımlar
 pound||sterlin, libre
 pounds|pound|sterlin, libre (çoğul)
 practice||alıştırma, pratik
 practise||alıştırma yapmak
 praised|praise|övdü, övüldü
+pregnant||hamile
+prepare||hazırlamak
 prepared|prepare|hazırladı, hazırlıklı
 preposition||edat
+prescription||reçete
 present||hediye, şimdiki
 price||fiyat
 printer||yazıcı
@@ -956,6 +1014,11 @@ prize||ödül
 probably||muhtemelen
 problem||sorun, problem
 problems|problem|sorunlar
+product||ürün
+products|product|ürünler
+program||program
+programs|program|programlar
+project||proje
 promise||söz vermek, söz
 pronoun||zamir
 pulling|pull|çekmek (-ing)
@@ -977,6 +1040,7 @@ rains|rain|yağmur yağar
 rainy||yağmurlu
 ran|run|koştu
 rather||oldukça, tercihen
+ray||X-ray: röntgen
 reach||ulaşmak, uzanmak
 react||tepki vermek
 read||okumak, okudu
@@ -999,6 +1063,7 @@ remote||uzak, uzaktan kumanda
 repaired|repair|tamir etti, tamir edilmiş
 repeat||tekrarlamak, tekrar etmek
 report||rapor, bildirmek
+reports|report|raporlar
 reputation||itibar, ün
 reservation||rezervasyon
 responsible||sorumlu
@@ -1021,26 +1086,31 @@ romantic||romantik
 room||oda
 rooms|room|odalar
 rose||gül, yükseldi
+rude||kaba
 rule||kural
 run||koşmak
 running|run|koşmak (-ing), koşu
 runs|run|koşar
 rushed|rush|acele etti, koşturdu
 sad||üzgün
+safe||güvende, güvenli
 said|say|dedi, söyledi
 salad||salata
 sale||satış, indirim
+sales|sale|satışlar
 salsa||salsa (sos veya dans)
 salt||tuz
 same||aynı
 sandwich||sandviç
 sandwiches|sandwich|sandviçler
+sap||SAP (şirket programı)
 sat|sit|oturdu
 saturday|Saturday|cumartesi
 saturdays|Saturday|cumartesileri
 saw|see|gördü
 say||söylemek, demek
 says|say|der, söyler
+scared||korkmuş
 school||okul
 scream||çığlık atmak, çığlık
 sea||deniz
@@ -1052,6 +1122,8 @@ second||ikinci, saniye
 secret||sır, gizli
 secretly||gizlice
 see||görmek
+seem||görünmek
+seems|seem|görünüyor, gibi
 seen|see|görülmüş (see 3. hali)
 sell||satmak
 sells|sell|satar
@@ -1059,10 +1131,12 @@ send||göndermek
 sentence||cümle
 sentences|sentence|cümleler
 series||dizi
+serious||ciddi
 served|serve|servis etti, hizmet etti
 service||hizmet, servis
 seven||yedi
 shall||-elim mi? (öneri), -ecek
+share||paylaşmak
 she||o (kadın)
 she'll||o -ecek (she will)
 she's||o (she is, she has)
@@ -1084,10 +1158,12 @@ show||göstermek, gösteri
 showed|show|gösterdi
 shower||duş, sağanak
 shy||utangaç
+sick||hasta; midesi bulanan
 side||taraf, yan
 sign||tabela, işaret, imzalamak
 silence||sessizlik
 silver||gümüş, gümüş rengi
+similar||benzer
 simple||basit
 since||-den beri, çünkü
 sing||şarkı söylemek
@@ -1125,6 +1201,8 @@ so||bu yüzden, çok
 socks|sock|çoraplar
 sofa||kanepe, koltuk
 sold|sell|sattı, satıldı
+solve||çözmek
+solved|solve|çözdü
 some||biraz, bazı
 somebody||biri, birisi
 someone||biri, birisi
@@ -1134,6 +1212,7 @@ somewhere||bir yerde, bir yer
 son||oğul
 song||şarkı
 soon||yakında, birazdan
+sore||ağrıyan
 sorry||üzgün, özür dilerim
 sound||ses, kulağa gelmek
 sounds|sound|kulağa ... geliyor
@@ -1164,7 +1243,9 @@ stay||kalmak
 stayed|stay|kaldı
 stays|stay|kalır
 still||hâlâ, hareketsiz
+stock||stok
 stolen|steal|çalınmış
+stomach||karın, mide
 stood|stand|ayakta durdu
 stop||durmak, durak
 stopped|stop|durdu, durdurdu
@@ -1172,6 +1253,8 @@ storm||fırtına
 story||hikâye
 straight||düz, dümdüz
 strange||garip, tuhaf
+stranger||tanımadığın kişi
+strangers|stranger|tanımadığın kişiler
 street||sokak, cadde
 strong||güçlü
 stuck|stick|sıkışmış, takılıp kalmış
@@ -1194,6 +1277,8 @@ sunglasses||güneş gözlüğü
 sunny||güneşli
 superlative||en üstünlük derecesi
 supermarket||süpermarket, market
+supplier||tedarikçi
+suppliers|supplier|tedarikçiler
 supposed|suppose|beklenen, -mesi gereken
 sure||emin, tabii
 sushi||suşi
@@ -1225,7 +1310,9 @@ telling|tell|söylemek, anlatmak (-ing)
 ten||on (10)
 tennis||tenis
 terrible||berbat, korkunç
+test||test, tahlil
 text||metin, mesaj atmak
+texts|text|metinler
 than||-den (karşılaştırmada)
 thank||teşekkür etmek
 thanks||teşekkürler
@@ -1255,11 +1342,13 @@ this||bu
 those|that|şunlar, onlar
 thought|think|düşündü, düşünce
 three||üç
+throat||boğaz
 through||içinden, boyunca
 throw||atmak, fırlatmak
 ticket||bilet
 tickets|ticket|biletler
 tiger||kaplan
+tiktok||TikTok
 time||zaman, saat
 times|time|kez, kere, zamanlar
 tired||yorgun
@@ -1283,6 +1372,7 @@ town||kasaba, şehir
 toys|toy|oyuncaklar
 traffic||trafik
 train||tren, eğitmek
+training||eğitim
 trains|train|trenler
 travel||seyahat etmek, yolculuk
 tray||tepsi
@@ -1359,6 +1449,7 @@ watching|watch|izlemek (-ing)
 water||su, sulamak
 way||yol, yöntem
 we||biz
+we'd||we would kısaltması
 we'll||biz -eceğiz (we will)
 we're||biz (we are)
 we've||we have kısaltması
@@ -1367,6 +1458,7 @@ wear||giymek, takmak
 wearing|wear|giymek, takmak (-ing)
 wears|wear|giyer, takar
 weather||hava durumu
+website||internet sitesi
 wedding||düğün
 wednesday|Wednesday|çarşamba
 week||hafta
@@ -1426,6 +1518,8 @@ writer||yazar
 writes|write|yazar, yazı yazar
 written|write|yazılmış, yazılı
 wrong||yanlış
+wrote|write|yazdı
+x||X-ray: röntgen
 year||yıl, yaş
 years|year|yıllar
 yellow||sarı
