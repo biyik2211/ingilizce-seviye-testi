@@ -1,0 +1,1359 @@
+a||bir
+about||hakkında, yaklaşık
+accident||kaza
+accounting||muhasebe
+ache||ağrı, ağrımak
+action||eylem, hareket
+active||aktif, hareketli
+actually||aslında
+add||eklemek
+adds|add|ekler
+adjective||sıfat
+admitted|admit|kabul etti, itiraf etti
+adult||yetişkin
+adults|adult|yetişkinler
+advice||tavsiye, öğüt
+afford||parası yetmek
+afraid||korkmuş, korkan
+after||sonra
+afternoon||öğleden sonra
+again||tekrar, yine
+ago||önce
+agreed|agree|kabul etti, katıldı
+airline||havayolu şirketi
+airport||havalimanı
+aisle||koridor, koridor tarafı
+all||hepsi, bütün
+allowed|allow|izin verildi, izinli
+almost||neredeyse
+alone||yalnız, tek başına
+along||boyunca
+already||zaten, çoktan
+also||ayrıca, de, da
+although||olmasına rağmen
+always||her zaman
+am|be|-im (olmak)
+an||bir
+and||ve
+angry||kızgın
+animal||hayvan
+animals|animal|hayvanlar
+another||başka bir, bir tane daha
+answer||cevap, cevaplamak
+answers|answer|cevaplar, cevap verir
+any||hiç, herhangi bir
+anyone||kimse, herhangi biri
+anything||bir şey, hiçbir şey
+apologise||özür dilemek
+apple||elma
+apples|apple|elmalar
+april||nisan
+are|be|-sin, -iz, -ler (olmak)
+aren't||değil (çoğul)
+argue||tartışmak
+arm||kol
+around||etrafında, civarında
+arrive||varmak
+arrived|arrive|vardı, geldi
+as||olarak, -dığı gibi
+ask||sormak, rica etmek
+asked|ask|sordu, rica etti
+asking|ask|sormak (-ing), soruyor
+asks|ask|sorar, rica eder
+asleep||uykuda
+assistant||asistan, yardımcı
+at||-de, -da
+ate|eat|yedi
+attention||dikkat
+aunt||teyze, hala
+away||uzakta, uzağa
+baby||bebek
+back||geri, sırt
+bad||kötü
+bag||çanta, poşet
+baked|bake|fırında pişirdi, fırınlanmış
+baker||fırıncı
+bakery||fırın, pastane
+ball||top
+banana||muz
+bananas|banana|muzlar
+bank||banka
+barked|bark|havladı
+basket||sepet
+bath||banyo, küvet
+baths|bath|banyolar
+battery||pil, batarya
+be||olmak
+beach||plaj, sahil
+bear||ayı
+beautiful||güzel
+became|become|oldu, haline geldi
+because||çünkü
+bed||yatak
+bedroom||yatak odası
+bee||arı
+been|be|olmuş, bulunmuş
+bees|bee|arılar
+before||önce
+began|begin|başladı
+behind||arkasında
+being|be|olmak (-ing), olarak
+believe||inanmak
+believed|believe|inandı
+bell||zil, çan
+belt||kemer
+best|good|en iyi
+better|good|daha iyi
+between||arasında
+big||büyük
+bigger|big|daha büyük
+biggest|big|en büyük
+bike||bisiklet
+bird||kuş
+birds|bird|kuşlar
+birthday||doğum günü
+biscuit||bisküvi
+biscuits|biscuit|bisküviler
+bit||biraz, küçük parça
+black||siyah
+blamed|blame|suçladı
+blanket||battaniye
+blue||mavi
+body||vücut
+book||kitap, ayırtmak
+booked|book|ayırttı, rezerve etti
+books|book|kitaplar
+boring||sıkıcı
+born|bear|doğmuş
+borrow||ödünç almak
+boss||patron
+bought|buy|satın aldı
+box||kutu
+boy||erkek çocuk
+boys|boy|erkek çocuklar
+brave||cesur
+bread||ekmek
+break||mola, kırmak
+breakfast||kahvaltı
+breaks|break|molalar, kırar
+bridge||köprü
+bring||getirmek
+broke|break|kırdı, bozdu
+broken|break|kırık, bozuk
+brother||erkek kardeş
+brothers|brother|erkek kardeşler
+brown||kahverengi
+brushing|brush|fırçalamak (-ing)
+budget||bütçe
+buildings|building|binalar
+bus||otobüs
+busy||meşgul, yoğun
+but||ama
+butter||tereyağı
+butterfly||kelebek
+buy||satın almak
+buying|buy|satın almak (-ing)
+by||ile, yanında
+café||kafe
+cage||kafes
+cake||pasta, kek
+cakes|cake|pastalar, kekler
+call||aramak, çağırmak
+called|call|aradı, adında
+calls|call|arar, aramalar
+came|come|geldi
+camera||kamera, fotoğraf makinesi
+camp||kamp, kamp yapmak
+can||-ebilmek, teneke kutu
+can't||-emez, yapamaz
+cancelled|cancel|iptal edildi, iptal etti
+cans|can|teneke kutular
+car||araba
+card||kart
+cards|card|kartlar
+careful||dikkatli
+carefully||dikkatlice
+carried|carry|taşıdı
+carrot||havuç
+carrots|carrot|havuçlar
+carry||taşımak
+cars|car|arabalar
+case||durum, kılıf
+cat||kedi
+catch||yakalamak, yetişmek
+cats|cat|kediler
+ceiling||tavan
+certain||emin, belirli
+certainly||kesinlikle, tabii
+chair||sandalye
+chairs|chair|sandalyeler
+change||değiştirmek, para üstü
+changed|change|değişti, değiştirdi
+changes|change|değişiklikler, değiştirir
+channel||kanal
+character||karakter
+cheap||ucuz
+check||kontrol etmek
+checked|check|kontrol etti
+cheer||tezahürat etmek, neşe
+cheese||peynir
+chicken||tavuk
+child||çocuk
+children|child|çocuklar
+chocolate||çikolata
+choose||seçmek
+cinema||sinema
+city||şehir
+claps|clap|alkışlar
+class||sınıf, ders
+clean||temiz, temizlemek
+clinic||klinik
+close||kapatmak, yakın
+closed|close|kapalı, kapattı
+closes|close|kapanır, kapatır
+closest|close|en yakın
+cloud||bulut
+clouds|cloud|bulutlar
+club||kulüp
+coach||antrenör, şehirlerarası otobüs
+coat||palto, mont
+coffee||kahve
+coins|coin|madeni paralar
+cold||soğuk, nezle
+collar||yaka, tasma
+colleague||iş arkadaşı
+colleagues|colleague|iş arkadaşları
+colour||renk
+come||gelmek
+comedies|comedy|komediler
+comes|come|gelir
+comfortable||rahat
+coming|come|gelmek (-ing), geliyor
+company||şirket
+comparative||karşılaştırma derecesi
+complain||şikâyet etmek
+complaining|complain|şikâyet etmek (-ing)
+completes|complete|tamamlar
+computer||bilgisayar
+concert||konser
+container||kap, konteyner
+control||kontrol, yönetmek
+cook||yemek pişirmek, aşçı
+cookies|cookie|kurabiyeler
+cooking|cook|yemek pişirmek (-ing)
+cooks|cook|yemek pişirir, aşçılar
+correct||doğru, düzeltmek
+correctly||doğru şekilde
+corridor||koridor
+cost||fiyat, mal olmak
+costs|cost|mal olur, masraflar
+could|can|-ebilirdi, -ebilir miydi
+couldn't||-emedi, yapamadı
+countries|country|ülkeler
+country||ülke, kırsal
+course||kurs, ders
+court||mahkeme, kort
+cow||inek
+cream||krema, krem
+crisis||kriz
+criticism||eleştiri
+crowded||kalabalık
+crunch||kıtır ses, kıtır kıtır yemek
+cry||ağlamak
+crying|cry|ağlamak (-ing), ağlıyor
+cup||fincan, bardak
+curious||meraklı
+customer||müşteri
+cut||kesmek
+cuts|cut|keser, kesikler
+cutting|cut|kesmek (-ing), kesiyor
+dad||baba
+dance||dans etmek, dans
+dancing|dance|dans etmek (-ing)
+dark||karanlık, koyu
+day||gün
+days|day|günler
+dead||ölü
+dear||sevgili, değerli
+decided|decide|karar verdi
+degrees|degree|dereceler, derece
+delayed|delay|gecikti, rötarlı
+delicious||lezzetli
+denied|deny|inkâr etti, reddetti
+dentist||diş hekimi
+depends|depend|bağlıdır, değişir
+describe||tarif etmek, anlatmak
+desired|desire|istenen, arzu edilen
+despite||-e rağmen
+dessert||tatlı
+dictionary||sözlük
+did|do|yaptı, geçmiş zaman yardımcısı
+didn't||-medi (geçmiş olumsuz)
+diet||diyet, beslenme
+different||farklı
+difficult||zor
+dinner||akşam yemeği
+directions|direction|yol tarifi, yönler
+dirty||kirli
+disappear||kaybolmak
+discouraged|discourage|cesareti kırılmış
+dishes|dish|bulaşıklar, yemekler
+do||yapmak, geniş zaman yardımcısı
+doctor||doktor
+doctors|doctor|doktorlar
+does|do|geniş zaman yardımcı fiili
+doesn't||-mez (he, she, it)
+dog||köpek
+doing|do|yapmak (-ing), yapıyor
+don't||-mez (olumsuz)
+door||kapı
+down||aşağı
+drank|drink|içti
+drawing|draw|çizim, çizmek (-ing)
+dream||rüya, hayal
+dress||elbise, giyinmek
+drink||içmek, içecek
+drinking|drink|içmek (-ing), içiyor
+drinks|drink|içer, içecekler
+drive||araba sürmek
+driver||şoför
+drivers|driver|sürücüler, şoförler
+driving|drive|araba sürmek (-ing)
+drop||düşürmek, damla
+duck||ördek
+ear||kulak
+earlier|early|daha erken, daha önce
+early||erken
+earrings||küpe
+easy||kolay
+eat||(yemek) yemek
+eaten|eat|yenmiş, yemiş
+eating|eat|yemek (-ing), yiyor
+eats|eat|(yemek) yer
+edge||kenar
+egg||yumurta
+eggs|egg|yumurtalar
+eight||sekiz
+eighty||seksen
+elephant||fil
+eleven||on bir
+email||e-posta
+emails|email|e-postalar
+empty||boş
+end||son, bitmek
+ended|end|bitti, sona erdi
+ends|end|biter, uçlar
+engineer||mühendis
+english||İngilizce, İngiliz
+enjoy||keyif almak
+enjoyed|enjoy|keyif aldı
+enough||yeterli
+enter||girmek
+euros|euro|avrolar
+even||bile, hatta
+evening||akşam
+ever||hiç, herhangi bir zamanda
+every||her
+everybody||herkes
+everyday||günlük, sıradan
+everyone||herkes
+everything||her şey
+everywhere||her yer
+exactly||tam olarak, aynen
+exam||sınav
+except||hariç, dışında
+excuse||bahane, affetmek
+exercise||egzersiz, alıştırma
+expect||beklemek, ummak
+expecting|expect|beklemek (-ing), bekliyor
+expensive||pahalı
+explanation||açıklama
+expressions|expression|ifadeler
+extra||ekstra, fazladan
+eye||göz
+eyes|eye|gözler
+face||yüz
+fact||gerçek, bilgi
+fail||başarısız olmak, kalmak
+fall||düşmek
+family||aile
+famous||ünlü
+far||uzak
+farmer||çiftçi
+fast||hızlı
+fasten||bağlamak (kemer)
+faster|fast|daha hızlı
+father||baba
+favour||iyilik
+favourite||en sevilen, favori
+feed||beslemek
+feel||hissetmek
+feeling||his, duygu
+feels|feel|hisseder
+feet|foot|ayaklar
+fell|fall|düştü
+ferry||feribot, vapur
+few||az, birkaç
+fifteen||on beş
+filled|fill|doldurdu, dolu
+film||film
+films|film|filmler
+finally||sonunda, nihayet
+find||bulmak
+fine||iyi, para cezası
+finger||parmak
+finished|finish|bitirdi, bitti
+finishes|finish|biter, bitirir
+first||ilk, önce
+fish||balık
+five||beş
+flat||daire, düz
+flight||uçuş
+floor||yer, zemin, kat
+flour||un
+flower||çiçek
+flowers|flower|çiçekler
+flown|fly|uçmuş
+fly||uçmak, sinek
+flying|fly|uçmak (-ing), uçuyor
+follow||takip etmek
+followed|follow|takip etti
+food||yemek, yiyecek
+foot||ayak
+football||futbol
+for||için
+forest||orman
+forget||unutmak
+forgot|forget|unuttu
+fork||çatal
+form||form, biçim
+formal||resmi
+forms|form|formlar, biçimler
+forty||kırk
+forward||ileri, ileriye
+found|find|buldu
+four||dört
+fox||tilki
+free||ücretsiz, boş
+french||Fransızca, Fransız
+friday||cuma
+fridays|friday|cumaları
+fridge||buzdolabı
+friend||arkadaş
+friendly||cana yakın
+friends|friend|arkadaşlar
+frog||kurbağa
+from||-den, -dan
+front||ön
+fruit||meyve
+full||dolu, tok
+funny||komik
+furious||çok öfkeli
+furniture||mobilya
+future||gelecek
+garage||garaj, oto tamirhanesi
+garden||bahçe
+gate||bahçe kapısı, uçuş kapısı
+gave|give|verdi
+generous||cömert
+get||almak, -e ulaşmak
+gets|get|alır, ulaşır
+getting|get|almak, olmak (-ing)
+girls|girl|kızlar
+give||vermek
+gives|give|verir
+glass||bardak, cam
+glasses|glass|gözlük, bardaklar
+gloves|glove|eldiven
+go||gitmek
+goes|go|gider
+going|go|gitmek (-ing), gidecek
+gold||altın
+gone|go|gitmiş
+good||iyi, güzel
+got|get|aldı, oldu
+gran||nine, babaanne
+grandfather||dede, büyükbaba
+grandma||nine, anneanne
+grandmother||büyükanne, nine
+grandpa||dede
+grandparents|grandparent|büyükanne ve büyükbaba
+grape||üzüm
+great||harika, büyük
+green||yeşil
+grow||büyümek, yetiştirmek
+guests|guest|misafirler
+guitar||gitar
+had|have|vardı, sahipti
+hair||saç
+half||yarım, yarı
+halves|half|yarımlar, yarılar
+hand||el, uzatıp vermek
+hands|hand|eller
+happened|happen|oldu, yaşandı
+happens|happen|olur, meydana gelir
+happier|happy|daha mutlu
+happy||mutlu
+hard||zor, sert
+hardly||neredeyse hiç, güçlükle
+has|have|var, sahip
+hasn't||has not kısaltması
+hate||nefret etmek
+hats|hat|şapkalar
+have||sahip olmak, var
+haven't||have not kısaltması
+having|have|sahip olmak, yemek (-ing)
+he||o (erkek)
+he'll||o -ecek (he will)
+he's||o (he is, he has)
+head||kafa
+heads|head|başlar, kafalar
+health||sağlık
+hear||duymak
+heard|hear|duydu, duyulmuş
+heart||kalp
+heat||sıcaklık, ısıtmak
+heavy||ağır
+hello||merhaba
+helmet||kask
+help||yardım etmek, yardım
+helps|help|yardım eder
+her|she|onu, ona, onun (kadın)
+here||burada, buraya
+herself||kendisi, kendini (kadın)
+hi||selam
+hiding|hide|saklanmak, saklamak (-ing)
+high||yüksek
+highly||son derece, çok
+hill||tepe
+him|he|onu, ona (erkek)
+his||onun (erkek)
+history||tarih, geçmiş
+holiday||tatil
+home||ev, eve
+homemade||ev yapımı
+homework||ev ödevi
+honest||dürüst
+honey||bal
+hope||ummak, umut
+hopes|hope|umar, umutlar
+horse||at
+hospital||hastane
+hot||sıcak, acı
+hotel||otel
+hotter|hot|daha sıcak
+hottest|hot|en sıcak
+hour||saat (60 dakika)
+hours|hour|saatler
+house||ev
+how||nasıl
+however||ancak, bununla birlikte
+hungry||aç
+hurry||acele etmek, acele
+husband||koca, eş
+i|I|ben
+i'd||I would, I had kısaltması
+i'll||ben -eceğim (I will)
+i'm||ben (I am)
+i've||I have kısaltması
+ice||buz
+idea||fikir
+idiom||deyim
+idioms|idiom|deyimler
+if||eğer, -se/-sa
+ill||hasta
+important||önemli
+improve||geliştirmek, gelişmek
+in||içinde, -de/-da
+inside||içeride, içinde
+instead||onun yerine
+interested||ilgili, meraklı
+interesting||ilginç
+invited|invite|davet etti, davetli
+inviting|invite|davet etmek (-ing)
+is|be|-dir (olmak)
+island||ada
+isn't||değil (tekil)
+it||o, onu (cansız, hayvan)
+it's||o (it is, it has)
+its||onun (cansız, hayvan)
+jacket||ceket, mont
+january|January|ocak (ayı)
+jeans||kot pantolon
+job||iş, meslek
+join||katılmak
+joke||şaka, fıkra
+journey||yolculuk
+judge||hâkim, yargılamak
+juice||meyve suyu
+july|July|temmuz
+jumper||kazak
+june|June|haziran
+just||sadece, az önce
+justice||adalet
+justifies|justify|haklı çıkarır
+keep||saklamak, sürdürmek
+keeps|keep|saklar, sürdürür
+kept|keep|sakladı, tuttu
+key||anahtar, tuş
+keys|key|anahtarlar, tuşlar
+kidding|kid|şaka yapmak (-ing)
+kind||nazik, tür
+kitchen||mutfak
+kiwi||kivi
+knee||diz
+knew|know|biliyordu, tanıyordu
+knife||bıçak
+knock||kapıyı çalmak, vurmak
+knocked|knock|kapıyı çaldı, vurdu
+knocking|knock|kapıyı çalmak (-ing)
+know||bilmek, tanımak
+known|know|bilinen, tanınan
+ladder||el merdiveni
+lake||göl
+language||dil, lisan
+last||geçen, son
+late||geç
+later||sonra, daha sonra
+latest|late|en yeni, en son
+laugh||gülmek
+laughed|laugh|güldü
+laughing|laugh|gülmek (-ing)
+laughs|laugh|güler
+law||yasa, hukuk
+lawyer||avukat
+lazy||tembel
+learn||öğrenmek
+learned|learn|öğrendi, öğrenilmiş
+leave||ayrılmak, bırakmak
+leaves|leave|ayrılır, bırakır
+lecture||ders, konferans
+left||sol, ayrıldı
+leg||bacak
+lemon||limon
+lend||ödünç vermek
+lesson||ders
+let||izin vermek
+let's||hadi (-elim)
+letter||mektup, harf
+library||kütüphane
+licence||ehliyet, ruhsat
+life||hayat, yaşam
+lift||asansör, kaldırmak
+light||ışık, hafif
+lights|light|ışıklar
+like||sevmek, gibi
+likes|like|sever, beğenir
+lion||aslan
+listen||dinlemek
+listened|listen|dinledi
+little||küçük, az
+live||yaşamak, canlı
+lived|live|yaşadı
+lives|live|yaşar, hayatlar
+loaf||bütün ekmek, somun
+lock||kilitlemek, kilit
+long||uzun
+longer|long|daha uzun
+longest|long|en uzun
+look||bakmak, görünmek
+looked|look|baktı, göründü
+looking|look|bakmak, aramak (-ing)
+looks|look|bakar, görünür
+lose||kaybetmek
+lost|lose|kaybetti, kaybolmuş
+lot||çok (a lot)
+loud||yüksek sesli
+love||sevmek, aşk
+loved|love|sevdi, sevilen
+lovely||çok güzel, hoş
+loves|love|çok sever
+luggage||bagaj, valizler
+lunch||öğle yemeği
+machine||makine
+made|make|yaptı, yapılmış
+magazine||dergi
+major||büyük, başlıca
+make||yapmak
+making|make|yapmak (-ing)
+man||adam, erkek
+managed|manage|başardı, yönetti
+manager||müdür, yönetici
+many||çok, birçok
+map||harita
+march|March|mart (ayı), yürüyüş
+market||pazar, çarşı
+marks|mark|notlar, izler
+married|marry|evli, evlendi
+match||maç, eşleştirmek
+maths||matematik
+may||-ebilir, mayıs
+maybe||belki
+me|I|beni, bana
+mean||demek istemek, cimri
+meaning||anlam
+meanings|meaning|anlamlar
+means|mean|anlamına gelir
+meat||et
+medicine||ilaç, tıp
+meet||buluşmak, tanışmak
+meeting||toplantı, buluşma
+member||üye
+members|member|üyeler
+mention||bahsetmek
+meow||miyav
+messages|message|mesajlar
+metal||metal
+midnight||gece yarısı
+might||-ebilir (belki)
+miles|mile|mil (yaklaşık 1,6 km)
+milk||süt
+mind||zihin, rahatsız olmak
+mine||benimki
+minute||dakika
+minutes|minute|dakikalar
+mirror||ayna
+miss||özlemek, kaçırmak
+missed|miss|kaçırdı, özledi
+missing|miss|kayıp, eksik
+mistake||hata, yanlış
+model||model, manken
+moment||an
+monday|Monday|pazartesi
+money||para
+monkey||maymun
+month||ay (takvim)
+more||daha, daha fazla
+morning||sabah
+most||en çok, çoğu
+mother||anne
+motorbike||motosiklet
+mountain||dağ
+mouse||fare
+mouth||ağız
+move||hareket etmek, taşınmak
+moved|move|taşındı, hareket etti
+movie||film
+mr|Mr|Bay, Bey
+mrs|Mrs|Bayan, Hanım (evli)
+much||çok
+mum||anne
+museum||müze
+music||müzik
+must||-meli/-malı
+mustn't||yasak, -memeli
+my||benim
+name||ad, isim
+names|name|adlar, isimler
+near||yakın, yakınında
+nearly||neredeyse
+neck||boyun
+need||ihtiyaç duymak, gerekmek
+needs|need|ihtiyaç duyar, ihtiyaçlar
+neighbour||komşu
+neighbours|neighbour|komşular
+neither||hiçbiri, ne de
+nervous||gergin, heyecanlı
+never||asla, hiç
+new||yeni
+news||haber, haberler
+next||sonraki, gelecek
+nice||güzel, hoş
+night||gece
+nine||dokuz
+no||hayır, hiç
+nobody||hiç kimse
+noise||gürültü, ses
+noises|noise|sesler, gürültüler
+noisy||gürültülü
+none||hiçbiri
+nose||burun
+not||değil
+notebook||defter
+novel||roman
+now||şimdi
+number||sayı, numara
+nurse||hemşire
+o'clock||saat (tam)
+object||nesne, itiraz etmek
+of||-in/-ın (ait olma)
+off||kapalı, -den uzağa
+offer||teklif etmek, teklif
+offered|offer|teklif etti, sundu
+office||ofis, büro
+often||sık sık
+oh||ya, aa (ünlem)
+ok||tamam
+old||yaşlı, eski
+older|old|daha yaşlı, daha eski
+olives|olive|zeytinler
+omelette||omlet
+on||üstünde, açık
+one||bir
+ones|one|olanlar, -ler (tekrar yerine)
+onion||soğan
+onions|onion|soğanlar
+online||çevrim içi, internette
+only||sadece, tek
+open||açmak, açık
+opened|open|açtı, açıldı
+opening||açılış, açmak (-ing)
+opens|open|açar, açılır
+opposite||karşısında, zıt
+opposites|opposite|zıtlar, zıt anlamlılar
+or||veya, ya da
+orange||portakal, turuncu
+oranges|orange|portakallar
+order||sipariş, sıra
+other||diğer, başka
+our||bizim
+out||dışarı, dışarıda
+outside||dışarıda, dışında
+oven||fırın
+over||üzerinde, bitmiş
+owl||baykuş
+owner||sahip, mal sahibi
+paid|pay|ödedi, ödenmiş
+paint||boyamak, boya
+painting||tablo, boyama
+pairs|pair|çiftler
+paper||kâğıt, gazete
+parcel||paket, koli
+parents|parent|anne baba
+park||park, park etmek
+parks|park|parklar, park eder
+parrot||papağan
+part||parça, bölüm
+partner||eş, ortak
+parts|part|parçalar, bölümler
+party||parti
+pass||geçmek, uzatıp vermek
+passed|pass|geçti
+passengers|passenger|yolcular
+passive||edilgen, pasif
+passport||pasaport
+past||geçmiş, geçe
+patient||sabırlı, hasta
+pay||ödemek, maaş
+pays|pay|öder
+pen||tükenmez kalem
+penguins|penguin|penguenler
+people|person|insanlar
+peppers|pepper|biberler
+person||kişi, insan
+pet||evcil hayvan
+petrol||benzin
+pets|pet|evcil hayvanlar
+pharmacy||eczane
+phone||telefon, telefonla aramak
+photo||fotoğraf
+photos|photo|fotoğraflar
+phrasal||öbek (phrasal verb)
+phrases|phrase|ifadeler, söz öbekleri
+piano||piyano
+picnic||piknik
+picture||resim, fotoğraf
+piece||parça, dilim
+pier||iskele
+pillow||yastık
+pilot||pilot
+pink||pembe
+pizza||pizza
+place||yer, koymak
+plan||plan, planlamak
+plane||uçak
+planned|plan|planladı, planlanmış
+plants|plant|bitkiler
+plate||tabak
+plates|plate|tabaklar
+platform||peron, platform
+play||oynamak, çalmak (müzik)
+played|play|oynadı, çaldı
+playing|play|oynamak, çalmak (-ing)
+plays|play|oynar, çalar
+please||lütfen
+plural||çoğul
+pocket||cep
+police||polis
+polite||kibar
+pool||havuz
+poor||fakir, zavallı
+post||posta, paylaşım
+postman||postacı
+pound||sterlin, libre
+pounds|pound|sterlin, libre (çoğul)
+practice||alıştırma, pratik
+practise||alıştırma yapmak
+praised|praise|övdü, övüldü
+prepared|prepare|hazırladı, hazırlıklı
+preposition||edat
+present||hediye, şimdiki
+price||fiyat
+printer||yazıcı
+prize||ödül
+probably||muhtemelen
+problem||sorun, problem
+problems|problem|sorunlar
+promise||söz vermek, söz
+pronoun||zamir
+pulling|pull|çekmek (-ing)
+puppy||köpek yavrusu
+purple||mor
+put||koymak, koydu
+puzzle||yapboz, bulmaca
+quarter||çeyrek
+question||soru
+questions|question|sorular
+queue||kuyruk, sıra
+quickly||hızlıca, çabucak
+quiet||sessiz, sakin
+rabbit||tavşan
+rain||yağmur, yağmur yağmak
+rained|rain|yağmur yağdı
+raining|rain|yağmur yağmak (-ing)
+rains|rain|yağmur yağar
+rainy||yağmurlu
+ran|run|koştu
+rather||oldukça, tercihen
+reach||ulaşmak, uzanmak
+react||tepki vermek
+read||okumak, okudu
+reading|read|okumak (-ing), okuma
+ready||hazır
+real||gerçek
+realised|realise|fark etti
+really||gerçekten, çok
+reason||sebep, neden
+receipt||fiş, makbuz
+receptionist||resepsiyon görevlisi
+recipe||yemek tarifi
+red||kırmızı
+regret||pişman olmak, pişmanlık
+remember||hatırlamak
+remind||hatırlatmak
+remote||uzak, uzaktan kumanda
+repaired|repair|tamir etti, tamir edilmiş
+repeat||tekrarlamak, tekrar etmek
+report||rapor, bildirmek
+reputation||itibar, ün
+rest||dinlenmek, geri kalan
+restaurant||restoran, lokanta
+result||sonuç
+return||geri dönmek, iade etmek
+reviewers|reviewer|yorumcular, eleştirmenler
+rice||pirinç
+rich||zengin
+ridden|ride|binmiş (ride 3. hali)
+ride||binmek (bisiklet, at)
+right||doğru, sağ
+ring||yüzük, zil çalmak
+ringing|ring|çalmak (-ing, zil/telefon)
+rings|ring|çalar, yüzükler
+river||nehir, ırmak
+road||yol
+room||oda
+rooms|room|odalar
+rose||gül, yükseldi
+rule||kural
+run||koşmak
+running|run|koşmak (-ing), koşu
+runs|run|koşar
+rushed|rush|acele etti, koşturdu
+sad||üzgün
+said|say|dedi, söyledi
+salad||salata
+sale||satış, indirim
+salsa||salsa (sos veya dans)
+salt||tuz
+same||aynı
+sandwich||sandviç
+sandwiches|sandwich|sandviçler
+sat|sit|oturdu
+saturday|Saturday|cumartesi
+saturdays|Saturday|cumartesileri
+saw|see|gördü
+say||söylemek, demek
+says|say|der, söyler
+school||okul
+scream||çığlık atmak, çığlık
+sea||deniz
+seaside||deniz kıyısı, sahil
+season||mevsim, sezon
+seat||koltuk, oturacak yer
+second||ikinci, saniye
+secret||sır, gizli
+secretly||gizlice
+see||görmek
+seen|see|görülmüş (see 3. hali)
+sell||satmak
+sells|sell|satar
+send||göndermek
+sentence||cümle
+sentences|sentence|cümleler
+served|serve|servis etti, hizmet etti
+service||hizmet, servis
+seven||yedi
+shall||-elim mi? (öneri), -ecek
+she||o (kadın)
+she'll||o -ecek (she will)
+she's||o (she is, she has)
+shed||baraka, kulübe
+sheep||koyun
+shelf||raf
+shh||şşt, sus
+shirt||gömlek
+shirts|shirt|gömlekler
+shoe||ayakkabı
+shoes|shoe|ayakkabılar
+shop||dükkân, alışveriş yapmak
+should||-meli, -malı
+shoulder||omuz
+shouldn't||-memeli
+shout||bağırmak
+shouted|shout|bağırdı
+show||göstermek, gösteri
+showed|show|gösterdi
+shower||duş, sağanak
+sign||tabela, işaret, imzalamak
+silence||sessizlik
+silver||gümüş, gümüş rengi
+simple||basit
+since||-den beri, çünkü
+sing||şarkı söylemek
+singer||şarkıcı
+sings|sing|şarkı söyler
+sink||lavabo, batmak
+sister||kız kardeş, abla
+sisters|sister|kız kardeşler
+sit||oturmak
+sits|sit|oturur
+sitting|sit|oturmak (-ing)
+six||altı
+skiing|ski|kayak yapmak (-ing), kayak
+skirt||etek
+sleep||uyumak, uyku
+sleeping|sleep|uyumak (-ing)
+sleeps|sleep|uyur
+sleepy||uykulu
+slept|sleep|uyudu
+slipped|slip|kaydı, ayağı kaydı
+slow||yavaş
+slower|slow|daha yavaş
+slowly||yavaşça
+small||küçük
+smaller|small|daha küçük
+smiles|smile|gülümser, gülümsemeler
+smiling|smile|gülümsemek (-ing)
+smoke||duman, sigara içmek
+smokes|smoke|sigara içer
+smoking|smoke|sigara içmek (-ing)
+snake||yılan
+snow||kar, kar yağmak
+so||bu yüzden, çok
+socks|sock|çoraplar
+sofa||kanepe, koltuk
+sold|sell|sattı, satıldı
+some||biraz, bazı
+somebody||biri, birisi
+someone||biri, birisi
+something||bir şey
+sometimes||bazen
+son||oğul
+song||şarkı
+soon||yakında, birazdan
+sorry||üzgün, özür dilerim
+sound||ses, kulağa gelmek
+soup||çorba
+spanish|Spanish|İspanyolca, İspanyol
+speak||konuşmak
+speaker||konuşmacı, hoparlör
+speaks|speak|konuşur
+special||özel
+spell||harf harf söylemek, büyü
+spelled|spell|harf harf yazdı/söyledi
+spider||örümcek
+spiders|spider|örümcekler
+spoken|speak|konuşulmuş (speak 3. hali)
+spoon||kaşık
+spoons|spoon|kaşıklar
+stairs|stair|merdiven
+stand||ayakta durmak
+standing|stand|ayakta durmak (-ing)
+start||başlamak, başlangıç
+started|start|başladı
+starts|start|başlar
+starving|starve|çok aç, açlıktan ölen
+station||istasyon, durak
+stay||kalmak
+stayed|stay|kaldı
+still||hâlâ, hareketsiz
+stolen|steal|çalınmış
+stood|stand|ayakta durdu
+stop||durmak, durak
+stopped|stop|durdu, durdurdu
+storm||fırtına
+story||hikâye
+straight||düz, dümdüz
+strange||garip, tuhaf
+street||sokak, cadde
+strong||güçlü
+stuck|stick|sıkışmış, takılıp kalmış
+student||öğrenci
+students|student|öğrenciler
+studied|study|ders çalıştı, okudu
+study||ders çalışmak, okumak
+stunning||çok güzel, muhteşem
+subject||konu, ders
+suddenly||aniden, birdenbire
+sugar||şeker
+suggested|suggest|önerdi
+suit||takım elbise, yakışmak
+suitcase||bavul, valiz
+summer||yaz (mevsim)
+sun||güneş
+sunday|Sunday|pazar (gün)
+sundays|Sunday|pazar günleri
+sunglasses||güneş gözlüğü
+sunny||güneşli
+superlative||en üstünlük derecesi
+supermarket||süpermarket, market
+supposed|suppose|beklenen, -mesi gereken
+sure||emin, tabii
+sushi||suşi
+sweater||kazak
+sweets|sweet|şekerlemeler, tatlılar
+swim||yüzmek
+swimming|swim|yüzmek (-ing), yüzme
+table||masa, tablo
+tablet||tablet, hap
+take||almak, götürmek
+takes|take|alır, (zaman) sürer
+taking|take|almak, götürmek (-ing)
+talk||konuşmak
+talked|talk|konuştu
+talking|talk|konuşmak (-ing)
+tall||uzun boylu, yüksek
+taller|tall|daha uzun boylu
+tank||depo, tank
+taxis|taxi|taksiler
+tea||çay
+teach||öğretmek
+teacher||öğretmen
+teaches|teach|öğretir
+teeth|tooth|dişler
+telephone||telefon
+tell||söylemek, anlatmak
+telling|tell|söylemek, anlatmak (-ing)
+ten||on (10)
+tennis||tenis
+terrible||berbat, korkunç
+text||metin, mesaj atmak
+than||-den (karşılaştırmada)
+thank||teşekkür etmek
+thanks||teşekkürler
+that||şu, o
+that's||o, şu (that is)
+the||belirli tanımlık (bu, o)
+their||onların
+them||onları, onlara
+then||sonra, o zaman
+there||orada, oraya
+there's||var (there is)
+these|this|bunlar
+they||onlar
+they're||onlar (they are)
+they've||they have kısaltması
+thief||hırsız
+thing||şey
+things|thing|şeyler, eşyalar
+think||düşünmek, sanmak
+thinking|think|düşünmek (-ing)
+thinks|think|düşünür, sanır
+third||üçüncü
+thirsty||susamış
+thirteen||on üç
+thirty||otuz
+this||bu
+those|that|şunlar, onlar
+thought|think|düşündü, düşünce
+three||üç
+through||içinden, boyunca
+throw||atmak, fırlatmak
+ticket||bilet
+tickets|ticket|biletler
+tiger||kaplan
+time||zaman, saat
+times|time|kez, kere, zamanlar
+tired||yorgun
+to||-e, -a, -mek
+toast||kızarmış ekmek
+today||bugün
+together||birlikte
+told|tell|söyledi, anlattı
+tomato||domates
+tomatoes|tomato|domatesler
+tomorrow||yarın
+tonight||bu gece, bu akşam
+too||de, da; fazla
+took|take|aldı, götürdü
+tooth||diş
+toothache||diş ağrısı
+tortoise||kaplumbağa
+touch||dokunmak
+towel||havlu
+town||kasaba, şehir
+toys|toy|oyuncaklar
+traffic||trafik
+train||tren, eğitmek
+trains|train|trenler
+travel||seyahat etmek, yolculuk
+tray||tepsi
+trousers||pantolon
+true||doğru, gerçek
+truth||gerçek, doğruluk
+try||denemek, çalışmak
+trying|try|denemek, çabalamak (-ing)
+tuesday|Tuesday|salı
+turkey||hindi, Türkiye
+turkish|Turkish|Türkçe, Türk
+turn||dönmek, sıra
+turned|turn|döndü, çevirdi
+turtle||kaplumbağa
+tv|TV|televizyon
+twelve||on iki
+twenty||yirmi
+twice||iki kez
+twins|twin|ikizler
+two||iki
+umbrella||şemsiye
+uncle||amca, dayı
+under||altında
+understand||anlamak
+unhappy||mutsuz
+uniform||üniforma
+university||üniversite
+unless||-medikçe, -mezse
+unlikely||pek olası değil
+until||-e kadar
+up||yukarı
+us||bizi, bize
+use||kullanmak, kullanım
+used|use|kullandı, kullanılmış
+usually||genellikle
+vegetable||sebze
+vegetables|vegetable|sebzeler
+verb||fiil
+verbs|verb|fiiller
+very||çok
+video||video
+view||manzara, görüş
+village||köy
+visiting|visit|ziyaret etmek (-ing)
+visitors|visitor|ziyaretçiler
+visits|visit|ziyaret eder, ziyaretler
+wait||beklemek
+waiting|wait|beklemek (-ing)
+waits|wait|bekler
+walk||yürümek, yürüyüş
+walked|walk|yürüdü
+walking|walk|yürümek (-ing), yürüyüş
+walks|walk|yürür, yürüyüşler
+wall||duvar
+wallet||cüzdan
+walls|wall|duvarlar
+wandering|wander|dolaşmak, gezinmek (-ing)
+want||istemek
+wanted|want|istedi
+wants|want|ister
+wardrobe||gardırop, elbise dolabı
+warm||ılık, sıcak
+was|be|idi, -di (be geçmişi)
+wash||yıkamak, yıkanmak
+wasn't||değildi
+watch||izlemek, kol saati
+watched|watch|izledi
+watches|watch|izler, kol saatleri
+watching|watch|izlemek (-ing)
+water||su, sulamak
+way||yol, yöntem
+we||biz
+we'll||biz -eceğiz (we will)
+we're||biz (we are)
+we've||we have kısaltması
+wear||giymek, takmak
+wearing|wear|giymek, takmak (-ing)
+wears|wear|giyer, takar
+weather||hava durumu
+wedding||düğün
+wednesday|Wednesday|çarşamba
+week||hafta
+weekend||hafta sonu
+weekends|weekend|hafta sonları
+weeks|week|haftalar
+welcome||hoş geldin, karşılamak
+well||iyi, peki
+went|go|gitti
+were|be|idiler, -diniz (be geçmişi)
+weren't||değildi (çoğul)
+wet||ıslak
+what||ne
+what's||ne (what is)
+wheels|wheel|tekerlekler
+when||ne zaman, -ince
+where||nerede, nereye
+where's||nerede (where is)
+which||hangi
+while||-iken, bir süre
+whispered|whisper|fısıldadı
+white||beyaz
+who||kim
+who's||kim (who is)
+whose||kimin
+why||neden, niçin
+wife||karı
+will||-ecek, -acak
+win||kazanmak
+wind||rüzgâr
+window||pencere
+windy||rüzgârlı
+wish||dilemek, dilek
+with||ile, birlikte
+without||-siz, -meden
+woke|wake|uyandı, uyandırdı
+woman||kadın
+won't||-meyecek
+wonderful||harika
+word||kelime, sözcük
+words|word|kelimeler
+work||çalışmak, iş
+worked|work|çalıştı
+workers|worker|işçiler, çalışanlar
+working|work|çalışmak (-ing)
+works|work|çalışır
+world||dünya
+worried||endişeli
+worry||endişelenmek
+worth||değer, -meye değer
+would||-erdi, -irdi (kibar istekte de)
+wouldn't||-mezdi
+write||yazmak
+writer||yazar
+writes|write|yazar, yazı yazar
+written|write|yazılmış, yazılı
+wrong||yanlış
+year||yıl, yaş
+years|year|yıllar
+yellow||sarı
+yes||evet
+yesterday||dün
+yet||henüz, ama
+you||sen, siz
+you'd||you would, you had
+you'll||sen -eceksin (you will)
+you're||sen, siz (you are)
+you've||you have kısaltması
+young||genç
+youngest|young|en genç
+your||senin, sizin
+yours||seninki, sizinki
+zebra||zebra
