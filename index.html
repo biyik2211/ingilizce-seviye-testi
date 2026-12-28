@@ -224,7 +224,7 @@ label{display:block;font-weight:600;margin:22px 0 6px}
 .sheet header h2{flex:1}#ghome{display:grid;gap:8px}#gmbox{display:grid;gap:12px}#gmbox p,#gmbox h3{margin:0}.big{font-size:22px;line-height:1.4;font-weight:600;overflow-wrap:anywhere}.big b{color:var(--act)}.gap{text-align:center;font-size:26px}
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pick button{background:var(--pick);padding:10px 12px;text-align:left;min-width:0;overflow-wrap:anywhere;line-height:1.25}.pick span{display:block;font-weight:400;font-size:14px;color:var(--soft)}.story small{color:var(--soft);font-size:13px}
 .memo{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.memo button{position:relative;min-width:0;min-height:68px;padding:4px 2px;font-size:15px;line-height:1.15;overflow-wrap:anywhere;background:var(--pick);color:var(--ink);opacity:1}.memo small{color:var(--soft);font-size:15px}.memo .up{background:var(--sun);color:#111a3a}.memo .ok{background:none;border:2px solid var(--act)}.memo i{position:absolute;top:2px;right:5px;font-size:12px;font-style:normal}
-.paper{display:block;width:100%;max-width:min(100%,40dvh);margin:0 auto;aspect-ratio:1;background:#fff;border-radius:16px}.paper polyline{fill:none;stroke-linecap:round;stroke-linejoin:round}#paper{touch-action:none}#dgames{max-height:94dvh}.inks{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.inks button{min-height:52px;min-width:0;padding:4px 0;border-radius:12px;background:none;border:2px solid transparent;font-size:12px;line-height:1.1;display:grid;justify-items:center;align-content:center;gap:4px}.inks i{width:26px;height:26px;border-radius:50%;border:2px solid #fff;outline:1px solid var(--line)}.pens{display:grid;grid-template-columns:repeat(3,1fr) 1.3fr;gap:6px}.pens button{min-height:44px;min-width:0;padding:4px;font-size:14px;background:none;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;gap:6px}.pens i{border-radius:50%;background:currentColor;flex:none}.inks [aria-pressed=true],.pens [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}#gform{display:grid;gap:10px}
+.paper{display:block;width:100%;max-width:min(100%,40dvh);margin:0 auto;aspect-ratio:1;background:#fff;border-radius:16px}.paper polyline{fill:none;stroke-linecap:round;stroke-linejoin:round}#paper{touch-action:none}#dgames{max-height:94dvh}.inks{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.inks button{min-height:52px;min-width:0;padding:4px 0;border-radius:12px;background:none;border:2px solid transparent;font-size:12px;line-height:1.1;display:grid;justify-items:center;align-content:center;gap:4px}.inks i{width:26px;height:26px;border-radius:50%;border:2px solid #fff;outline:1px solid var(--line)}.pens{display:grid;grid-template-columns:repeat(3,1fr) 1.3fr;gap:6px}.pens button{min-height:44px;min-width:0;padding:4px;font-size:14px;background:none;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;gap:6px}.pens i{border-radius:50%;background:currentColor;flex:none}.inks [aria-pressed=true],.pens [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.last{background:var(--pick);border-radius:16px;padding:14px;text-align:center}.last .big{font-size:32px}.last small,.last span{color:var(--soft)}.last a{color:inherit}.let{display:inline-block;min-width:40px;text-align:center;font-size:24px;background:var(--sun);color:#111a3a;border-radius:10px;padding:2px 8px}.links{display:flex;flex-wrap:wrap;gap:6px}.lk{border:2px solid var(--line);border-radius:10px;padding:4px 10px;font-size:15px}.lk.me{background:var(--pick);border-color:var(--pick)}#gmbox a.go{color:#111a3a}#gform{display:grid;gap:10px}
 .ex{list-style:none;padding:0;display:grid;gap:10px}.ex li{background:var(--pick);border-radius:14px;padding:10px 14px}.ex .en{font-weight:400}.ex .en b{color:var(--act,inherit)}.ex span{display:block;color:var(--soft);font-size:15px}.ex s{opacity:.8}.ex div+div{margin-top:4px}
 .topics{display:grid;gap:8px}.topics button{display:grid;grid-template-columns:1fr auto;gap:0 12px;text-align:left;align-items:center;background:var(--pick);border:0;padding:10px 14px}.topics span{font-size:15px;color:var(--soft);font-weight:400;grid-row:2}.topics em{grid-column:2;grid-row:1/3;font-style:normal;font-weight:700;color:var(--act)}
 #place{border:2px solid var(--line);border-radius:18px;padding:0 12px;margin-bottom:18px}
@@ -2514,24 +2514,36 @@ const INKS=[['#111a3a','Siyah'],['#1f3fc4','Mavi'],['#e87a1d','Turuncu'],['#ffc9
 const drawing=p=>`<svg viewBox="0 0 300 300" class="paper">${String(p).split(';').filter(Boolean).map(q=>{const[c,l='']=q.split(':'),pts=l.replace(/[^\d, ]/g,'');return`<polyline points="${pts} ${pts.split(' ').pop()}" stroke="${INKS[c%100]?.[0]||INKS[0][0]}" stroke-width="${PENS[c/100|0]?.[0]||6}"/>`}).join('')}</svg>`;
 const drawSt=()=>{const A=F(mb()),B=F(pb());return{A,B,todo:B.d.filter(x=>x.p&&DRAW[x.w]&&!A.h[x.t]).sort((a,b)=>a.t-b.t),wait:A.d.filter(x=>!B.h[x.t]).length,last:A.d.at(-1)}};
 const plain=s=>s.toLocaleLowerCase('en').replace(/ı/g,'i').replace(/[^a-z ]/g,'').replace(/^(a|an|the) /,'').replace(/ +/g,' ').trim();
+// 5. Kelime zinciri: sıradaki kelime öncekinin son harfiyle başlar. z[zincir]=[kelimeler], '!' pes demektir. X ile biterse bir önceki harf geçer (fox: o).
+const MEAN=new Map([...BK1,...BK2,...BK3].flat().map(x=>[x.w,x.m]).concat(DRAW).filter(x=>/^[a-z]{3,}$/.test(x[0])).reverse());
+const EASY=new Set([...BK1.flat().map(x=>x.w),...DRAW.map(x=>x[0])]);
+let words=null,wordsBad=false;
+async function loadWords(){if(words)return;try{const r=await fetch('words.txt');if(!r.ok)throw 0;words=await r.text();wordsBad=false}catch{wordsBad=true}if(gv==='chain'&&$('dgames').open&&!$('zw')?.value)gamesDraw()}
+const nextOf=w=>w?.match(/[^x](?=x*$)/)?.[0]||'';
+function chain(i){
+  const M=[F(mb()).z?.[i]||[],F(pb()).z?.[i]||[]],l=[];
+  for(let t=0;;t++){const p=(t+i)%2,w=M[p===role()?0:1][t>>1];if(!w)return{i,l,mine:p===role(),need:nextOf(l.at(-1)?.w)};if(w==='!')return{i,l,done:true,by:p};l.push({p,w})}
+}
+const best=n=>Math.max(0,...[...Array(n)].map((_,k)=>chain(k).l.length));
 // Sıra bende olan oyunlar (rozet için). Hiç başlamamış oyun sayılmaz.
 function due(){
-  if(!pa)return[];const s=nowOf(tale),c=nowOf(match);
-  return[knowSt().guess.length&&'know',s.mine&&s.l.length&&'tale',c.mine&&!c.fresh&&'match',drawSt().todo.length&&'draw'].filter(Boolean);
+  if(!pa)return[];const s=nowOf(tale),c=nowOf(match),z=nowOf(chain);
+  return[knowSt().guess.length&&'know',s.mine&&s.l.length&&'tale',c.mine&&!c.fresh&&'match',drawSt().todo.length&&'draw',z.mine&&z.l.length&&'chain'].filter(Boolean);
 }
 let gv='',st={};
-const GAMES={know:'Beni ne kadar tanıyorsun?',tale:'Tavşanın hikâyesi',match:'Kelime eşleştirme',draw:'Çiz ve tahmin et'};
+const GAMES={know:'Beni ne kadar tanıyorsun?',tale:'Tavşanın hikâyesi',match:'Kelime eşleştirme',draw:'Çiz ve tahmin et',chain:'Kelime zinciri'};
 const opts=(l,a)=>`<div class="pick">${l.map(([v,x,y])=>`<button data-${a}="${v}"><b lang="en">${esc(x)}</b>${y?`<span>${esc(y)}</span>`:''}</button>`).join('')}</div>`;
 const goBtn=(t,a)=>`<button class="go" data-${a}>${t}</button>`,waiting=()=>`<p class="soft">Sıra ${esc(loc(pa.name))}. O oynayınca burada görünür, beklemen gerekmez.</p>`;
 function gamesDraw(){
   const d=due(),on=k=>d.includes(k);$('ghead').textContent=gv?GAMES[gv]:'Oyunlar';$('gback').hidden=!gv;$('ghome').hidden=!!gv;$('gmbox').hidden=!gv;
   if(!gv){
-    const K=knowSt(),s=nowOf(tale),c=nowOf(match),D=drawSt(),n=esc(pa.name),row=(k,t)=>`<button data-g="${k}"><b>${GAMES[k]}</b><span>${t}</span><em>${on(k)?'Sıra sende':'Aç'}</em></button>`;
+    const K=knowSt(),s=nowOf(tale),c=nowOf(match),D=drawSt(),Z=nowOf(chain),n=esc(pa.name),row=(k,t)=>`<button data-g="${k}"><b>${GAMES[k]}</b><span>${t}</span><em>${on(k)?'Sıra sende':'Aç'}</em></button>`;
     $('glist').innerHTML=row('know',K.guess.length?`${n} ${K.guess.length} cümle doldurdu, tahmin et`:K.todo.length?'Kendini anlatan cümleleri doldur, o tahmin etsin':'Bütün cümleleri doldurdun')
       +row('tale',s.l.length?`${s.i+1}. hikâye, ${s.l.length} / ${TALE} cümle. ${s.mine?'Sıradaki cümle senin':`Sıra ${esc(loc(pa.name))}`}`:s.mine?'Yeni hikâyenin ilk cümlesi senin':`Yeni hikâyeye ${n} başlayacak`)
       +row('match',`${c.i+1}. masa, ${c.open.size/2} / 8 çift. ${c.mine?'Sıra sende':`Sıra ${esc(loc(pa.name))}`}`)
-      +row('draw',D.todo.length?`${n} sana ${D.todo.length} çizim gönderdi`:'Bir kelime çiz, o İngilizcesini bulsun');
-    $('gnote').textContent=`Aynı anda girmeniz gerekmez. Bu dört oyundan günde kişi başı en fazla ${FMAX} ⭐ gelir, bugün ${Math.min(FMAX,mb().days[day()]?.f||0)} aldın.`;return;
+      +row('draw',D.todo.length?`${n} sana ${D.todo.length} çizim gönderdi`:'Bir kelime çiz, o İngilizcesini bulsun')
+      +row('chain',Z.l.length?`${Z.l.length} kelime, son: ${Z.l.at(-1).w}. ${Z.mine?`Sıra sende: ${Z.need.toUpperCase()}`:`Sıra ${esc(loc(pa.name))}`}`:Z.mine?'İlk kelimeyi sen söyle: apple, evade, earth...':`Yeni zincire ${n} başlayacak`);
+    $('gnote').textContent=`Aynı anda girmeniz gerekmez. Bu oyunlardan günde kişi başı en fazla ${FMAX} ⭐ gelir, bugün ${Math.min(FMAX,mb().days[day()]?.f||0)} aldın.`;return;
   }
   $('gmbox').innerHTML=GVIEW[gv]();GVIEW[gv+'Go']?.();
 }
@@ -2579,6 +2591,17 @@ ${last.length&&!M.done?`<h3>Onun açtığı kartlar</h3>${last.map(l=>`<p class=
     const L=D.last,a=L&&D.B.h[L.t];
     return`${st.sent?`<p>Gönderildi. ${n} açınca tahmin edecek.</p>`:''}${L?`<p>Son çizimin <b lang="en">${esc(DRAW[L.w][0])}</b>: ${a?a[0]?`${n} bildi${a[1]>1?` (${a[1]}. denemede)`:', hem de ilk denemede!'}`:`${n} bilemedi`:'henüz cevap yok'}</p>`:`<p>Seçtiğin kelimeyi parmağınla çizersin, ${n} İngilizcesini yazar.</p>`}${D.wait>2?`<p class="soft">${n} için bekleyen ${D.wait} çizim var. Önce onları tahmin etsin.</p>`:`<h3>Hangisini çizeceksin?</h3>${opts(deal(DRAW.map((_,j)=>j).filter(j=>!D.A.d.slice(-30).some(y=>y.w===j)),3,D.A.d.length*31+role()+(st.mix||0)*977).map(j=>[j,...DRAW[j]]),'w')}<button class="ghost" data-mix>Başka kelimeler</button>`}`;
   },
+  chain(){
+    const Z=nowOf(chain),n=esc(pa.name),L=Z.l.at(-1),pr=Z.i&&!Z.l.length?chain(Z.i-1):null,rec=best(Z.i+1),N=Z.need.toUpperCase();
+    const cell=x=>`<span class="lk${x.p===role()?' me':''}" lang="en">${esc(x.w)}</span>`,gap=w=>st.h>1?w:w[0]+' _'.repeat(w.length-1);
+    const hint=()=>{const u=new Set(Z.l.map(x=>x.w)),l=deal([...MEAN].filter(([w])=>(!N||w[0]===Z.need)&&!u.has(w)),999,Z.i*100+Z.l.length).sort((a,b)=>EASY.has(b[0])-EASY.has(a[0])).slice(0,3);return l.length?`<ul class="ex">${l.map(([w,m])=>`<li><b lang="en" class="en">${gap(w)}</b><span>${esc(m)}</span></li>`).join('')}</ul>`:'<p class="soft">Bu harfle hazır ipucum yok.</p>'};
+    return`${pr?`<p>${pr.by===role()?'Pes ettin':`${n} pes etti`}. ${pr.l.length} kelimelik zincir yaptınız.</p>`:''}${L?`<div class="last"><small>${L.p===role()?'Sen dedin':`${n} dedi`}</small><p class="big" lang="en">${esc(L.w.slice(0,-1))}<b>${esc(L.w.slice(-1))}</b></p><span>${MEAN.has(L.w)?esc(MEAN.get(L.w)):`<a href="https://translate.google.com/?sl=en&tl=tr&op=translate&text=${encodeURIComponent(L.w)}" target="_blank" rel="noopener">Anlamına bak</a>`}</span></div>`:'<p>Biriniz bir İngilizce kelime söyler, diğeri onun <b>son harfiyle</b> başlayan bir kelime bulur: appl<b>e</b>, <b>e</b>art<b>h</b>, <b>h</b>arbor...</p>'}
+${Z.mine?`<p id="zask">${N?`<b class="let">${N}</b> ile başlayan bir kelime yaz`:'İlk kelimeyi sen seç, ne istersen'}${L?.w.endsWith('x')?' (x zor olduğu için bir önceki harf)':''}</p>
+${words?`<form id="gform"><input id="zw" lang="en" aria-labelledby="zask" maxlength="12" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send"><button class="go">Söyle</button></form>`:wordsBad?`<p>Sözlük yüklenemedi, internetine bak.</p>${goBtn('Tekrar dene','dict')}`:'<p class="soft">Sözlük yükleniyor...</p>'}
+<p class="soft" role="status" id="zmsg">${esc(st.msg||'')}</p>${st.h?hint():''}<div class="two"><button class="ghost" data-hint ${st.h>1?'disabled':''}>${st.h?'Kelimeleri göster':'İpucu'}</button>${L?`<button class="ghost" data-pes>${st.pes?'Emin misin?':'Pes ediyorum'}</button>`:'<span></span>'}</div>`:waiting()}
+${Z.l.length>1?`<h3>Zincir: ${Z.l.length} kelime</h3><div class="links">${Z.l.slice(-40).map(cell).join('')}</div>`:''}${rec>1?`<p class="soft">En uzun zinciriniz: ${rec} kelime</p>`:''}`;
+  },
+  chainGo(){if(!words&&!wordsBad)loadWords();const f=$('gform');if(f)f.onsubmit=e=>{e.preventDefault();sayWord($('zw').value)}},
   drawGo(){
     const f=$('gform');if(f)f.onsubmit=e=>{e.preventDefault();const v=$('gw').value;if(plain(v)){$('gw').blur();sayIt(v)}};
     const p=$('paper');if(!p)return;st.ink||=[];
@@ -2594,6 +2617,15 @@ function sayIt(v){
   const tr=!ok&&v.trim().toLocaleLowerCase('tr')===DRAW[x.w][1];if(tr){st={k:st.k||0,t:v.trim(),tr};gamesDraw();return}
   if(!ok&&k<5){st={k,t:v.trim()};gamesDraw();return}
   funSave((f,m)=>{f.h[x.t]=[+ok,k];if(ok)pay(m,5)},300);st={r:{...x,ok}};gamesDraw();$('dgames').scrollTop=0;
+}
+function sayWord(v){
+  const Z=nowOf(chain),w=v.trim().toLocaleLowerCase('en').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'');if(!Z.mine||!w||!words)return;
+  const bad=!/^[a-z]+$/.test(w)?'Tek kelime yaz, sadece harf olsun.':w.length<3?'En az 3 harfli olsun.':Z.need&&w[0]!==Z.need?`${Z.need.toUpperCase()} ile başlaması lazım.`:Z.l.some(x=>x.w===w)?`${w} bu zincirde söylendi, başka bir tane bul.`:!words.includes(`\n${w}\n`)&&!MEAN.has(w)?`${w} sözlükte yok. Yazımını kontrol et.`:'';
+  // words.txt: önce yaygın kelimeler, # işaretinden sonra nadirler. Nadir kelime çoğu zaman yazım yanlışıdır, bir kez sorulur.
+  const rare=!bad&&!MEAN.has(w)&&words.indexOf(`\n${w}\n`)>words.indexOf('#');
+  if(rare&&st.rare!==w){st.rare=w;st.msg=$('zmsg').textContent=`${w} çok nadir bir kelime. Yazımını kontrol et, eminsen bir daha Söyle'ye bas.`;$('zw').focus();return}
+  if(bad){st.msg=bad;$('zmsg').textContent=bad;$('zw').focus();return}
+  $('zw').blur();funSave((f,m)=>{f.z={...f.z,[Z.i]:[...(f.z?.[Z.i]||[]),w]};pay(m,(Z.l.length+1)%10?1:6)},300);st={};gamesDraw();$('dgames').scrollTop=0;
 }
 function flip2(j){
   const M=nowOf(match);if(st.lock||!M.mine||M.open.has(j))return;const o=st.o=[...(st.o||[]),j];if(o.length<2){gamesDraw();return}
@@ -2614,6 +2646,9 @@ $('gmbox').onclick=e=>{
     else if(has_('past')){const d=DID[st.v[1]];if(D.past===d.p){st.past=true;st.no=''}else st.no=D.past}
     else if(has_('v')){st.v=[...(st.v||[]),+D.v];
       if(st.v.length===3){const S=nowOf(tale),v=st.v,end=S.l.length===TALE-1;funSave((f,m)=>{f.s[S.i]=[...(f.s[S.i]||[]),v];if(end)pay(m,10)},300);st=end?{i:S.i,paid:true}:{}}}
+  }else if(gv==='chain'){
+    if(has_('dict')){wordsBad=false;loadWords()}else if(has_('hint'))st.h=(st.h||0)+1;
+    else if(has_('pes')){if(!st.pes)st.pes=true;else{const Z=nowOf(chain);funSave(f=>{f.z={...f.z,[Z.i]:[...(f.z?.[Z.i]||[]),'!']}},300);st={}}}
   }else if(gv==='match'){if(has_('c')){flip2(+D.c);return}if(has_('new'))st={}}
   else{
     if(has_('w'))st={w:+D.w,c:0,ink:[]};else if(has_('mix'))st={mix:(st.mix||0)+1};else if(has_('ok'))st={};
@@ -2634,7 +2669,7 @@ $('dgames').onclose=()=>{gv='';st={};bun()};
 // Pencere açıkken karşı tarafın hamlesi 10 saniyede bir yoklanır (en fazla 10 dakika)
 setInterval(()=>{if(!$('dgames').open||document.hidden||ticks++>60||st.ink||st.lock)return;sync()},10000);
 // Sunucudan yeni bilgi gelince: çizim, açık kart ya da yarım cümle varsa ekrana dokunulmaz
-const gamesFresh=()=>{if($('dgames').open&&!st.ink&&!st.lock&&!st.o?.length&&!st.v?.length&&!st.r&&st.r!==0&&!st.k&&!st.tr&&!/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName))gamesDraw()};
+const gamesFresh=()=>{if($('dgames').open&&!st.ink&&!st.lock&&!st.o?.length&&!st.v?.length&&!st.r&&st.r!==0&&!st.k&&!st.tr&&!$('zw')?.value&&!/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName))gamesDraw()};
 $('play').onclick=()=>{$('dgames').close();gameStart()};$('gquit').onclick=()=>{gm=null;toHub()};
 
 // Kaldığı yer. İlk sürümde tek test vardı: yarım kalan ya da biten seviye testi doğrudan açılır.
