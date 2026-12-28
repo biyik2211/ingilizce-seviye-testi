@@ -122,7 +122,7 @@ label{display:block;font-weight:600;margin:22px 0 6px}
 #duo table{width:100%;border-collapse:collapse;font-size:16px}
 #duo th,#duo td{text-align:left;padding:10px 8px 10px 0;border-top:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
 #duo thead th{border-top:0;font-size:15px;color:var(--soft)}
-#duo th:first-child{width:42%}
+#duo th:first-child{width:36%}#duo td,#duo thead th{overflow-wrap:normal}#duo .sub th{padding-top:18px;border-top:0;color:var(--soft);font-size:15px}#duo h3{margin:8px 0 0}#duo.fresh>h3{order:-2;margin:0}#duo.fresh>#duoitems{order:-1}
 .card{border:2px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:6px}
 .card small{font-size:15px;color:var(--soft)}
 .new{background:var(--sun);color:#111a3a;border-radius:8px;padding:2px 8px;font-size:14px;font-weight:600;margin-right:6px}
@@ -298,7 +298,7 @@ label{display:block;font-weight:600;margin:22px 0 6px}
 <button data-p="pbook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></svg>Defter</button>
 </nav>
 <dialog class="sheet" id="dmenu" aria-label="Menü"><header><h2 tabindex="-1" autofocus>Birlikte</h2><button class="ghost" data-x>Kapat</button></header>
-<div id="duo"><table><thead></thead><tbody></tbody></table><div id="duoitems"></div></div>
+<div id="duo"><table><thead></thead><tbody></tbody></table><button class="ghost" id="duomore" hidden></button><h3>Paylaşılan notlar</h3><div id="duoitems"></div></div>
 <div id="namebox"><label for="name">Adın (sadece bu telefonda görünür)</label><input id="name" maxlength="30" autocomplete="off"></div>
 <p class="soft" id="saved"></p>
 <p class="soft" id="priv">Yazdıkların sadece bu telefonda durur, sen göndermeden kimse görmez.</p></dialog>
@@ -2072,7 +2072,7 @@ const hash=x=>{let h=0;for(const c of x)h=h*31+c.codePointAt(0)|0;return h};
 const isNew=x=>seen.m[x.k]!==hash(x.text);
 const ago=ts=>{if(!ts)return'henüz yok';const d=x=>new Date(x).setHours(0,0,0,0),n=Math.round((d(Date.now())-d(ts))/864e5);return n<1?'bugün':n===1?'dün':n+' gün önce'};
 const about=(id,kind,i)=>{const x=ALL.find(x=>x.id===id);return x?.Q[i]?`<small><span lang="en">${x.name}</span>, soru ${i+1}${kind==='u'?' · anlamadı':' · düşüncesi'}</small><b lang="en">${esc(x.Q[i].q.replace('___','_____'))}</b>`:''};
-let shown=[],duoSeen=false;
+let shown=[],duoSeen=false,duoAll=false;
 function answersToMe(){
   return Object.entries(pa.rep||{}).filter(e=>String(e[1]).trim()).map(([k,text])=>{
     const[id,kind,i]=k.split(':');let mine;
@@ -2082,14 +2082,22 @@ function answersToMe(){
 }
 function duo(){
   shown=[];$('bduo').hidden=true;if(!pa)return;
-  const cell=(o,x)=>!o||!o.f&&!o.n?'başlamadı':o.f?x.ch?`✓ ${o.r} puan`:`✓ ${o.r} / ${x.Q.length}`:`${o.n} / ${x.Q.length} çözdü`;
-  const last=Math.max(b.ts,...ALL.map(x=>read(x.key)?.ts||0));
+  const cell=(o,x)=>!o||!o.f&&!o.n?'başlamadı':o.f?x.ch?`✓ ${o.r||0} puan`:`✓ ${o.r||0} / ${x.Q.length}`:`${o.n} / ${x.Q.length} çözdü`;
+  const M=mb(),H=pb(),k=day(),md=M.days[k]||{},hd=H.days[k]||{},seenAt=o=>Math.max(0,...Object.keys(o.days).map(d=>new Date(d+'T00:00').getTime()));
+  const last=Math.max(b.ts,seenAt(M),...ALL.map(x=>read(x.key)?.ts||0)),hisLast=Math.max(pa.last||0,seenAt(H));
+  const plan=d=>{const n=planOf(d).filter(Boolean).length;return n===3?'✓ 3 / 3':n+' / 3'},asked=d=>d.q?`${d.q}, ${d.r||0} doğru`:'0',talks=o=>Object.keys(o.sc).filter(id=>SCEN.some(c=>c.id===id)).length;
+  const row=(n,x,y,en)=>`<tr><th${en?' lang="en"':''}>${n}</th><td>${x}</td><td>${y}</td></tr>`,sub=n=>`<tr class="sub"><th colspan="3">${n}</th></tr>`;
+  const done=ALL.map(x=>({x,o:load(x),p:pa.tests[x.id]})).filter(y=>y.o.f||y.o.a.some(has)||y.p?.f||y.p?.n).sort((p,q)=>(q.o.a.some(has)?q.o.ts||0:0)-(p.o.a.some(has)?p.o.ts||0:0));
+  const line=y=>row(y.x.tt?`${TOPIC[y.x.tt][0]} · Test ${y.x.no}`:y.x.name,cell({f:y.o.f,n:y.o.a.filter(has).length,r:total(y.x,y.o)},y.x),cell(y.p,y.x),!y.x.tt),few=duoAll?done:done.slice(0,8);
   $('duo').querySelector('thead').innerHTML=`<tr><th></th><th>Sen</th><th>${esc(pa.name)}</th></tr>`;
-  $('duo').querySelector('tbody').innerHTML=T.filter(x=>!x.ch&&(load(x).a.some(has)||load(x).f||pa.tests[x.id]?.n||pa.tests[x.id]?.f)).map(x=>{const o=load(x);return`<tr><th lang="en">${x.name}</th><td>${cell({f:o.f,n:o.a.filter(has).length,r:total(x,o)},x)}</td><td>${cell(pa.tests[x.id],x)}</td></tr>`}).join('')+`<tr><th>Son çalışma</th><td>${ago(last)}</td><td>${ago(pa.last)}</td></tr>`;
+  $('duo').querySelector('tbody').innerHTML=sub('Bugün')+row('Günün planı',plan(md),plan(hd))+row('Çözülen soru',asked(md),asked(hd))+row('Kazanılan yıldız',dayStars(md)+' ⭐',dayStars(hd)+' ⭐')
+    +sub('Toplam')+row('Biten test',done.filter(y=>y.o.f).length,done.filter(y=>y.p?.f).length)+row('Biten senaryo',`${talks(M)} / ${SCEN.length}`,`${talks(H)} / ${SCEN.length}`)+row('Son giriş',ago(last),ago(hisLast))
+    +(done.length?sub('Testler')+few.map(line).join(''):'');
+  $('duomore').hidden=done.length<=8;$('duomore').textContent=duoAll?'Daha az göster':`Bütün testleri göster (${done.length})`;
   const back=answersToMe(),badge=x=>isNew(x)?'<span class="new">Yeni</span>':'';
   shown=[...back,...pa.items];const n=shown.filter(isNew).length;
-  $('bduo').hidden=!n;$('bduo').innerHTML=`${n}<span class="sr"> yeni</span>`;
-  $('duoitems').innerHTML=(shown.length?'':`<p class="soft">Paylaşılan notlar burada görünür. Defterindeki bir notu göndermek için altındaki "${esc(pa.with)} paylaş" butonuna dokun.</p>`)
+  $('bduo').hidden=!n;$('duo').classList.toggle('fresh',n>0);$('bduo').innerHTML=`${n}<span class="sr"> yeni</span>`;
+  $('duoitems').innerHTML=(shown.length?'':`<p class="soft">Henüz paylaşılan not yok. Defterindeki bir notu göndermek için altındaki "${esc(pa.with)} paylaş" butonuna dokun.</p>`)
     +back.map(x=>`<div class="card"><div>${badge(x)}${x.head}</div>${flat(x.mine)?`<p class="mine">${esc(flat(x.mine))}</p>`:''}<p><b>${esc(pa.name)}:</b> ${esc(flat(x.text))}</p></div>`).join('')
     +pa.items.map(x=>`<div class="card"><div>${badge(x)}${x.kind==='b'?`<small>${esc(pa.name)}, defterinden</small>`:about(x.test,x.kind,x.i)}</div><p class="mine">${flat(x.text)?esc(flat(x.text)):'Sadece işaretledi, not yazmadı.'}</p><textarea rows="2" data-k="${esc(x.k)}" aria-label="Cevabın" placeholder="Cevap yaz (isteğe bağlı)">${esc(rep.m[x.k]||'')}</textarea></div>`).join('');
 }
@@ -2636,10 +2644,11 @@ const today=x=>x.days[day()]??={};
 function bunSave(f){const x=structuredCopy(mb());f(x);rep.m.bun=x;rep.ts=Date.now();write('en-rep',rep);queue()}
 const structuredCopy=o=>JSON.parse(JSON.stringify(o));
 const testStars=(x,f,r)=>!f?0:x.ch?5+Math.round((r||0)/10):(isSV(x)?10:5)+(r||0);
+const dayStars=d=>(d.v||0)+Math.min(GMAX,d.g||0)+(d.c||0)+(d.p||0)+Math.min(FMAX,d.f||0)+(d.w||0)+(d.s||0)+(d.b||0)+(d.n||0);
 function stars(){
   const A=mb(),B=pb();let n=0;
   for(const x of ALL){const o=load(x),p=pa?.tests[x.id];n+=testStars(x,o.f,total(x,o))+testStars(x,p?.f,p?.r)+(o.f&&p?.f?5:0)}
-  for(const D of[A,B])for(const d of Object.values(D.days))n+=(d.v||0)+Math.min(GMAX,d.g||0)+(d.c||0)+(d.p||0)+Math.min(FMAX,d.f||0)+(d.w||0)+(d.s||0)+(d.b||0)+(d.n||0);
+  for(const D of[A,B])for(const d of Object.values(D.days))n+=dayStars(d);
   for(const d in A.days)if(B.days[d])n+=10; // ikisi de aynı gün uğradıysa
   return Math.max(0,n-(A.sp||0)-(B.sp||0));
 }
@@ -3509,7 +3518,8 @@ function planTest(){
   const l=[...S.filter(y=>y.ok<y.n&&y.ok/y.n<.8).sort((p,q)=>rate(p)-rate(q)),...S];
   return l.map(y=>open(y.k)).find(x=>x&&LEVEL[x.id][0]<=top)||l.map(y=>open(y.k)).find(Boolean);
 }
-const planDone=()=>{const d=mb().days[day()]||{};return[!!d.c,!!(d.t||d.p),!!(d.w||d.f)]};
+const planOf=d=>[!!d.c,!!(d.t||d.p),!!(d.w||d.f)],planDone=()=>planOf(mb().days[day()]||{});
+$('duomore').onclick=()=>{duoAll=!duoAll;duo()};
 function planStrip(){
   $('plan').hidden=!pa;if(!pa)return;
   const D=planDone(),n=D.filter(Boolean).length,i=D.indexOf(false);
