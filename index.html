@@ -226,6 +226,7 @@ label{display:block;font-weight:600;margin:22px 0 6px}
 .memo{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.memo button{position:relative;min-width:0;min-height:68px;padding:4px 2px;font-size:15px;line-height:1.15;overflow-wrap:anywhere;background:var(--pick);color:var(--ink);opacity:1}.memo small{color:var(--soft);font-size:15px}.memo .up{background:var(--sun);color:#111a3a}.memo .ok{background:none;border:2px solid var(--act)}.memo i{position:absolute;top:2px;right:5px;font-size:12px;font-style:normal}
 .paper{display:block;width:100%;max-width:min(100%,40dvh);margin:0 auto;aspect-ratio:1;background:#fff;border-radius:16px}.paper polyline{fill:none;stroke-linecap:round;stroke-linejoin:round}#paper{touch-action:none}#dgames{max-height:94dvh}.inks{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.inks button{min-height:52px;min-width:0;padding:4px 0;border-radius:12px;background:none;border:2px solid transparent;font-size:12px;line-height:1.1;display:grid;justify-items:center;align-content:center;gap:4px}.inks i{width:26px;height:26px;border-radius:50%;border:2px solid #fff;outline:1px solid var(--line)}.pens{display:grid;grid-template-columns:repeat(3,1fr) 1.3fr;gap:6px}.pens button{min-height:44px;min-width:0;padding:4px;font-size:14px;background:none;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;gap:6px}.pens i{border-radius:50%;background:currentColor;flex:none}.inks [aria-pressed=true],.pens [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.last{background:var(--pick);border-radius:16px;padding:14px;text-align:center}.last .big{font-size:32px}.last small,.last span{color:var(--soft)}.last a{color:inherit}.let{display:inline-block;min-width:40px;text-align:center;font-size:24px;background:var(--sun);color:#111a3a;border-radius:10px;padding:2px 8px}.links{display:flex;flex-wrap:wrap;gap:6px}.lk{border:2px solid var(--line);border-radius:10px;padding:4px 10px;font-size:15px}.lk.me{background:var(--pick);border-color:var(--pick)}#gmbox a.go{color:#111a3a}#gform{display:grid;gap:10px}
 .ex{list-style:none;padding:0;display:grid;gap:10px}.ex li{background:var(--pick);border-radius:14px;padding:10px 14px}.ex .en{font-weight:400}.ex .en b{color:var(--act,inherit)}.ex span{display:block;color:var(--soft);font-size:15px}.ex s{opacity:.8}.ex div+div{margin-top:4px}
+.vids{display:grid;gap:8px}.vids a{display:grid;gap:2px;background:var(--pick);color:inherit;text-decoration:none;border-radius:14px;padding:12px 14px;min-height:52px}.vids b{color:var(--act)}.vids span{font-size:15px;color:var(--soft)}#ttests,#tvids{scroll-margin-top:12px;outline:0}.topics i{font-style:normal}
 .topics{display:grid;gap:8px}.topics button{display:grid;grid-template-columns:1fr auto;gap:0 12px;text-align:left;align-items:center;background:var(--pick);border:0;padding:10px 14px}.topics span{font-size:15px;color:var(--soft);font-weight:400;grid-row:2}.topics em{grid-column:2;grid-row:1/3;font-style:normal;font-weight:700;color:var(--act)}
 #place{border:2px solid var(--line);border-radius:18px;padding:0 12px;margin-bottom:18px}
 #place summary{cursor:pointer;padding:12px 4px;min-height:48px}#place summary b{font-size:18px}#place summary span{display:block;color:var(--soft);font-size:15px}
@@ -334,7 +335,7 @@ label{display:block;font-weight:600;margin:22px 0 6px}
 <div id="plres" hidden></div>
 <p id="how">Açıklamaları oku, anlamadıklarını işaretle, sonra aşağıdaki butonla gönder. Bu kod, düşüncelerin ve soruların tek mesajda gider.</p>
 <p id="code" translate="no"></p>
-<button class="ghost" id="home">Ana ekrana dön</button>
+<button class="go" id="tnext" hidden></button><button class="ghost" id="home">Ana ekrana dön</button>
 </div></div>
 <main class="in"><h2>Cevapların ve açıklamaları</h2><ol id="list"></ol></main>
 <div class="foot" id="sendbar"><div class="in"><button class="ghost" id="copy">Kopyala</button><a class="go" id="wa" target="_blank" rel="noopener">WhatsApp ile gönder</a></div></div></section>
@@ -1234,6 +1235,731 @@ d:[
 ["Our house ___ in 1990.",["is building","was built","built","has build"],"B","Yapıldı: was built."]]
 },XT=Object.entries(EXTRA).map(([k,l])=>({id:'X'+k.toUpperCase(),key:'-',name:TOPIC[k][0],xt:true,Q:l.map(([q,o])=>({q,o,k,h:q.includes('___')?C:'Doğru cevabı seç.'})),K:l.map(r=>[r[2],r[3]])}));
 for(const x of XT)LEVEL[x.id]='kfd'.includes(x.Q[0].k)?[0,1]:[0,0];
+// Konu testleri: Defter > Konular'da açılır, her konuda 4 test. Kaydı normal test gibi tutulur (KB1: b konusunun 1. testi).
+// Soru sırası ve şıklar değişirse eski cevaplar kayar: sadece sona test eklenir.
+const TOPTEST={
+b:[
+["Hello, I am...",[
+qc("Hello! I ___ Elif.",["is","are","am","be"],'C',"I ile am gelir: Ben Elif'im."),
+qc("Tom ___ my brother.",["am","is","are","be"],'B',"Tom tek kişi (he), o yüzden is."),
+qw("Boşluğa am, is ya da are yaz.","We ___ happy today.","are","We (biz) ile are gelir: Bugün mutluyuz."),
+qc("The cat ___ under the bed.",["am","be","are","is"],'D',"Tek kedi (it): is. Kedi yatağın altında."),
+qf("\"I is hungry.\" is correct.",0,"I ile is kullanılmaz. Doğrusu: I am hungry (Acıktım)."),
+qc("Ali and Ben ___ friends.",["are","be","am","is"],'A',"İki kişi (they) olduğu için are."),
+qp("Match the start and the end.",[["I","am a nurse."],["My dad","is a driver."],["The boys","are students."],["You","are a good friend."]],'3241',"Özneye göre am, is, are seçilir; cümlenin anlamı da uymalı."),
+qc("It ___ a sunny day.",["is","are","be","am"],'A',"It ile is gelir: Güneşli bir gün.")]],
+["This or these?",[
+qc("___ are my new socks.",["It","She","These","This"],'C',"Çoraplar çoğul ve are var: These (bunlar)."),
+qc("___ is my bedroom.",["This","Those","They","These"],'A',"Tek oda ve is var: This (bu)."),
+qw("Boşluğa am, is ya da are yaz.","My grandparents ___ very kind.","are","Grandparents (büyükanne ve büyükbaba) çoğuldur: are."),
+qc("Lucy ___ at home. She's at school.",["isn't","don't","aren't","am not"],'A',"Lucy tek kişi: isn't. Evde değil, okulda."),
+qp("Match the question and the answer.",[["Are you cold?","Yes, I am."],["Is he a chef?","Yes, he is."],["Is it your hat?","No, it isn't."],["Are they here?","No, they aren't."]],'2314',"Cevapta sorudaki özneye uygun zamir ve fiil kullanılır."),
+qc("___ your soup hot?",["Am","Is","Are","Do"],'B',"Soup tek ve sayılmayan bir isim: Is. Soruda başa geçer."),
+qm("Which sentences are correct?",["My nose is cold.","The eggs is fresh.","You is my hero.","I are busy.","The children are noisy."],'AE',"Tekil özneye is, çoğul özneye ve you'ya are, I'ya am gelir."),
+qc("I ___ not a morning person!",["is","are","do","am"],'D',"I am not: Ben sabah insanı değilim.")]],
+["There is, there are",[
+qc("There ___ a spider in the bath!",["am","are","be","is"],'D',"Tek örümcek: there is (küvette bir örümcek var)."),
+qc("There ___ two parks near my flat.",["is","are","am","be"],'B',"İki park çoğuldur: there are."),
+qw("Boşluğa am, is ya da are yaz.","There ___ some juice in the glass.","is","Juice (meyve suyu) sayılmaz, tekil gibi davranır: there is."),
+qc("___ there any biscuits in the box?",["Are","Am","Is","Do"],'A',"Biscuits çoğul: Are there ...? (Kutuda bisküvi var mı?)"),
+qf("\"There is a big dog in the garden.\" is correct.",1,"Doğru. Tek köpek için there is denir. Bahçede büyük bir köpek var."),
+qc("There ___ any milk in the fridge.",["aren't","don't","isn't","am not"],'C',"Milk sayılmaz: there isn't any milk (hiç süt yok)."),
+qp("Match the two halves.",[["There is","a banana here."],["There are","five chairs."],["Is there","a bank near here?"],["Are there","any shops?"]],'1324',"Tekilde there is, çoğulda there are; soruda is / are başa geçer."),
+qw("Boşluğa am, is ya da are yaz.","How many students ___ there in your class?","are","How many ile çoğul isim gelir: are there (kaç öğrenci var?).")]],
+["Short answers and questions",[
+qc("Where ___ my glasses? I can't see!",["are","is","am","be"],'A',"Glasses (gözlük) İngilizcede hep çoğuldur: are."),
+qc("Are you and Mert brothers? Yes, ___.",["you are","we do","we are","they are"],'C',"\"Sen ve Mert\" sorusuna \"biz\" diye cevap verilir: Yes, we are."),
+qw("am, is, are fiilinin olumsuzunu yaz.","My parents ___ at work today. It's Sunday.","aren't","Parents çoğul: aren't (are not). Bugün pazar, işte değiller.",["are_not"]),
+qm("Which questions are correct?",["How old is your sister?","Why are you so happy?","Is your coffee cold?","Where is your shoes?","Are he your boss?"],'ABC',"Soruda am, is, are özneden önce gelir ve özneye uyar."),
+qc("The news ___ very good today!",["are","be","am","is"],'D',"News (haber) sonunda s olsa da tekildir: is."),
+qc("What time ___ it?",["does","is","am","are"],'B',"Saat sorarken: What time is it?"),
+qp("Match the question and the answer.",[["How are you?","I'm fine, thanks."],["How old are you?","I'm twenty."],["Where are you?","I'm in the kitchen."],["Who is that?","That's my aunt."]],'3142',"Soru kelimesi cevabın türünü gösterir: hal, yaş, yer, kişi."),
+qc("Everyone ___ ready. Let's go!",["is","be","am","are"],'A',"Everyone (herkes) tekil kabul edilir: is.")]]],
+g:[
+["Every day",[
+qc("I ___ breakfast every morning.",["have","having","am have","has"],'A',"I ile fiil yalın kalır: have breakfast (kahvaltı yapmak)."),
+qc("Emma ___ milk every night.",["drinking","is drink","drinks","drink"],'C',"Emma = she, fiile -s gelir."),
+qw("Parantezdeki fiili doğru yaz.","Ben ___ (play) tennis on Sundays.","plays","Ben = he: play fiiline -s gelir. On Sundays pazarları demek."),
+qc("Cats ___ fish.",["like","liking","likes","is like"],'A',"Cats çoğul (they), fiil -s almaz."),
+qf("\"My dad cooks dinner every Friday.\" is correct.",1,"Doğru. My dad = he, fiil -s alır: cooks. Babam her cuma akşam yemeği pişirir."),
+qc("We ___ in a small house.",["is live","living","lives","live"],'D',"We ile fiil yalın: Küçük bir evde yaşıyoruz."),
+qp("Match the person and the job.",[["A baker","makes bread."],["A teacher","teaches children."],["A pilot","flies planes."],["A farmer","grows vegetables."]],'3142',"Tek kişi olduğu için fiiller -s ya da -es alır."),
+qc("The shop ___ at nine every day.",["is open","opens","open","opening"],'B',"The shop = it: opens. Dükkan her gün dokuzda açılır.")]],
+["He, she, it",[
+qc("Selin ___ her teeth twice a day.",["brushing","brush","brushs","brushes"],'D',"Sh ile biten fiile -es gelir: brushes."),
+qc("Tom ___ TV after dinner every evening.",["watching","watch","watches","watchs"],'C',"Ch ile biten fiile -es gelir: watches."),
+qw("Parantezdeki fiili doğru yaz.","My little sister ___ (cry) a lot.","cries","Sessiz harf + y ile biten fiilde y düşer, -ies gelir: cries."),
+qc("My parents ___ up early.",["getting","get","gets","is get"],'B',"Parents çoğul (they): get up (kalkmak)."),
+qm("Which sentences are correct?",["She does yoga on Mondays.","The baby sleeps a lot.","Ali and Elif walk to school.","He gos to the gym.","The birds sings in the morning."],'ABC',"He, she, it -s ya da -es alır; çoğul özne almaz. Go: goes, do: does."),
+qc("Lucy ___ a blue bike.",["has","haves","having","have"],'A',"Lucy = she: have yerine has."),
+qw("Parantezdeki fiili doğru yaz.","Ben ___ (study) English at night.","studies","Study sessiz harf + y ile biter: studies."),
+qp("Match the start and the end.",[["The sun","rises in the east."],["Fish","live in water."],["A cow","gives us milk."],["Bees","make honey."]],'3412',"Tekil öznede fiil -s alır, çoğul öznede (fish, bees) almaz.")]],
+["Don't and doesn't",[
+qc("Mert ___ like onions.",["don't","not","doesn't","isn't"],'C',"He ile olumsuz doesn't olur: Mert soğan sevmez."),
+qc("We ___ work at weekends.",["don't","aren't","not","doesn't"],'A',"We ile olumsuz don't olur."),
+qw("Parantezdeki fiili doğru yaz.","My dog doesn't ___ (like) baths.","like","Doesn't gelince fiil yalın kalır, -s almaz."),
+qc("___ your brother play the guitar?",["Has","Does","Do","Is"],'B',"Your brother = he: soru does ile başlar."),
+qf("\"She doesn't drinks coffee.\" is correct.",0,"Doesn't sonrasında fiil yalın: She doesn't drink coffee."),
+qc("___ you usually walk to work?",["Are","Is","Does","Do"],'D',"You ile soru do ile başlar."),
+qp("Match the question and the answer.",[["Do you like soup?","Yes, I do."],["Does he smoke?","No, he doesn't."],["Does she drive?","Yes, she does."],["Do they ski?","No, they don't."]],'1432',"Kısa cevapta sorudaki do / does ve özneye uygun zamir kullanılır."),
+qw("Parantezdeki fiili olumsuz yaz.","I ___ (not / understand) this word. Can you help me?","don't_understand","I ile olumsuz: don't + yalın fiil.",["do_not_understand"])]],
+["Always, sometimes, never",[
+qc("She ___ late for work. She is very careful.",["doesn't never","never does","never is","is never"],'D',"Never, am / is / are fiilinden sonra gelir: She is never late."),
+qc("I ___ coffee after lunch.",["am usually drink","drink usually","usually drink","usually drinks"],'C',"Usually (genellikle) asıl fiilden önce gelir."),
+qw("do ya da does yaz.","How often ___ your mum go to the market?","does","Your mum = she: soruda does kullanılır."),
+qc("Water ___ at 100 degrees.",["is boil","boil","boiling","boils"],'D',"Bilimsel gerçekler geniş zamanla söylenir: boils (kaynar)."),
+qm("Which sentences are correct?",["My cat never don't run.","Tom sometimes forgets his keys.","Does Emma works on Saturdays?","He always is hungry.","Do your friends often visit you?"],'BE',"Sıklık kelimesi asıl fiilden önce, is'ten sonra gelir; does varsa fiil yalın kalır."),
+qc("Where ___ your aunt live?",["do","does","is","are"],'B',"Your aunt = she ve asıl fiil live: does."),
+qc("The last bus ___ at midnight every night.",["leaves","leave","leaving","is leave"],'A',"Tarifeler geniş zamanla söylenir: The last bus = it, leaves."),
+qp("Match the word and its meaning.",[["always","her zaman"],["sometimes","bazen"],["never","hiçbir zaman"],["often","sık sık"]],'4213',"Sıklık kelimeleri geniş zamanın ipuçlarıdır.")]]],
+n:[
+["Right now",[
+qc("I ___ a sandwich now.",["eat","is eating","eating","am eating"],'D',"Now (şimdi): I ile am + -ing."),
+qc("Look! The dog ___ in the garden.",["are running","running","run","is running"],'D',"Look! şu anı gösterir: The dog = it, is running."),
+qw("Parantezdeki fiili am / is / are + -ing ile yaz.","Elif ___ (sing) in the shower right now.","is_singing","Right now: is + singing. Duşta şarkı söylüyor.",["'s_singing"]),
+qc("The boys ___ football at the moment.",["is playing","playing","are playing","play"],'C',"The boys çoğul: are + playing."),
+qf("\"She sleeping now.\" is correct.",0,"-ing tek başına olmaz: She is sleeping now."),
+qc("Shh! Grandpa ___.",["is sleeping","sleeping","sleep","are sleeping"],'A',"Shh! şu an uyuduğunu gösterir: is sleeping."),
+qp("Match the sound and the action.",[["Woof, woof!","The dog is barking."],["Ha ha ha!","Someone is laughing."],["Ring, ring!","The phone is ringing."],["Splash!","A child is swimming."]],'3412',"Şu an duyulan sesler is + -ing ile anlatılır."),
+qc("We ___ a film now.",["is watching","are watching","watch","watching"],'B',"We ile are + -ing.")]],
+["Spelling -ing",[
+qc("Ben ___ a cake at the moment.",["is makeing","is makking","are making","is making"],'D',"Make sonundaki e düşer: making."),
+qc("Listen! Emma ___ the piano.",["play","are playing","is playing","plaing"],'C',"Listen! şu anı gösterir. Play: playing, y kalır."),
+qw("Parantezdeki fiili am / is / are + -ing ile yaz.","Tom ___ (swim) in the sea now.","is_swimming","Swim tek sesli + tek sessizle biter: m ikilenir, swimming.",["'s_swimming"]),
+qc("Why ___ you wearing two hats?",["do","are","is","am"],'B',"Wearing görünce am, is, are gerekir; you ile are."),
+qm("Which words are spelled correctly?",["writing","stoping","comeing","sitting","running"],'ADE',"E düşer: coming, writing. Tek sessiz ikilenir: sitting, running, stopping."),
+qc("The baby ___ on the floor right now.",["is sitting","sit","are sitting","is siting"],'A',"Sit: t ikilenir, sitting. The baby tekil: is."),
+qw("Parantezdeki fiili am / is / are + -ing ile yaz.","Look! The girls ___ (dance) on the table!","are_dancing","The girls çoğul: are. Dance sonundaki e düşer: dancing.",["'re_dancing"]),
+qp("Match the verb and its -ing form.",[["write","writing"],["get","getting"],["lie","lying"],["read","reading"]],'3214',"E düşer, bazı sessizler ikilenir, ie ise y olur: lying.")]],
+["Questions and negatives",[
+qc("___ your mum cooking now?",["Is","Do","Are","Does"],'A',"Your mum = she ve cooking var: Is."),
+qc("I ___ crying. I'm cutting onions!",["not","am not","don't","isn't"],'B',"I ile olumsuz: am not + -ing. Ağlamıyorum, soğan doğruyorum!"),
+qc("What ___ the children doing?",["do","does","are","is"],'C',"The children çoğul: are."),
+qw("Parantezdeki fiili am / is / are + -ing ile yaz.","It ___ (not / snow) now. The sun is out.","isn't_snowing","It ile olumsuz: isn't + snowing.",["'s_not_snowing","is_not_snowing"]),
+qp("Match the question and the answer.",[["Are you working?","No, I'm on holiday."],["Is he driving?","No, he's on a bus."],["What is she doing?","She's painting."],["Where are they going?","To the beach."]],'2341',"Soruyu özneye ve soru kelimesine göre eşleştir."),
+qc("Is Lucy having a shower? Yes, ___.",["she does","she is","she has","it is"],'B',"Is ile sorulan soruya is ile cevap verilir: Yes, she is."),
+qf("\"Where are you going?\" is correct.",1,"Doğru. Soruda are özneden önce gelir. Nereye gidiyorsun?"),
+qc("Why ___ laughing at me?",["do they","they are","is they","are they"],'D',"Soruda are, they'den önce gelir: Why are they laughing?")]],
+["Now or every day?",[
+qc("Ali usually wears jeans, but today he ___ a suit.",["is wearing","are wearing","wear","wears"],'A',"Usually genelde, today bugünkü durum: is wearing."),
+qc("My dad ___ to work every day, but he is walking now.",["drive","driving","drives","is driving"],'C',"Every day alışkanlık: geniş zaman, drives."),
+qw("Parantezdeki fiili am / is / are + -ing ile yaz.","Please be quiet. I ___ (try) to sleep.","am_trying","Şu an uyumaya çalışıyorum: am trying. Y düşmez.",["'m_trying"]),
+qc("I ___ what you mean now.",["understands","am understanding","understanding","understand"],'D',"Understand (anlamak) bir durum fiilidir, now olsa da -ing almaz."),
+qm("Which sentences are about now?",["We go to bed at eleven every night.","Look, he is climbing the tree!","She plays chess on Fridays.","Birds fly south every winter.","I'm waiting for the bus at the moment."],'BE',"Şu an: am / is / are + -ing. Every ya da on Fridays alışkanlık bildirir."),
+qc("Don't take the umbrella. It ___ now.",["aren't raining","don't rain","doesn't rain","isn't raining"],'D',"Now: it ile isn't raining (artık yağmıyor)."),
+qc("___ you usually have tea, or are you trying something new today?",["Am","Do","Does","Are"],'B',"Usually alışkanlık sorar ve fiil yalın (have): Do."),
+qp("Match the start and the end.",[["Every day I","walk to school."],["Every day Tom","takes the bus."],["Right now I","am packing my bag."],["Right now Tom","is having a bath."]],'2413',"Every day geniş zaman, right now şu anki zaman ister; I ve Tom'a göre fiil değişir.")]]],
+z:[
+["I, you, he, she",[
+qc("My sister is a dentist. ___ works in a clinic.",["It","Her","She","He"],'C',"Kız kardeş, cümlenin öznesi: she."),
+qc("This is my phone. ___ is very old.",["He","They","She","It"],'D',"Tek bir eşya için it kullanılır."),
+qw("Boşluğa doğru zamiri yaz (parantezde Türkçesi).","___ (biz) are from Turkey.","we","Biz = we. Cümlede işi yapan kişi, yani özne."),
+qc("Ali and I are hungry. ___ want pizza.",["We","They","Us","He"],'A',"Ali ve ben = biz: we."),
+qf("\"Me am a student.\" is correct.",0,"Özne olarak me değil I kullanılır: I am a student."),
+qc("Tom and Ben are twins. ___ look the same.",["Them","They","He","We"],'B',"İki kişiden bahsediliyor, özne: they."),
+qp("Match the pronoun and the Turkish.",[["I","ben"],["you","sen"],["they","onlar"],["we","biz"]],'4321',"Özne zamirleri cümlede işi yapanı gösterir."),
+qc("Emma, ___ are a great cook!",["your","you","me","she"],'B',"Emma'ya sesleniliyor: you are (sen).")]],
+["My, your, his, her",[
+qc("I have a new bag. ___ bag is yellow.",["Me","I","Mine","My"],'D',"İsimden önce benim: my."),
+qc("Ben loves ___ motorbike.",["hers","his","him","he"],'B',"Ben erkek: onun = his."),
+qc("Lucy is looking for ___ glasses.",["her","he","she","hers"],'A',"Lucy kadın, isimden önce onun: her."),
+qw("Boşluğa doğru zamiri yaz (parantezde Türkçesi).","We love ___ (bizim) garden.","our","İsimden önce bizim: our."),
+qm("Which sentences are correct?",["Their car is new.","I like he shirt.","Is this your pen?","This is me house.","She name is Selin."],'AC',"İsimden önce my, your, his, her, their gibi sahiplik kelimesi gelir."),
+qc("The children are doing ___ homework.",["they","their","them","theirs"],'B',"Çocukların kendi ödevi: their."),
+qc("The bird is in ___ cage.",["his is","it","its","it's"],'C',"Hayvanın ya da eşyanın sahipliği its; it's ise it is demektir."),
+qp("Match the pronoun and its owner word.",[["I","my"],["he","his"],["she","her"],["they","their"]],'3214',"Her özne zamirinin bir sahiplik biçimi vardır.")]],
+["Me, him, her, them",[
+qc("Where is Mert? I can't see ___.",["they","him","himself","he"],'B',"Mert erkek, fiilden sonra onu: him."),
+qc("These cookies are great. Try ___!",["it","their","them","they"],'C',"Cookies çoğul, fiilden sonra onları: them."),
+qw("Boşluğa doğru zamiri yaz (parantezde Türkçesi).","My gran lives near ___ (biz).","us","Edattan (near) sonra we değil us gelir."),
+qc("Selin is nice. I like talking to ___.",["she","him","hers","her"],'D',"To'dan sonra ona (kadın): her."),
+qp("Match the subject and object forms.",[["I","me"],["he","him"],["we","us"],["they","them"]],'2413',"Fiilden ya da edattan sonra ikinci biçim kullanılır."),
+qc("Listen to ___! I'm telling the truth.",["me","mine","my","I"],'A',"Edattan sonra beni, bana: me."),
+qf("\"This present is for her.\" is correct.",1,"Doğru. For'dan sonra she değil her gelir. Bu hediye onun için."),
+qc("I've got a new puzzle. Do you want to do ___ with me?",["it","them","he","its"],'A',"Puzzle tek bir eşya: onu = it.")]],
+["Mine, yours, whose",[
+qc("___ jacket is this? It's Ali's.",["Who","Who's","Where","Whose"],'D',"Kimin olduğu whose ile sorulur."),
+qc("That umbrella isn't Tom's. It's ___.",["I","mine","my","me"],'B',"Arkasında isim yoksa benimki: mine."),
+qw("Boşluğa doğru zamiri yaz (parantezde Türkçesi).","I've got my ticket. Have you got ___ (seninki)?","yours","Arkasında isim yoksa seninki: yours."),
+qc("We paid for the sofa, so it's ___.",["us","our","ours","we"],'C',"Sofa bizimki: ours (arkasında isim yok)."),
+qm("Which sentences are correct?",["The house is their.","This seat is hers.","That is mine phone.","Whose shoes are these?","The red bike is his."],'BDE',"Mine, hers, his tek başına kullanılır; my, their ise isim ister."),
+qc("Emma and Ben say the dog is ___.",["their","theirs","them","they"],'B',"Arkasında isim yok, onlarınki: theirs."),
+qc("___ your best friend? Lucy is.",["Who's","Whose","Whom","Who"],'A',"Who's = who is (kim?). Whose ise kimin demektir."),
+qp("Match the two forms.",[["my","mine"],["your","yours"],["her","hers"],["our","ours"]],'4123',"İkinci biçim isimsiz, tek başına kullanılır.")]]],
+a:[
+["A, an and some",[
+qc("I eat ___ banana every morning.",["much","any","an","a"],'D',"Banana tek ve sessiz harfle başlıyor: a banana. Her sabah bir muz."),
+qc("Emma has got ___ orange in her bag.",["a","many","an","much"],'C',"Orange sesli harfle başlar: an orange, bir portakal."),
+qw("Boşluğa a ya da an yaz.","Tom has got ___ dog.","a","Dog tek ve sessiz harfle başlıyor: a dog, bir köpek."),
+qc("There are ___ biscuits on the plate. Take one!",["some","a","any","much"],'A',"Olumlu cümlede some kullanılır: some biscuits, birkaç bisküvi."),
+qf("\"I have a apple.\" is correct.",0,"Apple sesli harfle başlar, doğrusu: I have an apple."),
+qp("Match the two parts.",[["an","egg"],["a","sandwich"],["some","rice"],["two","bananas"]],'4312',"Egg için an, tek sandwich için a, sayılmayan rice için some, çoğul bananas için two gelir."),
+qc("Look! There's ___ elephant in the picture.",["an","a","some","many"],'A',"Elephant sesli harfle başlar: an elephant, bir fil."),
+qc("I'm thirsty. I want some ___.",["sandwich","juice","cup","biscuit"],'B',"Some arkasına sayılmayan ya da çoğul isim alır. Juice sayılmaz: some juice.")]],
+["How much? How many?",[
+qc("How ___ brothers has Ali got?",["any","many","a","much"],'B',"Brothers sayılır ve çoğuldur: how many, kaç tane."),
+qc("How ___ money is in your pocket?",["much","any","a","many"],'A',"Money İngilizcede sayılmaz: how much money."),
+qw("Boşluğa much ya da many yaz.","How ___ chairs are there in the room?","many","Chairs sayılır: how many chairs, kaç sandalye."),
+qc("How ___ is this T-shirt? It's ten pounds.",["old","many","much","long"],'C',"Fiyat sorarken how much kullanılır: ne kadar?"),
+qm("Which ones are correct?",["How many cats?","How many bread?","How many water?","How much milk?","How much books?"],'AD',"Milk sayılmaz (much), cats sayılır (many)."),
+qp("Match the question and the answer.",[["How many sisters?","Just one."],["How much is it?","Five pounds."],["How much sugar?","Two spoons."],["Days in a week?","Seven."]],'4132',"Kız kardeş sayısı, fiyat, şeker miktarı ve gün sayısı soruluyor."),
+qc("How many ___ do you want?",["butter","cheese","tomato","tomatoes"],'D',"How many arkasına çoğul isim alır: how many tomatoes."),
+qw("Boşluğa much ya da many yaz.","We haven't got ___ milk. Only one small glass.","much","Milk sayılmaz, olumsuz cümlede much: çok sütümüz yok.")]],
+["Some or any?",[
+qc("We haven't got ___ eggs. Let's go to the shop.",["much","any","some","a"],'B',"Olumsuz cümlede any: hiç yumurtamız yok."),
+qc("I've got ___ good news for you!",["many","a","some","any"],'C',"News sayılmaz, olumlu cümlede some news: iyi haberlerim var."),
+qc("Is there ___ cheese in the fridge?",["many","a few","an","any"],'D',"Cheese sayılmaz, soruda any kullanılır."),
+qw("Boşluğa some ya da any yaz.","There isn't ___ tea in my cup. It's empty!","any","Olumsuz cümlede any gelir: bardağımda hiç çay yok."),
+qf("\"I haven't got any money.\" is correct.",1,"Doğru. Olumsuz cümlede any gelir. Hiç param yok."),
+qc("Lucy has got ___ new friends at school.",["some","a","any","much"],'A',"Olumlu cümle ve çoğul isim: some new friends, birkaç yeni arkadaş."),
+qp("Match the two parts.",[["I've got some","apples."],["I haven't got","any time."],["She wants an","ice cream."],["There is a","cat outside."]],'2431',"Some çoğulla, any olumsuzda, an sesli harften önce, a sessiz harften önce gelir."),
+qw("Boşluğa some ya da any yaz.","I'm hungry. I'd like ___ soup, please.","some","Olumlu istek cümlesinde some: biraz çorba istiyorum.")]],
+["Shopping list",[
+qc("There isn't ___ bread. Can you buy a loaf?",["much","many","an","a"],'A',"Bread sayılmaz: much. Loaf somun demektir."),
+qc("We need a ___ of water for the picnic.",["bar","loaf","bottle","slice"],'C',"Su bottle (şişe) ile sayılır: a bottle of water."),
+qc("Can I have a ___ of cake, please?",["carton","glass","bottle","piece"],'D',"Pasta dilimle sayılır: a piece of cake."),
+qc("Mert eats ___ fruit. He loves it!",["lots","a lot of","a lot","many"],'B',"Fruit burada sayılmaz. Olumlu cümlede a lot of: bol bol."),
+qw("Boşluğa a ya da an yaz.","The film is about ___ old man and his parrot.","an","Old sesli harfle başladığı için an: an old man."),
+qm("Which words can come after 'many'?",["information","photos","people","homework","furniture"],'BC',"Many sayılan çoğul isimle kullanılır. Information, furniture ve homework sayılmaz."),
+qp("Match the food words.",[["a loaf of","bread"],["a bar of","chocolate"],["a cup of","coffee"],["a box of","matches"]],'3241',"Somun ekmek, bir tablet çikolata, bir fincan kahve, bir kutu kibrit."),
+qc("I only have ___ coins: two or three.",["a few","any","much","a little"],'A',"Coins sayılır: a few, birkaç. A little sayılmayanlar içindir.")]]],
+q:[
+["What, who, where",[
+qc("___ is in your bag? A book.",["Who","When","What","Where"],'C',"Cevap bir eşya: what (ne)."),
+qc("___ is at the door? It's Ben.",["Why","Where","When","Who"],'D',"Cevap bir kişi: who (kim)."),
+qw("Boşluğa doğru soru kelimesini yaz (cevaba bak).","___ are my keys? On the chair.","where","Cevap bir yer: where (nerede)."),
+qc("___ colour is your car? It's green.",["Who","What","Where","How"],'B',"Renk sorarken: What colour ...?"),
+qf("\"Who is your favourite food?\" is correct.",0,"Yiyecek kişi değildir: What is your favourite food?"),
+qc("___ is the party? On Saturday.",["Why","Who","When","What"],'C',"Cevap bir gün: when (ne zaman)."),
+qp("Match the question word and meaning.",[["who","kim"],["what","ne"],["where","nerede"],["when","ne zaman"]],'1342',"Temel soru kelimeleri."),
+qc("___ are you today? Very well, thank you.",["How","What","Who","Where"],'A',"Hal hatır sorarken how (nasıl) kullanılır.")]],
+["Answer first",[
+qc("___ do you get up? At seven.",["Who","When","Why","Where"],'B',"Cevap bir saat: when (ne zaman)."),
+qc("___ is Elif crying? Because her ice cream is on the floor.",["Who","Where","Why","When"],'C',"Cevap because ile başlıyor: why (neden)."),
+qw("Boşluğa doğru soru kelimesini yaz (cevaba bak).","___ do your parents live? In Bursa.","where","Cevap bir şehir: where (nerede)."),
+qc("___ do you spell your name? E, L, I, F.",["Why","What","How","Who"],'C',"Nasıl yazıldığı sorulur: How do you spell ...?"),
+qp("Match the question and the answer.",[["Where is Tom?","In the bathroom."],["When is lunch?","At one o'clock."],["Who is that man?","My uncle."],["Why are you tired?","I worked all night."]],'1432',"Yer, zaman, kişi ve sebep cevaplarına bak."),
+qc("___ do you eat for breakfast? Eggs and toast.",["What","Where","Who","Why"],'A',"Yenen şey sorulur: what (ne)."),
+qm("Which questions can you answer with a place?",["Where do you work?","When do you work?","Why is the bus late?","Who do you work with?","Where is the bus stop?"],'AE',"Yer cevabı where sorusuna verilir."),
+qc("___ do you usually sit next to in class? Mert.",["When","What","Why","Who"],'D',"Cevap bir kişi: who (kiminle yan yana).")]],
+["How much? How old?",[
+qc("___ is this T-shirt? Ten pounds.",["How many","How old","How much","How long"],'C',"Fiyat how much ile sorulur."),
+qc("___ brothers have you got? Two.",["How old","How many","How much","How often"],'B',"Sayılabilen isimlerde how many (kaç tane)."),
+qw("Boşluğa tek kelime yaz (cevaba bak).","How ___ is your grandpa? He's eighty.","old","How old: kaç yaşında."),
+qc("___ do you go swimming? Twice a week.",["How old","How long","How many","How often"],'D',"Cevap sıklık: how often (ne sıklıkta)."),
+qc("___ is your journey to work? Twenty minutes.",["How long","How often","How old","How many"],'A',"Cevap süre: how long (ne kadar sürer)."),
+qp("Match the question and the answer.",[["How tall is he?","One metre eighty."],["How far is it?","Five kilometres."],["How much is it?","Two pounds."],["How old is it?","A hundred years."]],'2413',"How'dan sonraki kelime cevabın türünü belirler: boy, mesafe, fiyat, yaş."),
+qf("\"How much money have you got?\" is correct.",1,"Doğru. Money sayılmaz, o yüzden how much. Ne kadar paran var?"),
+qw("Boşluğa tek kelime yaz (cevaba bak).","How ___ is the station? About two miles.","far","Mesafe how far (ne kadar uzak) ile sorulur.")]],
+["Which and whose",[
+qc("___ would you like, tea or juice?",["Who","Where","Whose","Which"],'D',"İki seçenek arasından soruluyor: which (hangisi)."),
+qc("___ socks are these? They're Ali's.",["Who","Who's","Which one","Whose"],'D',"Cevap sahiplik ('s): whose (kimin)."),
+qw("Boşluğa doğru soru kelimesini yaz (cevaba bak).","___ didn't you call me? My phone was dead.","why","Sebep anlatılıyor: why (neden)."),
+qc("___ kind of films do you like? Comedies.",["How","Who","What","Where"],'C',"Tür sorarken: What kind of ...?"),
+qm("Which questions are correct?",["What time does the film start?","Where she works?","Where does she work?","Why you are sad?","How old have you?"],'AC',"Soruda soru kelimesinden sonra yardımcı fiil, sonra özne gelir."),
+qc("___ was the weather like? Cold and windy.",["Why","What","Which","How"],'B',"What ... like? kalıbı \"nasıldı\" diye sorar. How ile like kullanılmaz."),
+qc("Who ___ this delicious cake? My aunt did.",["made","did made","do make","does made"],'A',"Who öznenin yerine geçerse did kullanılmaz: Who made ...?"),
+qp("Match the start and the end.",[["What time","is it now?"],["How many","eggs are there?"],["Whose","turn is it?"],["How much","sugar do you take?"]],'3142',"What time saat, how many sayılan, how much sayılmayan, whose sahiplik sorar.")]]],
+e:[
+["Where is it?",[
+qc("The cat is sleeping ___ the box.",["of","to","in","from"],'C',"Kutunun içinde: in the box."),
+qc("Your keys are ___ the floor.",["of","on","at","to"],'B',"Yerin yüzeyinde: on the floor, yerde."),
+qw("Boşluğa in, on ya da at yaz.","There is some money ___ my pocket.","in","Cebin içinde: in my pocket."),
+qc("Tom is waiting ___ the bus stop.",["of","from","to","at"],'D',"Bir nokta: at the bus stop, durakta."),
+qp("Match the preposition and its meaning.",[["under","altında"],["behind","arkasında"],["between","arasında"],["next to","yanında"]],'1342',"Yer bildiren temel kelimeler."),
+qc("One chair is left of the ball, one is right. The ball is ___ the two chairs.",["under","in","between","on"],'C',"İki şeyin arasında: between."),
+qf("\"There is a picture on the wall.\" is correct.",1,"Doğru. Resim duvarın yüzeyindedir: on the wall."),
+qc("A bird is flying ___ our heads.",["over","of","in","from"],'A',"Başımızın üstünden, değmeden: over.")]],
+["When is it?",[
+qc("My lesson is ___ Friday.",["at","in","to","on"],'D',"Günlerin önünde on: on Friday, cuma günü."),
+qc("Elif's birthday is ___ June.",["to","on","in","at"],'C',"Ayların önünde in: in June, haziranda."),
+qw("Boşluğa in, on ya da at yaz.","I get up ___ seven o'clock.","at","Saatlerin önünde at: at seven o'clock, saat yedide."),
+qc("I can't sleep ___ night.",["of","at","on","to"],'B',"Gece için kalıp: at night."),
+qm("Which ones are correct?",["on 2020","in winter","at Monday","in half past six","on Sunday"],'BE',"Mevsimde in, günde on kullanılır. Yılda in, saatte at gerekir."),
+qp("Match the time words.",[["at","five o'clock"],["on","Tuesday morning"],["in","the summer"],["from nine","to five"]],'1243',"Saatte at, gün adı varsa on, mevsimde in gelir. From ... to ... ise \"-den -e kadar\" demektir."),
+qc("We often go to the park ___ the weekend.",["at","of","to","in"],'A',"İngiliz İngilizcesinde at the weekend: hafta sonu."),
+qw("Boşluğa in, on ya da at yaz.","Ben was born ___ 2015.","in","Yılların önünde in kullanılır: in 2015.")]],
+["Go to, come from",[
+qc("Lucy walks ___ work every day.",["on","of","to","in"],'C',"Bir yere doğru gitmek: walk to work, işe yürümek."),
+qc("Where are you ___? I'm from Spain.",["to","of","in","from"],'D',"Nereli olduğunu sorarken from: Where are you from?"),
+qc("Listen ___ this song. It's great!",["to","for","on","at"],'A',"Listen her zaman to ile: listen to, -i dinlemek."),
+qw("Boşluğa in, at ya da to yaz.","I'm sleepy. I'm going ___ bed.","to","Yatmaya gitmek: go to bed."),
+qf("\"I arrive to home at six.\" is correct.",0,"Home önünde to kullanılmaz, doğrusu: I arrive home at six."),
+qc("Emma is talking ___ the phone.",["on","at","in","of"],'A',"Kalıp: on the phone, telefonda."),
+qp("Match the two parts.",[["Listen","to music."],["Wait","for the bus."],["Laugh","at the joke."],["Agree","with me."]],'2431',"Listen to dinlemek, wait for beklemek, laugh at gülmek, agree with katılmak."),
+qc("There's a good film ___ TV tonight.",["in","on","at","to"],'B',"Televizyonda derken on TV kullanılır.")]],
+["Good at, afraid of",[
+qc("Selin is very good ___ drawing.",["on","at","to","of"],'B',"Kalıp: good at, bir şeyde iyi olmak."),
+qc("My little brother is afraid ___ spiders.",["at","with","from","of"],'D',"Kalıp: afraid of, -den korkmak. Türkçedeki -den burada of olur."),
+qc("Ali is interested ___ old cars.",["for","at","in","on"],'C',"Kalıp: interested in, -e ilgi duymak."),
+qw("Boşluğa uygun edatı yaz (Türkçesi: -i beklemek).","I'm waiting ___ my friend.","for","Wait for, birini ya da bir şeyi beklemek."),
+qm("Which sentences are correct?",["He is very good of maths.","She is married to a doctor.","We are waiting to the train.","I'm tired of this rain.","I'm afraid from dogs."],'BD',"Married to, tired of, good at, wait for ve afraid of kalıplarını birlikte öğren."),
+qp("Match the word and its partner.",[["proud","of her son"],["angry","with me"],["different","from mine"],["famous","for its cheese"]],'2413',"Proud of gurur duymak, angry with kızgın olmak, different from farklı, famous for ünlü olmak."),
+qc("Thank you ___ the lovely present!",["for","of","at","to"],'A',"Bir şey için teşekkür ederken thank you for denir."),
+qw("Boşluğa uygun edatı yaz (Türkçesi: -e bağlı).","Can we have a picnic? It depends ___ the weather.","on","Depend on, -e bağlı olmak.",["upon"])]]],
+p:[
+["Yesterday",[
+qc("I ___ at home yesterday.",["be","am","were","was"],'D',"I için geçmişte was: dün evdeydim."),
+qc("We ___ football last Sunday.",["plays","played","play","playing"],'B',"Last Sunday geçmiştir, fiile -ed gelir: played."),
+qw("Parantezdeki fiili geçmiş zamanda yaz.","Emma ___ (clean) her room yesterday.","cleaned","Düzenli fiil: clean, cleaned."),
+qc("They ___ very happy at the party last night.",["did","was","were","are"],'C',"They için geçmişte were kullanılır."),
+qf("\"I watched a film last night.\" is correct.",1,"Doğru: last night geçmiştir ve watch düzenli fiildir, watched olur."),
+qp("Match the verb with its past.",[["go","went"],["see","saw"],["eat","ate"],["have","had"]],'3412',"Bunlar düzensiz fiillerdir, ezberlenir."),
+qc("Tom ___ to bed early last night.",["went","going","go","goes"],'A',"Go düzensizdir: went."),
+qw("Parantezdeki fiili geçmiş zamanda yaz.","It ___ (be) very cold yesterday.","was","It için am / is geçmişte was olur.")]],
+["Did you?",[
+qc("___ you sleep well last night?",["Are","Were","Do","Did"],'D',"Geçmiş soruda did gelir, fiil yalın kalır."),
+qc("I didn't ___ breakfast this morning.",["having","have","had","has"],'B',"Didn't sonrasında fiil yalın: didn't have."),
+qc("Where ___ Ali yesterday?",["did","is","was","were"],'C',"Cümlede başka fiil yok, Ali tek kişi: Where was Ali?"),
+qw("Parantezdeki fiili olumsuz geçmiş zamanda yaz.","She ___ (not / come) to class yesterday.","didn't_come","Geçmişte olumsuz: didn't + yalın fiil.",["did_not_come"]),
+qf("\"Did you saw my glasses?\" is correct.",0,"Did geçmişi zaten gösterir, fiil yalın kalır: Did you see my glasses?"),
+qc("Did Lucy call you? Yes, she ___.",["does","called","was","did"],'D',"Did ile sorulan soruya did ile cevap verilir."),
+qp("Match the question and the answer.",[["Where did you go?","To the beach."],["What did you buy?","A new hat."],["When did you leave?","At six."],["Who did you meet?","My cousin."]],'3124',"Where yer, what nesne, when zaman, who kişi sorar."),
+qc("What time did the film ___?",["start","started","starts","starting"],'A',"Did olan soruda fiil yalın: start.")]],
+["Irregular verbs",[
+qc("My dad ___ me a bike last week.",["buys","buy","bought","buyed"],'C',"Buy düzensizdir: bought, satın aldı."),
+qc("Oh no! I ___ my cup this morning.",["broken","breaked","break","broke"],'D',"Break geçmişte broke olur: kırdım."),
+qw("Parantezdeki fiili geçmiş zamanda yaz.","Ben ___ (write) a long email to his friend yesterday.","wrote","Write düzensizdir: wrote."),
+qw("Parantezdeki fiili geçmiş zamanda yaz.","We ___ (take) a lot of photos on holiday last year.","took","Take düzensizdir: took. Take photos fotoğraf çekmek."),
+qc("Selin ___ her keys under the sofa an hour ago.",["finds","found","find","founded"],'B',"Find düzensizdir: found. Ago geçmişi gösterir."),
+qm("Which past forms are correct?",["goed","eated","came","runned","made"],'CE',"Make, made ve come, came olur. Doğruları: went, ate, ran."),
+qp("Match the verb with its past.",[["give","gave"],["drink","drank"],["swim","swam"],["sing","sang"]],'4213',"Hepsi düzensiz fiil: ezberlemek gerekir."),
+qc("I ___ a funny story in a magazine yesterday.",["read","readed","reads","reading"],'A',"Read geçmişte aynı yazılır ama 'red' diye okunur.")]],
+["A short story",[
+qc("While I was walking home, I ___ an old friend.",["was meet","have met","meet","met"],'D',"Yürürken olup biten kısa olay geçmiş zamanla: met."),
+qc("Mert was tired, so he ___ to bed at nine.",["went","gone","was go","goes"],'A',"Was geçmişi gösteriyor, devamı da geçmiş: went."),
+qw("Parantezdeki fiili geçmiş zamanda yaz.","The bus ___ (stop) suddenly and everyone looked out.","stopped","Stop sonundaki p ikilenir: stopped."),
+qw("Parantezdeki fiili geçmiş zamanda yaz.","Elif ___ (study) all evening before her exam last week.","studied","Sessiz harf + y ile biten fiilde y, i olur: studied."),
+qc("How long ___ you stay in London last summer?",["have","were","did","are"],'C',"Last summer bitmiş zaman: did + yalın fiil."),
+qf("\"I wasn't hungry, so I didn't eat.\" is correct.",1,"Doğru: be fiilinde wasn't, diğer fiillerde didn't + yalın fiil."),
+qp("Match the two halves.",[["I was thirsty,","so I drank water."],["He was late,","so he ran."],["It rained,","so we got wet."],["She was bored,","so she read."]],'4312',"So bu yüzden demektir: sebep ve sonucu eşleştir."),
+qc("Nobody ___ the door, so I went away.",["was open","opened","didn't open","open"],'B',"Nobody zaten olumsuzdur, fiil olumlu geçmiş olur: opened.")]]],
+k:[
+["Bigger and smaller",[
+qc("An elephant is ___ than a horse.",["more big","bigger","big","biggest"],'B',"Kısa sıfata -er gelir, g ikilenir: bigger."),
+qc("My bag is ___ than yours. I can't lift it!",["heavier","heavy","more heavier","heaviest"],'A',"Heavy: y, i olur ve -er gelir: heavier."),
+qw("Parantezdeki sıfatı karşılaştırma haliyle yaz.","A tortoise is ___ (slow) than a rabbit.","slower","Kısa sıfata -er: slower, daha yavaş."),
+qc("Ali is older ___ his sister.",["from","that","then","than"],'D',"Karşılaştırmada than kullanılır. Then 'sonra' demektir."),
+qf("\"A mouse is smaller than a cat.\" is correct.",1,"Doğru. Small kısa sıfattır, -er alır: smaller than. Fare kediden küçüktür."),
+qp("Match the adjective and its comparative.",[["happy","happier"],["hot","hotter"],["nice","nicer"],["good","better"]],'1342',"Happy'de y i olur, hot'ta t ikilenir, nice sadece r alır, good düzensizdir."),
+qc("This puzzle is ___ than the last one. It took one minute, not one hour!",["harder","easiest","easier","more easy"],'C',"Bir saat yerine bir dakika sürdüyse daha kolay: easier."),
+qw("Parantezdeki sıfatı karşılaştırma haliyle yaz.","Your idea is ___ (good) than mine.","better","Good düzensizdir: better, daha iyi.")]],
+["The best one",[
+qc("Tom is the ___ boy in his class.",["taller","tallest","tall","most tall"],'B',"The ile 'en' anlamı: the tallest."),
+qc("This is the ___ interesting book in the library.",["much","best","most","more"],'C',"Uzun sıfatta 'en' için the most kullanılır."),
+qw("Parantezdeki sıfatı 'en' haliyle yaz (the zaten var).","Friday is the ___ (happy) day of my week.","happiest","Happy: y, i olur ve -est gelir: happiest."),
+qc("That was the ___ film of the year. I fell asleep twice!",["worst","worse","baddest","most bad"],'A',"Bad düzensizdir: worse, the worst."),
+qm("Which sentences are correct?",["He is the fastest than me.","She is the youngest in the family.","This is the most beautiful garden.","That is the goodest cake.","It's the most cheapest phone."],'BC',"'En' için the + -est ya da the most; ikisi birlikte olmaz, than de kullanılmaz."),
+qp("Match the adjective and its superlative.",[["big","the biggest"],["far","the furthest"],["bad","the worst"],["funny","the funniest"]],'2341',"Big'de g ikilenir, far ve bad düzensizdir, funny'de y i olur."),
+qc("What is the longest river ___ the world?",["from","than","at","in"],'D',"'Dünyadaki en ...' derken in the world denir."),
+qw("Parantezdeki sıfatı 'en' haliyle yaz (the zaten var).","Emma is the ___ (nice) person I know.","nicest","E ile biten sıfata sadece -st eklenir: nicest.")]],
+["As ... as",[
+qc("Lucy is as tall ___ her mum.",["that","as","than","like"],'B',"as ... as: kadar. Lucy annesi kadar uzun."),
+qc("My old phone isn't as fast ___ my new one.",["like","than","from","as"],'D',"not as ... as: kadar ... değil."),
+qc("Trains are ___ expensive than taxis here. Take the train!",["least","little","less","fewer"],'C',"less ... than: daha az. Trenler daha az pahalı."),
+qw("Parantezdeki sıfatı karşılaştırma haliyle yaz.","January is usually ___ (cold) than April in England.","colder","Kısa sıfata -er gelir: colder."),
+qf("Ben is 10 and Mert is 12. So \"Ben isn't as old as Mert\" is true.",1,"Ben daha küçük, yani Mert kadar büyük değil. Cümle doğru."),
+qp("Match the sentences with the same meaning.",[["A is bigger than B","B is smaller than A"],["A is as big as B","They are the same"],["A is the biggest","No one is bigger"],["A isn't as big as B","B is bigger than A"]],'2314',"Aynı anlamı farklı kalıplarla söylemek."),
+qc("This exercise is ___ more difficult than the first one.",["much","most","very","many"],'A',"Karşılaştırmayı güçlendirmek için much: çok daha zor. Very kullanılmaz."),
+qw("Parantezdeki sıfatı uygun biçimde yaz.","My suitcase is as ___ (heavy) as yours.","heavy","as ... as arasında sıfat yalın kalır: as heavy as.")]],
+["Harder comparisons",[
+qc("The ___ you practise, the better you speak.",["many","much","more","most"],'C',"the more ..., the better: ne kadar çok ..., o kadar iyi."),
+qc("It's getting hotter and ___.",["hot","hotter","hottest","more hot"],'B',"Giderek artan durum: hotter and hotter, gittikçe sıcak."),
+qc("My house is ___ from school than yours.",["far","furthest","more far","further"],'D',"Far düzensizdir: further, daha uzak."),
+qw("Parantezdeki sıfatı karşılaştırma haliyle yaz.","This sofa is much ___ (comfortable) than that chair.","more_comfortable","Uzun sıfatta more + sıfat: more comfortable."),
+qc("Selin sings ___ than me. Everyone claps for her.",["better","more good","gooder","best"],'A',"Good / well karşılaştırması better olur."),
+qm("Which sentences are correct?",["It's the more expensive of the all shops.","I am as older as you.","This road is far more dangerous.","He is a bit taller than me.","She is very taller than Tom."],'CD',"Karşılaştırmayı a bit, far, much güçlendirir ya da azaltır; very kullanılmaz."),
+qp("Match the opposites.",[["cheaper","more expensive"],["stronger","weaker"],["more modern","older"],["quieter","noisier"]],'2314',"Ucuz ile pahalı, güçlü ile zayıf, modern ile eski, sessiz ile gürültülü karşıttır."),
+qw("Parantezdeki sıfatı 'en' haliyle yaz (the zaten var).","That was the ___ (bad) joke I have ever heard!","worst","Bad, worse, the worst: en kötü.")]]],
+m:[
+["I can!",[
+qc("A fish ___ swim very well.",["can","shouldn't","can't","mustn't"],'A',"Balık yüzebilir: can."),
+qc("Penguins are birds, but they ___ fly.",["can","aren't","mustn't","can't"],'D',"But zıtlık gösteriyor: kuşlar ama uçamazlar."),
+qc("She can ___ the piano.",["plays","to play","play","playing"],'C',"Can sonrasında fiil yalın gelir, -s ve to yok."),
+qw("Boşluğa can ya da can't yaz.","I ___ see anything. It's too dark!","can't","Çok karanlık, göremiyorum: can't.",["cannot"]),
+qf("\"He can ride a bike.\" is correct.",1,"Doğru. Can hiçbir zaman -s almaz, ardından yalın fiil gelir. Bisiklet sürebilir."),
+qp("Match the animal and what it can do.",[["An eagle","can fly."],["A frog","can jump."],["A spider","can make a web."],["A parrot","can talk."]],'2341',"Kartal uçar, kurbağa zıplar, örümcek ağ örer, papağan konuşur."),
+qc("___ you cook? Yes, I can.",["Have","Can","Do","Are"],'B',"Cevap 'I can' olduğuna göre soru Can ile başlar."),
+qw("Boşluğa can ya da can't yaz.","Tom is only one year old. He ___ read yet.","can't","Bir yaşındaki bebek henüz okuyamaz.",["cannot"])]],
+["Please and sorry",[
+qc("___ you help me with this box, please?",["Can","Are","Should","Do"],'A',"Rica ederken Can you ...? denir."),
+qc("Sorry, I ___ come tonight. I have to work.",["am not","don't","can","can't"],'D',"Çalışmam lazım, gelemiyorum: can't."),
+qc("You look tired. You ___ go to bed.",["shouldn't","should","can't","mustn't"],'B',"Tavsiye: should, yatsan iyi olur."),
+qw("Boşluğa should ya da shouldn't yaz.","You ___ eat so many sweets. It's bad for your teeth.","shouldn't","Dişlere zararlı: yememelisin.",["should_not"]),
+qm("Which sentences are correct?",["You should to sleep.","Can I sit here?","He can to dance.","She must go now.","I must studying."],'BD',"Can, must ve should sonrasında fiil yalın gelir."),
+qp("Match the problem and the advice.",[["I'm hungry.","You should eat."],["I'm cold.","Put on a coat."],["I've got toothache.","See a dentist."],["I'm lost.","Ask for directions."]],'2143',"Her soruna uygun tavsiye: yemek, palto, dişçi, yol sormak."),
+qc("Shh! The baby is sleeping. You ___ shout.",["must","can","mustn't","should"],'C',"Bebek uyuyor, bağırmak yasak: mustn't."),
+qw("Boşluğa can, can't ya da must yaz (Türkçesi: -meli, zorunlu).","It's the school rule. We ___ wear a uniform.","must","Okul kuralı, zorunluluk: must.")]],
+["Rules",[
+qc("The sign says 'No photos'. You ___ take photos here.",["must","can","don't have to","mustn't"],'D',"Yasak: mustn't."),
+qc("It's Sunday. I ___ get up early today.",["must","mustn't","don't have to","can't to"],'C',"Zorunda değilim: don't have to."),
+qc("At a red light, drivers ___ stop.",["can","must","might","mustn't"],'B',"Kırmızı ışıkta durmak zorunlu: must."),
+qw("Boşluğa must ya da mustn't yaz.","You ___ touch the oven. It's very hot!","mustn't","Tehlikeli, dokunmak yasak: mustn't.",["must_not"]),
+qf("\"She musts wear a helmet.\" is correct.",0,"Must -s almaz: She must wear a helmet."),
+qp("Match the word and its meaning.",[["must","zorunlu"],["mustn't","yasak"],["should","tavsiye"],["don't have to","gerek yok"]],'2431',"Dört kalıbın temel anlamı."),
+qc("The museum is free. You ___ pay.",["don't have to","mustn't","can't to","must"],'A',"Ücretsiz, ödemen gerekmiyor. Mustn't 'yasak' olurdu."),
+qc("In the library you ___ be quiet.",["mustn't","don't","aren't","must"],'D',"Kütüphanede sessiz olmak zorunlu: must be quiet.")]],
+["Maybe, might",[
+qc("Take an umbrella. It ___ rain later.",["shouldn't","must to","might","mustn't"],'C',"Belki yağar: might."),
+qc("I'm not sure where Elif is. She ___ be in the garden.",["must to","can to","is","might"],'D',"Emin değilim: might be, olabilir."),
+qc("When I was three, I ___ swim.",["couldn't","can't","shouldn't","mustn't"],'A',"Can'in geçmişi could: üç yaşındayken yüzemezdim."),
+qw("Boşluğa can'in geçmiş halini yaz.","My grandma ___ run very fast when she was young.","could","Geçmişteki yetenek: could, koşabilirdi."),
+qm("Which sentences mean 'maybe'?",["It might snow.","I may be late.","I can't be late.","You should be late.","It must snow."],'AB',"Might ve may olasılık anlatır: belki."),
+qp("Match the two halves.",[["You should drink water","because it's hot."],["You mustn't swim here","because of sharks."],["I might stay in","if I feel tired."],["He can't drive","because he's ten."]],'4321',"Sebeplerle eşleştir: sıcak, köpek balığı, yorgunluk, yaş."),
+qc("You ___ see that film. It's really good!",["shouldn't","should","mustn't","can't"],'B',"Film güzel, tavsiye ediyorum: should."),
+qw("Boşluğa should ya da shouldn't yaz.","Lucy has a bad cold. She ___ stay at home and rest.","should","Hasta olana tavsiye: evde dinlenmeli.")]]],
+f:[
+["Plans for the Weekend",[
+qc("On Saturday I ___ going to clean my room. I promise!",["are","is","be","am"],'D',"Plan anlatırken am / is / are going to kullanılır; I ile am gelir."),
+qc("Elif is going to ___ her grandma on Sunday.",["visits","visit","visited","visiting"],'B',"Going to sonrasında fiil yalın gelir: ziyaret edecek."),
+qw("Parantezdeki fiili doğru yaz.","Tonight we are going to ___ (watch) a film.","watch","Going to sonrasında fiil ek almaz: film izleyeceğiz."),
+qc("___ you going to come to my party?",["Are","Is","Will","Do"],'A',"Going to sorusunda am / is / are başa geçer; you ile are."),
+qf("\"She is going to buy a new bag.\" is correct.",1,"Doğru. Going to sonrasında fiil yalın kalır: buy. Yeni bir çanta alacak."),
+qc("Tom is tired. He ___ going to stay at home tonight.",["are","am","will","is"],'D',"He ile is going to kullanılır: evde kalacak."),
+qp("Match the plan and the reason.",[["I'm going to sleep.","I'm very tired."],["I'm going to cook.","I'm hungry."],["I'm going to swim.","It's hot today."],["I'm going to study.","I have a test."]],'3412',"Plan için going to kullanılır; her planın bir sebebi var: yorgunluk, açlık, sıcak, sınav."),
+qc("We aren't going to ___ the bus. We're going to walk.",["takes","took","take","taking"],'C',"Olumsuzda da going to sonrasında yalın fiil gelir: otobüse binmeyeceğiz.")]],
+["I Will Help!",[
+qc("This box is very heavy! Wait, I ___ carry it for you.",["did","have","will","am"],'C',"O anda karar verilen yardım için will kullanılır: senin için taşırım."),
+qc("I promise I won't ___ your birthday again.",["forgot","forget","to forget","forgetting"],'B',"Will / won't sonrasında fiil yalın gelir: bir daha unutmayacağım."),
+qw("Boşluğa \"will\" ile olumsuz kısa biçimi yaz.","Don't worry, I ___ tell anyone your secret.","won't","Will not kısaca won't olur: sırrını kimseye söylemem.",["will_not"]),
+qc("It's cold in here. ___ the window.",["I closing","I'm close","I closed to","I'll close"],'D',"O an verilen karar: I'll close, pencereyi kapatayım."),
+qm("Which sentences are correct?",["I will to help you.","She won't be angry.","They will going home.","He wills come soon.","I will call you later."],'BE',"Will her öznede aynı kalır ve arkasından yalın fiil gelir; to ya da -ing almaz."),
+qc("Do you think Ben ___ like his present?",["is to","will","does to","are"],'B',"Do you think ile tahmin sorarken will + yalın fiil kullanılır."),
+qp("Match the problem and the offer.",[["I'm thirsty.","I'll get some water."],["The phone is ringing.","I'll answer it."],["It's dark in here.","I'll get a lamp."],["I can't find my keys.","I'll help you look."]],'2143',"O anda yardım teklif ederken I'll kullanılır."),
+qc("___ you help me with the dishes, please?",["Will","Do you will","Are","Going"],'A',"Rica ederken Will you ...? denir: bana yardım eder misin?")]],
+["Look at That!",[
+qc("Look at those black clouds! It ___ rain.",["going to","is go to","is going to","rains to"],'C',"Gözle görülen bir işaret varsa going to kullanılır: yağmur yağacak."),
+qc("Watch out! You ___ drop the plates!",["do going to","going","are go to","are going to"],'D',"Olmak üzere olan bir şey için are going to: tabakları düşüreceksin."),
+qw("Parantezdeki fiili doğru yaz.","Emma isn't looking! She is going to ___ (fall).","fall","Going to sonrasında yalın fiil: düşecek."),
+qc("We ___ flying to Rome next Friday. We have the tickets.",["will","are","do","have"],'B',"Bileti alınmış, ayarlanmış plan için are + -ing kullanılır: are flying."),
+qf("\"I'm meeting Selin at six tomorrow.\" can be about the future.",1,"Ayarlanmış buluşmalar için am / is / are + -ing geleceği anlatır: yarın altıda buluşuyoruz."),
+qc("A: The printer isn't working. B: OK, ___ a look.",["I'll have","I'm have","I having","I had to having"],'A',"Sorunu o anda duyup karar veriyor: I'll have a look, bir bakayım."),
+qp("Match what you see and what happens next.",[["The sky is very grey.","It's going to rain."],["He's very sleepy.","He's going to bed."],["The bus is coming.","We're going to get on."],["She has eggs and flour.","She's going to bake."]],'4321',"Ortadaki işaret, sırada ne olacağını gösterir: going to."),
+qw("Boşluğa am, is ya da are yaz.","My parents ___ going to sell their old car.","are","My parents çoğuldur: are going to.",["'re"])]],
+["Future Choices",[
+qc("I'll text you when I ___ home.",["getting","am get","will get","get"],'D',"When ile gelecekten söz ederken will gelmez, geniş zaman kullanılır: eve varınca."),
+qc("By this time next week, we ___ on the beach!",["will be","will to be","are been","will being"],'A',"Gelecekte bir durum: will be, haftaya bu zamanlar plajda olacağız."),
+qw("Parantezdeki fiili geniş zamanda yaz.","We will start dinner before Dad ___ (arrive).","arrives","Before sonrasında gelecek için geniş zaman kullanılır; Dad he olduğu için -s alır.",["has_arrived"]),
+qc("The doctor can't see you today, but she ___ free tomorrow.",["has been","will be","will is","was"],'B',"Tomorrow geleceği gösterir: will be, yarın müsait olacak."),
+qm("Which sentences are about the future?",["They went to the cinema.","I'm going to learn Italian.","She cooks every evening.","He's starting a new job on Monday.","We'll see you soon."],'BDE',"Going to, will ve ileri tarihli -ing geleceği anlatır; every evening alışkanlık, went geçmiştir."),
+qc("I'm sure you ___ the exam tomorrow. You've studied a lot.",["passed","will passing","will pass","passing"],'C',"Yarınki sınav için tahmin: I'm sure ile will pass, sınavı geçeceksin."),
+qp("Match the question and the answer.",[["Will it be sunny?","I hope so."],["When are you leaving?","At nine o'clock."],["Who is going to cook?","Mert is."],["How will you get there?","By train."]],'2413',"Cevap soru kelimesine uyar: when zaman, who kişi, how yol sorar."),
+qc("Lucy ___ be ten next month.",["does","is going","will","has"],'C',"Yaş gibi kesin gelecek için will kullanılır: gelecek ay on olacak.")]]],
+h:[
+["Have You Ever?",[
+qc("I ___ never eaten sushi.",["has","did","having","have"],'D',"I ile have + üçüncü hal: hiç suşi yemedim."),
+qc("___ you ever been to London?",["Did you have","Have","Has","Are"],'B',"Deneyim sorarken Have you ever ...? kullanılır: hiç bulundun mu?"),
+qw("Parantezdeki fiili doğru yaz.","She has ___ (see) this film three times.","seen","Has sonrasında üçüncü hal gelir: see, saw, seen."),
+qc("Tom ___ never ridden a horse.",["is","has","does","have"],'B',"He / she / it ile has kullanılır."),
+qp("Match the verb and its third form.",[["eat","eaten"],["write","written"],["speak","spoken"],["swim","swum"]],'2341',"Have / has sonrasında fiilin üçüncü hali gelir; bunlar düzensizdir."),
+qc("Have you ever ___ a famous person?",["met","meets","meet","meeting"],'A',"Have you ever sonrasında üçüncü hal: meet, met, met."),
+qf("\"He has never flown in a plane.\" is correct.",1,"Doğru. He ile has + üçüncü hal gelir: has flown. Uçağa hiç binmedi."),
+qc("This is the best cake I have ever ___!",["taste","tastes","tasted","tasting"],'C',"The best ... I have ever ile üçüncü hal gelir: tattığım en güzel pasta.")]],
+["Just Done",[
+qc("The floor is wet because I have just ___ it.",["washes","wash","washing","washed"],'D',"Have just + üçüncü hal: az önce yıkadım."),
+qc("I'm not hungry. I ___ already had lunch.",["did have","has","am","have"],'D',"Already ile bitmiş iş: I have already had, çoktan yedim."),
+qc("Has the post arrived ___?",["ago","yesterday","yet","for"],'C',"Soruda \"geldi mi artık\" anlamı için sona yet gelir."),
+qw("Parantezdeki fiili doğru yaz.","Oh no! I have ___ (break) my glasses.","broken","Have sonrasında üçüncü hal: break, broke, broken."),
+qc("Mert hasn't finished his homework ___.",["already now","yet","yesterday","ago"],'B',"Olumsuz cümlede \"henüz\" için yet kullanılır."),
+qm("Which sentences are correct?",["We haven't started yet.","I have saw it already.","She has just left.","He has just arrive.","They has finished."],'AC',"Have / has sonrasında üçüncü hal gelir; they ile have, she ile has kullanılır."),
+qp("Match the news and the result.",[["I've lost my wallet.","I can't pay."],["She has cut her hair.","It's short now."],["He has missed the bus.","He's going to be late."],["We've cleaned the house.","It looks tidy."]],'2143',"Present perfect geçmişteki işin şimdiki sonucunu anlatır."),
+qc("Look! Somebody ___ eaten my biscuits!",["has","is","have","does"],'A',"Somebody tekil sayılır: has eaten, biri bisküvilerimi yemiş.")]],
+["For or Since",[
+qc("We have lived in this flat ___ five years.",["for","from","ago","since"],'A',"Süre söylerken for kullanılır: beş yıldır."),
+qc("Selin has been a nurse ___ 2020.",["ago","from","since","for"],'C',"Başlangıç noktası söylerken since kullanılır: 2020'den beri."),
+qc("I ___ Ali since we were children.",["know","am knowing","knew","have known"],'D',"Since ile bugüne süren durum: have known, çocukluktan beri tanıyorum."),
+qw("Boşluğa for ya da since yaz.","It hasn't rained ___ Monday.","since","Monday bir başlangıç noktasıdır: since, pazartesiden beri."),
+qp("Match the two parts.",[["I've been married for","ten years."],["I've been awake since","six o'clock."],["How long have you","known Emma?"],["She hasn't called me","yet."]],'4213',"For süre, since başlangıç noktası; how long süreyi sorar, yet olumsuzda \"henüz\" demektir."),
+qc("How long ___ you had your dog?",["did been","do","are","have"],'D',"Hâlâ süren sahiplik için How long have you had ...? denir."),
+qf("\"I have been here since two hours.\" is correct.",0,"Two hours bir süredir, for gerekir: for two hours."),
+qc("My phone has been broken ___ a week.",["during of","for","since","ago"],'B',"A week bir süredir: for a week, bir haftadır bozuk.")]],
+["Now or Then?",[
+qc("Ben ___ his keys yesterday, but he found them this morning.",["has lost","lost","is losing","has lose"],'B',"Yesterday bitmiş bir zamandır: geçmiş zaman, lost."),
+qc("I ___ three emails so far today.",["have wrote","am write","write","have written"],'D',"So far today bugüne kadar demektir: have + üçüncü hal."),
+qw("Parantezdeki fiili doğru yaz.","Lucy ___ (go) to Spain last summer.","went","Last summer bitmiş zaman: geçmiş zaman, went."),
+qc("Dad isn't here. He has ___ to the shop and he's still there.",["gone","went","go","been"],'A',"Gitmiş ve henüz dönmemişse has gone; gidip dönmüşse has been."),
+qm("Which sentences are correct?",["We live here since 2018.","He has bought it in 2019.","I saw Emma two days ago.","I have seen him last night.","She has worked here since May."],'CE',"Bitmiş zaman sözü (ago, last, in 2019) geçmiş zaman ister; since ile have / has gerekir."),
+qc("When ___ you buy that jacket?",["have","has","did","were"],'C',"When ile geçmişteki an sorulur: did you buy."),
+qp("Match the two parts.",[["Tom has just","arrived."],["I haven't finished","yet."],["I've known her since","I was six."],["We've lived here for","many years."]],'3412',"Just az önce, yet henüz; since başlangıç noktasıyla, for süreyle kullanılır."),
+qc("It's the first time I ___ a cake. I hope it's good!",["make","made have","have made","am make"],'C',"It's the first time sonrasında have / has + üçüncü hal gelir.")]]],
+i:[
+["And, But, Because",[
+qc("I like apples, ___ I don't like bananas.",["so","but","if","or"],'B',"Zıt iki fikir but (ama) ile bağlanır."),
+qc("She is smiling ___ she has a new puppy.",["because","so","unless","or"],'A',"Sebep söylerken because (çünkü) kullanılır: yeni yavru köpeği olduğu için gülümsüyor."),
+qc("I was thirsty, ___ I drank some water.",["although","if","because","so"],'D',"Sonuç söylerken so (bu yüzden) kullanılır."),
+qw("\"Ve\" anlamındaki bağlacı yaz.","Ali has a cat ___ a dog.","and","İki şeyi eklerken and (ve) kullanılır."),
+qc("Would you like tea ___ coffee?",["because","so","or","if"],'C',"Seçenek sunarken or (ya da) kullanılır."),
+qf("\"I stayed in bed because I was ill.\" is correct.",1,"Doğru. Because sebebi söyler: Hasta olduğum için yatakta kaldım."),
+qp("Match the two parts.",[["I'm hungry,","so I'll eat."],["He runs fast,","but I run faster."],["She is happy","because she won."],["You can walk","or take a taxi."]],'4231',"So sonuç, but zıtlık, because sebep, or seçenek bildirir."),
+qc("The shop was closed, ___ we went home.",["if","so","because","unless"],'B',"Dükkân kapalıydı, bunun sonucu eve döndük: so.")]],
+["If It Happens",[
+qc("If you ___ hungry, I will make you a sandwich.",["will be","being","are","were be"],'C',"Olabilecek durumda if yanına will gelmez: If you are."),
+qc("If we leave now, we ___ the train.",["will catching","will catch","catching","caught"],'B',"Sonuç bölümünde will + yalın fiil: trene yetişiriz."),
+qw("Parantezdeki fiili doğru yaz.","If Emma ___ (study), she will pass.","studies","If bölümünde geniş zaman; Emma she olduğu için studies."),
+qc("You will get wet if you ___ take an umbrella.",["don't","won't","aren't","doesn't"],'A',"If bölümünde geniş zamanın olumsuzu: don't."),
+qm("Which sentences are correct?",["If it snows, we'll make a snowman.","If you will run, you'll be tired.","If I will see him, I tell him.","I'll help you if you ask me.","If she come, we will eat."],'AD',"Olabilecek durumda if bölümünde geniş zaman, sonuçta will kullanılır."),
+qc("If Ben ___ late, we will start without him.",["be","are","will be","is"],'D',"If sonrasında geniş zaman; Ben he olduğu için is."),
+qp("Match the if and the result.",[["If you heat ice,","it melts."],["If I'm tired,","I go to bed."],["If you don't eat,","you get hungry."],["If you add white to red,","you get pink."]],'4213',"Her zaman doğru olan durumlarda iki tarafta da geniş zaman kullanılır."),
+qc("___ you see Lucy, please say hello from me.",["Or","So","If","But"],'C',"Eğer anlamı if ile verilir: Lucy'yi görürsen selam söyle.")]],
+["Unless and Although",[
+qc("___ it was raining, we went for a walk.",["Unless","Because","So","Although"],'D',"Yağmura rağmen yürüdük: although (-e rağmen)."),
+qc("You won't win ___ you try.",["so","but","although","unless"],'D',"Unless \"-medikçe\" demektir: denemedikçe kazanamazsın."),
+qc("He couldn't sleep ___ the noise.",["so","although","because of","because"],'C',"İsimden önce because of kullanılır: gürültü yüzünden."),
+qw("\"Çünkü\" anlamındaki bağlacı yaz.","I'm smiling ___ today is my day off.","because","Sebep bildirirken because kullanılır.",["as","since"]),
+qf("\"Unless you hurry, you'll miss the bus.\" means \"If you don't hurry, you'll miss the bus.\"",1,"Unless, if ... not anlamına gelir: acele etmezsen otobüsü kaçırırsın."),
+qc("Although she is small, she is very ___.",["strong","so strong but","but strong","because strong"],'A',"Although ile başlayan cümleye ayrıca but eklenmez."),
+qp("Match the two parts.",[["Although he's rich,","he isn't happy."],["Unless you water it,","the plant will die."],["I was late, so","I took a taxi."],["We stayed in because","it was freezing."]],'2341',"Although beklenmeyen sonucu, unless şartı, so sonucu, because sebebi bağlar."),
+qc("I'll wait here ___ you come back.",["to","until","during","by"],'B',"Geri dönene kadar: until.")]],
+["Imagine That",[
+qc("If I ___ a bird, I would fly to the sea.",["were","would be","will be","am"],'A',"Hayali durumda if I were denir: kuş olsaydım."),
+qc("If I had a garden, I ___ tomatoes.",["grew","would grow","will grow","would growing"],'B',"Hayali durumda sonuç would + yalın fiil ile kurulur."),
+qw("Parantezdeki fiili doğru yaz.","If Tom ___ (have) more time, he would learn the guitar.","had","Hayali durumda if bölümünde geçmiş zaman biçimi kullanılır: had."),
+qc("What would you do if you ___ a spider in your shoe?",["will find","finding","would find","found"],'D',"Would ile kurulan hayali soruda if bölümü geçmiş biçim alır: found."),
+qc("If she lived near the office, she ___ walk to work.",["could to","can to","will can","could"],'D',"Hayali durumda \"yürüyebilirdi\": could + yalın fiil."),
+qm("Which sentences are correct?",["If he had a dog, he will walk it.","If we had a car, we would drive there.","If I were you, I would rest.","If I would be rich, I'd travel.","If I knew, I would to tell you."],'BC',"Hayali durumda if bölümü geçmiş biçim, sonuç would + yalın fiil alır."),
+qp("Match the dream and the result.",[["If I could sing,","I'd join a band."],["If I spoke Japanese,","I'd visit Tokyo."],["If I were taller,","I'd reach that shelf."],["If I had wings,","I'd never take a bus."]],'1243',"I'd, I would demektir; hayali sonuçları anlatır."),
+qc("If I were you, I ___ to a dentist.",["went","will went","would go","would going"],'C',"Tavsiye verirken If I were you, I would ... denir.")]]],
+t:[
+["I Want To",[
+qc("I want ___ a new language.",["to learn","learning","learns","learn"],'A',"Want sonrasında to + fiil gelir: öğrenmek istiyorum."),
+qc("We decided ___ at home.",["stay","to stay","staying","stayed"],'B',"Decide sonrasında to + fiil: evde kalmaya karar verdik."),
+qc("I really enjoy ___ in the sea.",["swam","to swim","swimming","swim"],'C',"Enjoy sonrasında -ing gelir: yüzmekten keyif alırım."),
+qw("Parantezdeki fiili doğru yaz.","Would you like ___ (dance) with me?","to_dance","Would like sonrasında to + fiil gelir: dans etmek ister misin?"),
+qc("Let's ___ a pizza tonight!",["ordering","order","to order","ordered"],'B',"Let's sonrasında yalın fiil: sipariş edelim."),
+qf("\"Ben wants to buy a bike.\" is correct.",1,"Doğru. Want sonrasında to + fiil gelir. Ben bir bisiklet almak istiyor."),
+qp("Match the start and the end.",[["I'd like","to book a table."],["Let's","have a break."],["She enjoys","reading comics."],["I'm interested","in old maps."]],'1243',"Would like + to, let's + yalın fiil, enjoy + -ing, interested + in."),
+qc("My brother hopes ___ a pilot one day.",["become","becoming","becomes","to become"],'D',"Hope sonrasında to + fiil: pilot olmayı umuyor.")]],
+["Stop Doing That",[
+qc("Have you finished ___ your room?",["clean","to clean","cleaned","cleaning"],'D',"Finish sonrasında -ing gelir: odanı temizlemeyi bitirdin mi?"),
+qc("Please stop ___ that noise!",["makes","made","making","make"],'C',"Bir işi bırakmak: stop + -ing."),
+qw("Parantezdeki fiili doğru yaz.","Don't forget ___ (lock) the door.","to_lock","Yapılacak işi unutma derken forget to + fiil kullanılır."),
+qc("Do you mind ___ the music down?",["turn","turned","turning","to turn"],'C',"Do you mind sonrasında -ing gelir: sesi kısar mısın?"),
+qc("My boss made me ___ the report again.",["wrote","write","to write","writing"],'B',"Make + kişi + yalın fiil: raporu yeniden yazdırdı."),
+qm("Which sentences are correct?",["He finished to eat.","I enjoy gardening.","Let's to start.","She promised to call.","We want going now."],'BD',"Enjoy ve finish -ing, want ve promise to, let's yalın fiil ister."),
+qp("Match the verb and what comes next.",[["want","+ to go"],["finish","+ going"],["let me","+ go"],["look forward","+ to going"]],'4123',"Want + to + fiil, finish + -ing, let + kişi + yalın fiil, look forward to + -ing."),
+qc("My parents don't let me ___ out late.",["stay","staying","to stay","stayed"],'A',"Let + kişi + yalın fiil: geç saate kadar kalmama izin vermiyorlar.")]],
+["Good at Doing",[
+qc("Elif is very good at ___.",["to draw","drawing","draws","draw"],'B',"Edattan (at) sonra fiil -ing alır: çizimde çok iyi."),
+qc("Thank you for ___ me.",["to help","helped","helping","help"],'C',"For sonrasında -ing gelir: yardım ettiğin için teşekkürler."),
+qc("I went to the market ___ some vegetables.",["for buy","for to buy","to buy","buying for"],'C',"Amaç söylerken to + fiil kullanılır: sebze almak için."),
+qw("Parantezdeki fiili doğru yaz.","He is interested in ___ (cook).","cooking","In edatından sonra -ing gelir: yemek yapmaya ilgili."),
+qf("\"I look forward to see you.\" is correct.",0,"Look forward to sonrasında -ing gelir: to seeing you."),
+qc("___ too much chocolate is bad for your teeth.",["Eating","Eat","Eats","Ate"],'A',"Fiil özne olunca -ing alır: çok çikolata yemek."),
+qp("Match the English and the Turkish.",[["good at singing","şarkıda iyi"],["tired of waiting","beklemekten bıkmış"],["afraid of flying","uçmaktan korkan"],["ready to leave","çıkmaya hazır"]],'3124',"Edattan (at, of) sonra fiil -ing alır; ready sıfatından sonra to gelir."),
+qc("It's nice ___ you again.",["see","saw","for see","to see"],'D',"It's + sıfat sonrasında to + fiil: seni yeniden görmek güzel.")]],
+["Tricky Pairs",[
+qc("I remember ___ my first bike. I was so happy!",["get","getting","to get","got"],'B',"Geçmişte yaşanmış bir anıyı hatırlamak: remember + -ing."),
+qc("We were driving and we stopped ___ some petrol. The tank was empty.",["got","get","getting","to get"],'D',"Başka bir iş yapmak için durmak: stop to + fiil."),
+qw("Parantezdeki fiili doğru yaz.","I can't afford ___ (buy) a new car.","to_buy","Afford sonrasında to + fiil gelir: almaya param yetmez."),
+qc("She suggested ___ to the park.",["went","to go","going","go"],'C',"Suggest sonrasında -ing gelir: parka gitmeyi önerdi."),
+qc("Tom agreed ___ me his ladder.",["to lend","lend","lending","lent"],'A',"Agree sonrasında to + fiil: ödünç vermeyi kabul etti."),
+qm("Which sentences are correct?",["She refused opening it.","He offered to drive us.","I can't stand queuing.","You'd better go now.","We kept to talk for hours."],'BCD',"Offer ve refuse to ister; can't stand ve keep -ing ister; had better yalın fiil alır."),
+qp("Match the meaning.",[["stop talking","susmak"],["stop to talk","durup konuşmak"],["try to open it","açmaya uğraşmak"],["try restarting it","kapatıp açıp denemek"]],'4132',"Stop ve try, to ya da -ing ile farklı anlam verir: stop talking susmak, stop to talk konuşmak için durmak."),
+qw("Parantezdeki fiili doğru yaz.","Keep ___ (practise)! You're doing really well.","practising","Keep sonrasında -ing gelir; İngiliz İngilizcesinde fiil practise yazılır.",["practicing"])]]],
+d:[
+["Made and Done",[
+qc("Bread ___ made from flour and water.",["does","are","is","has"],'C',"Bread tekil ve sayılmaz: is made, ekmek yapılır."),
+qc("These toys ___ made in China.",["do","is","be","are"],'D',"Toys çoğul: are made."),
+qc("The rooms are ___ every morning.",["cleaning","cleaned","cleans","to cleaned"],'B',"Be + üçüncü hal: odalar her sabah temizlenir."),
+qw("Parantezdeki fiili doğru yaz.","Coffee is ___ (grow) in Brazil.","grown","Edilgende be + üçüncü hal: grow, grew, grown."),
+qf("\"Milk is kept in the fridge.\" is correct.",1,"Doğru. Be + üçüncü hal: keep, kept, kept. Süt buzdolabında saklanır."),
+qc("This song is loved ___ children.",["by","of","to","from"],'A',"İşi yapanı by gösterir: çocuklar tarafından seviliyor."),
+qp("Match the thing and the sentence.",[["Honey","is made by bees."],["Letters","are delivered daily."],["Rice","is grown in water."],["Cars","are made in factories."]],'2134',"Tekil ve sayılmayanla is, çoğulla are kullanılır."),
+qc("Dinner ___ served at seven every evening.",["has","is","does","are"],'B',"Dinner tekil: is served, akşam yemeği yedide verilir.")]],
+["It Was Done",[
+qc("My bike ___ stolen last week.",["is","was","were","has"],'B',"Last week geçmiş, bike tekil: was stolen."),
+qc("The cakes ___ baked this morning, and now they're all gone!",["was","were","are being","is"],'B',"Cakes çoğul ve iş bitmiş: were baked."),
+qw("Parantezdeki fiili doğru yaz.","This picture was ___ (paint) by my aunt.","painted","Was + üçüncü hal: teyzem tarafından yapıldı."),
+qc("When was the telephone ___?",["invent","invents","invented","inventing"],'C',"Geçmiş edilgen soru: was + özne + üçüncü hal."),
+qm("Which sentences are correct?",["My wallet was find on the bus.","The windows was washed.","The match were cancelled.","The dog was found in the garden.","The letters were sent on Friday."],'DE',"Tekille was, çoğulla were kullanılır; arkasından üçüncü hal gelir."),
+qc("___ you invited to the wedding last month?",["Were","Have","Was","Did"],'A',"Edilgen soruda was / were başa geçer; you ile were."),
+qp("Match the question and the answer.",[["Who was it written by?","A young doctor."],["When was it opened?","In 2005."],["Where was it found?","Under the sofa."],["What was stolen?","A gold ring."]],'1342',"Who kişi, when zaman, where yer, what eşya sorar."),
+qc("Nobody was ___ in the accident.",["hurts","hurted","hurting","hurt"],'D',"Hurt düzensizdir, üç hali de aynıdır: kimse yaralanmadı.")]],
+["Active or Passive?",[
+qc("My grandma ___ this soup. It's delicious!",["made","were made","is made","was made"],'A',"Çorbayı yapan büyükanne, yani etken cümle: made."),
+qc("The thief ___ by the police last night.",["was catch","has catching","was caught","caught"],'C',"Hırsız yakalandı, yapan polis: was caught."),
+qc("Shoes must be ___ off before you enter.",["take","taken","taking","took"],'B',"Must be + üçüncü hal: ayakkabılar çıkarılmalı."),
+qw("Parantezdeki fiili doğru yaz.","Your parcel will be ___ (send) tomorrow.","sent","Will be + üçüncü hal: paketin yarın gönderilecek."),
+qf("\"The window was broke by a ball.\" is correct.",0,"Was sonrasında üçüncü hal gelir: was broken."),
+qc("The new park will ___ opened in June.",["be","is","being","been"],'A',"Will sonrasında edilgen: be + üçüncü hal."),
+qp("Match active and passive.",[["They clean it.","It is cleaned."],["They cleaned it.","It was cleaned."],["They will clean it.","It will be cleaned."],["They must clean it.","It must be cleaned."]],'3142',"Edilgende zamanı be fiili gösterir, asıl fiil üçüncü halde kalır."),
+qc("Elif ___ the plants every day.",["was water","watered by","is watered","waters"],'D',"Sulayan Elif, etken cümle ve every day: waters.")]],
+["Still Being Done",[
+qc("Sorry, you can't use the lift. It ___ repaired at the moment.",["has","is being","is been","being"],'B',"Şu anda süren edilgen iş: is being + üçüncü hal."),
+qc("The homework has ___ checked, so you can see your marks.",["was","been","be","being"],'B',"Has sonrasında edilgen: been + üçüncü hal."),
+qw("Parantezdeki fiili doğru yaz.","Have all the tickets been ___ (sell)?","sold","Have been + üçüncü hal: sell, sold, sold."),
+qc("When we arrived, the walls were being ___.",["paints","painting","paint","painted"],'D',"Were being + üçüncü hal: duvarlar boyanıyordu."),
+qm("Which sentences are passive?",["The road is being repaired.","The game has been cancelled.","They have cancelled the trip.","My hair was cut yesterday.","She is repairing her bike."],'ABD',"Edilgende be fiili ve üçüncü hal birlikte gelir; yapan değil, yapılan iş öndedir."),
+qc("English is ___ at this hotel, so don't worry.",["spoken","spoke","speaking","speaks"],'A',"Is + üçüncü hal: bu otelde İngilizce konuşulur."),
+qp("Match the sign and meaning.",[["English spoken","We speak it here."],["Sold out","No tickets left."],["Made to order","We make it for you."],["Not to be moved","Leave it there."]],'4213',"Tabelalarda edilgen kalıplar çoğu zaman be fiili olmadan yazılır."),
+qc("The baby ___ be left alone.",["hasn't","isn't","mustn't","doesn't"],'C',"Mustn't be + üçüncü hal: bebek yalnız bırakılmamalı.")]]],
+w:[
+["Home and kitchen",[
+qc("Where do you keep milk to keep it cold?",["In the sofa","In the mirror","In the fridge","In the oven"],'C',"Fridge buzdolabı demektir. Oven ise fırın, süt orada ısınır."),
+qc("You sleep in a ___.",["bath","box","book","bed"],'D',"Bed yatak demektir. Bath küvet, book kitap, box kutu."),
+qw("Türkçesi parantezde verilen kelimeyi İngilizce yaz.","I eat soup with a ___. (kaşık)","spoon","Spoon kaşık demektir. Çatal fork, bıçak knife."),
+qp("Match the words.",[["fork","çatal"],["knife","bıçak"],["plate","tabak"],["cup","fincan"]],'3421',"Sofrada en sık lazım olan dört kelime: fork, knife, plate, cup."),
+qc("I wash my hands in the ___.",["sink","ceiling","shelf","carpet"],'A',"Sink lavabo ya da eviye demektir. Shelf raf, ceiling tavan, carpet halı."),
+qf("A \"kitchen\" is a room where you cook food.",1,"Kitchen mutfak demektir, yemek orada pişer. Chicken (tavuk) ile karıştırma."),
+qc("It's dark in here. Please turn on the ___.",["chair","light","wall","floor"],'B',"Light ışık, lamba demektir. Turn on the light: ışığı aç."),
+qc("Tom sits on a ___ at the table.",["cheese","chair","church","cheek"],'B',"Chair sandalye demektir. Cheese peynir, cheek yanak, church kilise.")]],
+["Food and shopping",[
+qc("I want to buy some bread. I'm going to the ___.",["library","bank","hairdresser's","bakery"],'D',"Bakery fırın, ekmek satılan yerdir. Library ise kütüphane."),
+qc("Apples, bananas and oranges are ___.",["meat","bread","vegetables","fruit"],'D',"Fruit meyve demektir. Vegetables sebze."),
+qp("Match the food with Turkish.",[["carrot","havuç"],["onion","soğan"],["cherry","kiraz"],["garlic","sarımsak"]],'3214',"Carrot havuç, onion soğan, cherry kiraz, garlic sarımsak."),
+qc("This bag costs two pounds. It's very ___!",["hungry","cheap","heavy","expensive"],'B',"Sadece iki sterlin, yani ucuz: cheap. Expensive pahalı demektir."),
+qw("Türkçesi parantezde verilen kelimeyi İngilizce yaz.","We need six ___ for the omelette. (yumurtalar)","eggs","Egg yumurta demektir, altı tane olduğu için eggs."),
+qc("After you pay, the shop gives you a ___.",["receipt","reception","record","recipe"],'A',"Receipt fiş, makbuz demektir. Recipe yemek tarifidir."),
+qf("\"I'm hungry\" means \"I want something to drink\".",0,"Hungry aç demektir. İçecek istiyorsan I'm thirsty (susadım) dersin."),
+qc("Lucy is very thirsty. She wants some ___.",["cheese","rice","water","bread"],'C',"Thirsty susamış demektir, susayan su ister: water.")]],
+["Body and health",[
+qc("You see with your ___.",["ears","elbows","eyes","knees"],'C',"Eyes gözler demektir. Ears kulaklar, knees dizler, elbows dirsekler."),
+qw("Türkçesi parantezde verilen kelimeyi İngilizce yaz.","I can't eat. I have a bad ___ache. (diş)","tooth","Toothache diş ağrısı demektir. Diş tooth, çoğulu teeth.",["toothache"]),
+qp("Match the body words.",[["shoulder","omuz"],["neck","boyun"],["back","sırt"],["finger","parmak"]],'4123',"Shoulder omuz, neck boyun, back sırt, finger parmak."),
+qc("Ali has a ___. He is very hot.",["season","temperature","degree","weather"],'B',"Have a temperature ateşi olmak demektir. Weather hava durumudur."),
+qc("I feel ill. I need to see a ___.",["doctor","waiter","driver","farmer"],'A',"Hasta olunca doktora gidilir. Driver şoför, farmer çiftçi, waiter garson."),
+qm("Which words are parts of the face?",["knee","cheek","toe","nose","chin"],'BDE',"Nose burun, chin çene, cheek yanak yüzdedir. Knee diz, toe ayak parmağıdır."),
+qc("My leg ___. I can't run today.",["is paining to","aches me","hurts","harms"],'C',"Vücudunun bir yeri ağrıyorsa hurts kullanılır: My leg hurts, bacağım ağrıyor."),
+qc("You can buy medicine at a ___.",["baker's","butcher's","florist's","chemist's"],'D',"Chemist's eczane demektir. Butcher's kasap, florist's çiçekçi.")]],
+["Work and travel",[
+qc("I always forget things. Can you ___ me to call Emma?",["return","remember","repeat","remind"],'D',"Remind birine hatırlatmak, remember ise kendin hatırlamaktır."),
+qc("Mert has no money today. Can you ___ him five pounds?",["lend","borrow","hire","rent"],'A',"Lend ödünç vermek, borrow ödünç almaktır."),
+qw("Türkçesi parantezde verilen kelimeyi İngilizce yaz.","Don't forget your ___. You need it to fly to another country. (pasaport)","passport","Passport pasaport demektir. Çift s ile yazılır."),
+qp("Match the travel words.",[["luggage","bavullar"],["flight","uçuş"],["delay","gecikme"],["fare","yol ücreti"]],'1423',"Luggage bavullar, flight uçuş, delay gecikme, fare bilet ya da yol ücretidir."),
+qc("Selin works very hard, so she gets a good ___.",["sale","celery","bill","salary"],'D',"Salary maaş demektir. Celery kereviz sapı, okunuşu benzer."),
+qc("The train leaves from ___ three.",["plate","floor","platform","shelf"],'C',"Platform peron demektir. Trenler perondan kalkar."),
+qf("A \"job\" and \"work\" are used in exactly the same way: \"I have a new work\" is correct.",0,"Work sayılmaz, a almaz. I have a new job ya da I have new work denir."),
+qc("Our office is ___ on Sundays, so nobody is there.",["close","closed","clothes","closing time"],'B',"Closed kapalı demektir. Close yakın ya da kapatmak, clothes ise giysidir.")]]],
+y:[
+["Everyday phrases",[
+qc("It's cold outside. Put ___ your coat.",["off","on","at","of"],'B',"Put on giymek demektir. Take off ise çıkarmak."),
+qc("I get ___ at seven every morning.",["up","of","to","by"],'A',"Get up yataktan kalkmak demektir."),
+qp("Match the phrases.",[["sit down","oturmak"],["stand up","ayağa kalkmak"],["wake up","uyanmak"],["come in","içeri girmek"]],'3241',"Küçük kelime yönü gösterir: down aşağı, up yukarı, in içeri."),
+qw("Boşluğa uygun küçük kelimeyi yaz.","The music is too loud. Please turn it ___. (sesini kıs)","down","Turn down sesi kısmak demektir. Sesi açmak turn up."),
+qc("\"Hurry up!\" means...",["Be quiet!","Go to sleep!","Be quick!","Wait here!"],'C',"Hurry up acele et demektir."),
+qc("Tom is looking ___ his keys. He can't find them.",["at","up","after","for"],'D',"Look for aramak demektir. Look after bakmak, ilgilenmek."),
+qf("\"Take off your shoes\" means \"Put your shoes on your feet\".",0,"Take off çıkarmak demektir. Giymek put on olur."),
+qc("Emma says, \"Don't worry, it's a piece of cake.\" She means...",["It's very sweet.","It's lunch time.","It's very small.","It's very easy."],'D',"A piece of cake deyimi çok kolay iş demektir, bizdeki çocuk oyuncağı gibi.")]],
+["Phrasal verbs at home",[
+qc("The children are hungry and Dad is at work. Who will look ___ them?",["at","like","after","up"],'C',"Look after bakmak, ilgilenmek demektir."),
+qw("Boşluğa uygun küçük kelimeyi yaz.","I don't know this word. I'll look it ___ in a dictionary.","up","Look up sözlükten ya da internetten arayıp bulmak demektir."),
+qc("We have ___ out of milk. There isn't any left.",["run","finished","walked","gone"],'A',"Run out of bir şeyin bitmesi, tükenmesi demektir."),
+qc("My old car often breaks ___ on the way to work.",["up","off","in","down"],'D',"Break down arabanın ya da makinenin bozulması demektir."),
+qp("Match the phrasal verbs.",[["give up","bırakmak"],["find out","öğrenmek"],["carry on","devam etmek"],["fill in","formu doldurmak"]],'1432',"Find out bilgi öğrenmek, carry on devam etmek, fill in form doldurmaktır."),
+qc("Ben gets ___ well with his new neighbours. They are good friends now.",["out","on","off","up"],'B',"Get on well with biriyle iyi anlaşmak demektir."),
+qm("Which sentences are correct?",["Turn it off.","Turn the TV off.","Turn the off TV.","Turn off the TV.","Turn off it."],'ABD',"Zamir (it) kullanınca araya girmek zorundadır: turn it off. İsim araya da sona da gelebilir."),
+qc("Please don't throw ___ that box. I need it.",["on","back","up","away"],'D',"Throw away çöpe atmak demektir.")]],
+["Common idioms",[
+qc("I can't come out tonight. I'm feeling a bit under the ___.",["bed","sky","table","weather"],'D',"Under the weather keyifsiz, biraz hasta demektir."),
+qc("Ali says the new phone cost an arm and a leg. It was...",["broken","very expensive","very big","very cheap"],'B',"Cost an arm and a leg çok pahalı olmak demektir, bizdeki ateş pahası."),
+qc("\"Break a leg!\" means...",["Run faster!","Be careful!","Sit down!","Good luck!"],'D',"Sahneye ya da sınava çıkacak birine şans dilemek için söylenir."),
+qp("Match the idioms with their meanings.",[["once in a blue moon","çok nadiren"],["keep an eye on","göz kulak olmak"],["change your mind","fikir değiştirmek"],["take it easy","sakin ol"]],'3214',"Bu kalıplar kelime kelime çevrilmez, bütün olarak öğrenilir."),
+qw("Boşluğa uygun kelimeyi yaz.","Can you ___ me a favour? (bana bir iyilik yapar mısın)","do","Favour ile make değil do kullanılır: do me a favour."),
+qc("Lucy always ___ her homework before dinner.",["does","makes","takes","gives"],'A',"Ödev yapmak do your homework olarak söylenir, make kullanılmaz."),
+qf("\"I'm broke\" means \"I have no money\".",1,"I'm broke günlük dilde hiç param yok demektir."),
+qc("Don't ___ a noise. The baby is asleep.",["take","do","make","give"],'C',"Gürültü yapmak make a noise kalıbıdır.")]],
+["Trickier expressions",[
+qc("I'm really looking forward to ___ you next week.",["saw","see","seen","seeing"],'D',"Look forward to kalıbından sonra -ing gelir: dört gözle beklemek."),
+qc("We had to call ___ the picnic because of the storm.",["in","off","out","up"],'B',"Call off iptal etmek demektir."),
+qw("Boşluğa uygun küçük kelimeyi yaz.","They put ___ the meeting until Friday. (ertelediler)","off","Put off ertelemek demektir.",["back"]),
+qc("I can't put ___ with this noise any more!",["on","up","off","down"],'B',"Put up with katlanmak, tahammül etmek demektir."),
+qp("Match the expressions.",[["turn down an offer","teklifi reddetmek"],["take after your mum","annene çekmek"],["come across a photo","tesadüfen bulmak"],["get over a cold","nezleyi atlatmak"]],'2143',"Aynı fiil küçük kelimeyle bambaşka anlam alır."),
+qc("Selin and Mert don't see eye to eye. They...",["can't see well","love each other","often disagree","are the same height"],'C',"See eye to eye aynı fikirde olmak demektir. Olumsuzu anlaşamamak."),
+qf("If something happens \"out of the blue\", you were expecting it.",0,"Out of the blue beklenmedik anda, durup dururken demektir."),
+qc("I haven't decided yet. Let me sleep ___ it.",["on","under","at","in"],'A',"Sleep on it karar vermeden önce bir gece düşünmek demektir.")]]],
+r:[
+["Short messages",(X=>[
+{...qc("Where is Emma?",["At school","At a shop","At the park","At home"],'C',"Metinde I'm at the park diyor: parkta."),x:X[0]},
+{...qc("What time should Elif come?",["At four o'clock","At two o'clock","At five o'clock","At three o'clock"],'D',"Come at three o'clock: saat üçte gel."),x:X[0]},
+qf("Elif should buy some fruit.",0,"Emma'da elma var ve don't buy fruit diyor: meyve alma.",X[0]),
+{...qc("What animal is with Emma?",["A bird","A cat","A horse","A dog"],'D',"I'm at the park with my dog: köpeğiyle parkta."),x:X[0]},
+{...qc("What is for sale?",["A basket","A bike","A phone","A car"],'B',"For sale satılık demektir, satılan şey mavi bir bisiklet."),x:X[1]},
+qf("The bike is for an adult.",0,"A blue bike for a child: çocuk bisikleti.",X[1]),
+{...qc("How much is the bike?",["Thirty pounds","Sixty pounds","Two pounds","Thirteen pounds"],'A',"The price is thirty pounds: fiyatı otuz sterlin."),x:X[1]},
+qf("Tom wants people to phone him in the evening.",1,"Call Tom after six in the evening diyor, mesaj istemiyor.",X[1])])(["Hi Elif! I'm at the park with my dog. The weather is sunny and warm. Come at three o'clock. Please bring some water and two sandwiches. I have apples, so don't buy fruit. We can sit near the lake. See you soon! Emma","FOR SALE: a blue bike for a child. It is two years old but it looks new. It has a small basket and a loud bell. The price is thirty pounds. Call Tom after six in the evening. No messages, please."])],
+["Notes and notices",(X=>[
+{...qc("Why can't Mum cook tonight?",["She is on holiday.","She is ill.","She is working late.","The cooker is broken."],'C',"I'm working late tonight, so I can't cook: bu gece geç saate kadar çalışıyor."),x:X[0]},
+{...qc("What should Mert do first?",["Feed the cat","Go to the shop","Wait for Mum","Eat the soup"],'A',"Feed the cat before you eat: yemeden önce kediyi doyur."),x:X[0]},
+{...qc("Where is the cat's food?",["On the table","In the fridge","Next to the door","Under the sink"],'D',"Her food is under the sink: lavabonun altında."),x:X[0]},
+qf("Mum wants Mert to wait for her.",0,"Don't wait for me: beni bekleme.",X[0]),
+{...qc("Why will the library be closed?",["It is a holiday.","The walls are being painted.","The door is broken.","The books are too old."],'B',"Because we are painting the walls: duvarlar boyanacağı için."),x:X[1]},
+{...qc("When will the library open again?",["On Monday","On Tuesday","On Saturday","On Wednesday"],'D',"We will open again on Wednesday at ten: çarşamba günü onda açılıyor."),x:X[1]},
+qf("You can give your books back while the library is closed.",1,"Ön kapının yanındaki kutuya bırakabilirsin.",X[1]),
+qf("This week you must pay more if your book is late.",0,"You do not have to pay extra: fazladan ödeme yapman gerekmiyor.",X[1])])(["Dear Mert, I'm working late tonight, so I can't cook. There is some chicken soup in the fridge. Heat it for five minutes. Please feed the cat before you eat, because she is very hungry. Her food is under the sink. Don't wait for me, because I will be home after ten. Love, Mum","CITY LIBRARY: The library will be closed on Monday and Tuesday because we are painting the walls. We will open again on Wednesday at ten. You can return your books to the box next to the front door. You do not have to pay extra for late books this week. The children's story hour will move to Friday afternoon."])],
+["Emails",(X=>[
+{...qc("When will Lucy get to the party?",["At about half past four","At about five o'clock","At about four o'clock","At about half past three"],'A',"Ders dörtte bitiyor, yarım saat sonra geliyor: dört buçuk."),x:X[0]},
+{...qc("Why will Lucy be late?",["She has to buy a present.","She has a swimming lesson.","She has an exam.","She is looking after her sister."],'B',"I have a swimming lesson until four: dörde kadar yüzme dersi var."),x:X[0]},
+{...qc("What does Lucy ask Ben?",["If her sister can come","What present he wants","Where the party is","If he likes swimming"],'A',"My sister wants to come too. Is that OK? Kız kardeşi de gelebilir mi diye soruyor."),x:X[0]},
+qf("Lucy still needs to buy a present.",0,"I've already bought your present: hediyeyi çoktan aldı.",X[0]),
+{...qc("How did Ali travel to the seaside?",["By car","By train","On foot","By bus"],'D',"Ali took the bus: otobüsle gitti."),x:X[1]},
+qf("Ali went swimming in the sea.",0,"Hava soğuk ve rüzgarlıydı, yüzmek yerine sahilde yürüdü.",X[1]),
+{...qc("What did the café owner show him?",["A map of the beach","A soup recipe","Old photos of the town","A new boat"],'C',"He showed him old photos of the town: kasabanın eski fotoğraflarını gösterdi."),x:X[1]},
+qf("In the end, Ali enjoyed his day.",1,"A lovely day after all: her şeye rağmen güzel bir gündü.",X[1])])(["Hi Ben, thanks for inviting me to your birthday on Saturday. I'd love to come, but I have a swimming lesson until four, so I will arrive about half an hour after it finishes. My sister wants to come too. Is that OK? I've already bought your present. It isn't a book this time! We can walk home together after the party. Lucy","Last Sunday Ali took the bus to the seaside. He wanted to swim, but when he arrived it was cold and windy. Instead of swimming, he walked along the beach and found a small café. He had hot soup there and talked to the owner, who showed him old photos of the town. Ali said it was a lovely day after all. He slept on the bus all the way home."])],
+["Stories and news",(X=>[
+{...qc("Why was Selin nervous at first?",["The shop was very far.","Her boss was angry.","She didn't know many flower names.","She had no notebook."],'C',"She didn't know the names of many flowers: birçok çiçeğin adını bilmiyordu."),x:X[0]},
+{...qc("What time must Selin be at the shop?",["At seven o'clock","At half past six","At half past seven","At six o'clock"],'B',"Dükkan yedide açılıyor, Selin otuz dakika önce orada olmalı."),x:X[0]},
+qf("Selin's boss doesn't help her very much.",0,"Her boss is patient and helps her a lot: patronu sabırlı ve çok yardımcı.",X[0]),
+{...qc("What does Selin think about her job now?",["It is boring.","She wants to keep it.","It is too easy.","She wants to leave it."],'B',"She doesn't want to change her job: işini değiştirmek istemiyor."),x:X[0]},
+{...qc("Where might Biscuit be?",["On a bus","At the vet's","In a shop","In a garage or a shed"],'D',"He may be hiding in a garage or a shed. Shed bahçe kulübesidir."),x:X[1]},
+{...qc("What should you do if you see the cat?",["Phone Emma and Tom","Take him home","Catch him","Give him some cake"],'A',"Don't try to catch him. Just ring us: yakalama, sadece ara."),x:X[1]},
+qf("Emma and Tom don't want any phone calls at night.",0,"Ring us at any time, even at night: gece bile arayabilirsin.",X[1]),
+qf("The person who helps will get some cakes.",1,"Kediyi bulmaya yardım edene bir kutu ev yapımı kek verecekler.",X[1])])(["Selin started her new job in a flower shop two weeks ago. At first she was nervous because she didn't know the names of many flowers. Now she takes a small notebook everywhere and writes down every new name. Her boss is patient and helps her a lot. The only problem is getting up early: the shop opens at seven, and Selin has to be there thirty minutes before that. Still, she says she doesn't want to change her job.","Dear neighbours, our orange cat, Biscuit, has been missing since Friday evening. He is friendly but afraid of loud noises, so he may be hiding in a garage or a shed. He is wearing a green collar with our phone number on it. Please check your garden buildings before you lock them. If you see him, don't try to catch him. Just ring us at any time, even at night. We will give a box of homemade cakes to the person who helps us find him. Emma and Tom"])]],
+l:[
+["Easy talks",(X=>[
+{...qc("What fruit does the woman buy?",["Bananas and an orange","Pears and an apple","Oranges and a lemon","Apples and a banana"],'A',"Kadın iki muz ve bir portakal istiyor."),l:'kl1-1',tr:X[0],h:'Dinle, sonra doğru cevabı seç.'},
+{...qf("She pays one pound.",1,"Satıcı That's one pound diyor: bir sterlin."),l:'kl1-1',tr:X[0],h:'Dinle, sonra cümle doğru mu yanlış mı seç.'},
+{...qc("Where is the bag?",["Under the table","Behind the door","In the bedroom","On a chair"],'A',"It's under the kitchen table: mutfak masasının altında."),l:'kl1-2',tr:X[1],h:'Dinle, sonra doğru cevabı seç.'},
+{...qc("Who is the man talking to?",["His friend","His mum","His sister","His teacher"],'B',"Adam soruya Mum diye başlıyor: annesiyle konuşuyor."),l:'kl1-2',tr:X[1],h:'Dinle, sonra doğru cevabı seç.'},
+{...qc("What time does the film start?",["At six","At nine","At eight","At seven"],'D',"It starts at seven o'clock: film yedide başlıyor."),l:'kl1-3',tr:X[2],h:'Dinle, sonra doğru cevabı seç.'},
+{...qc("What do they want to do first?",["Watch TV","Buy tickets","Eat pizza","Do homework"],'C',"Let's eat pizza before the film: filmden önce pizza."),l:'kl1-3',tr:X[2],h:'Dinle, sonra doğru cevabı seç.'},
+{...qc("What colour is the woman's cat?",["Brown","White","Grey","Black"],'B',"She is white: beyaz. Adı da Snow, yani kar."),l:'kl1-4',tr:X[3],h:'Dinle, sonra doğru cevabı seç.'},
+{...qf("The man has a dog.",0,"Adam I have a fish diyor: balığı var."),l:'kl1-4',tr:X[3],h:'Dinle, sonra cümle doğru mu yanlış mı seç.'}])(["Hello. Can I have two bananas and one orange, please?\nOf course. That's one pound, please.\nHere you are. Thank you.","Where is my bag, Mum?\nIt's under the kitchen table.\nOh, yes! I can see it now. Thanks.","What time is the film?\nIt starts at seven o'clock.\nGood. Let's eat pizza before the film.","Do you have any pets?\nYes, I have a cat. Her name is Snow and she is white.\nThat's nice. I have a fish."])],
+["Daily plans",(X=>[
+{...qc("When can Ali play football?",["On Friday","On Sunday","On Saturday","On Monday"],'B',"Cumartesi gelemiyor, but I can play on Sunday diyor."),l:'kl2-1',tr:X[0],h:'Dinle, sonra doğru cevabı seç.'},
+{...qc("What is Ali doing on Saturday?",["Going shopping","Working","Visiting his grandmother","Playing tennis"],'C',"I'm visiting my grandmother: büyükannesini ziyaret ediyor."),l:'kl2-1',tr:X[0],h:'Dinle, sonra doğru cevabı seç.'},
+{...qc("What is the man looking for?",["A post office","A school","A hotel","A bank"],'D',"Is there a bank near here? diye soruyor."),l:'kl2-2',tr:X[1],h:'Dinle, sonra doğru cevabı seç.'},
+{...qf("He should turn right.",0,"Kadın turn left diyor: sola dön."),l:'kl2-2',tr:X[1],h:'Dinle, sonra cümle doğru mu yanlış mı seç.'},
+{...qc("What does the man want?",["Cold water","Hot tea","Orange juice","Ice cream"],'A',"Çayı istemiyor, bir bardak soğuk su istiyor."),l:'kl2-3',tr:X[2],h:'Dinle, sonra doğru cevabı seç.'},
+{...qf("The weather is hot.",1,"It's too hot today: bugün çok sıcak."),l:'kl2-3',tr:X[2],h:'Dinle, sonra cümle doğru mu yanlış mı seç.'},
+{...qc("How does Emma usually get to work?",["On foot","By car","By bike","By bus"],'C',"I usually go by bike: genelde bisikletle."),l:'kl2-4',tr:X[3],h:'Dinle, sonra doğru cevabı seç.'},
+{...qc("Why was today different?",["She was tired.","It was raining.","Her bike was broken.","She was late."],'B',"Because it was raining: yağmur yağdığı için otobüse bindi."),l:'kl2-4',tr:X[3],h:'Dinle, sonra doğru cevabı seç.'}])(["Ali, are you coming to football on Saturday?\nI can't on Saturday. I'm visiting my grandmother. But I can play on Sunday.\nGreat, see you on Sunday then.","Excuse me, is there a bank near here?\nYes. Go straight on and turn left. It's next to the post office.\nThank you very much.","Would you like some tea?\nNo, thanks. It's too hot today. Can I have a glass of cold water?\nSure. I'll get it for you.","How do you go to work, Emma?\nI usually go by bike, but today I took the bus because it was raining."])],
+["Phone calls and shops",(X=>[
+{...qc("How many people is the table for?",["Seven","Four","Six","Five"],'C',"Önce beş diyor, sonra düzeltiyor: altı kişi."),l:'kl3-1',tr:X[0],h:'Dinle, sonra doğru cevabı seç.'},
+{...qc("What time is the table booked for?",["Half past six","Half past seven","Seven o'clock","Half past eight"],'B',"Six people at half past seven: yedi buçuk."),l:'kl3-1',tr:X[0],h:'Dinle, sonra doğru cevabı seç.'},
+{...qc("What is wrong with the jumper?",["It's the wrong colour.","It's too big.","It has a hole.","It's too small."],'D',"It's too small: çok küçük geliyor."),l:'kl3-2',tr:X[1],h:'Dinle, sonra doğru cevabı seç.'},
+{...qf("The man wants his money back.",0,"Para iadesi istemiyor, aynı renkte daha büyük beden soruyor."),l:'kl3-2',tr:X[1],h:'Dinle, sonra cümle doğru mu yanlış mı seç.'},
+{...qc("Why is Ben tired?",["A baby was crying.","He worked all night.","A dog made a noise all night.","He watched films late."],'C',"The dog barked all night: köpek bütün gece havlamış."),l:'kl3-3',tr:X[2],h:'Dinle, sonra doğru cevabı seç.'},
+{...qc("How long did Ben sleep?",["Three hours","Five hours","Two hours","Eight hours"],'A',"I only slept for three hours: sadece üç saat."),l:'kl3-3',tr:X[2],h:'Dinle, sonra doğru cevabı seç.'},
+{...qc("How much is a ticket for a child?",["Five pounds","Eight pounds","Ten pounds","Nothing"],'D',"Children get in free: çocuklar ücretsiz giriyor."),l:'kl3-4',tr:X[3],h:'Dinle, sonra doğru cevabı seç.'},
+{...qf("Visitors can take photos in the museum.",0,"Please don't take photos inside: içeride fotoğraf çekmek yok."),l:'kl3-4',tr:X[3],h:'Dinle, sonra cümle doğru mu yanlış mı seç.'}])(["Hello, I'd like to book a table for Friday evening.\nCertainly. For how many people?\nFor five. No, sorry, six. My brother is coming too.\nThat's fine. Six people at half past seven.","I bought this jumper yesterday, but it's too small.\nWould you like your money back?\nNo, thank you. Have you got a bigger one in the same colour?\nLet me check.","Ben, you look tired.\nI am. My neighbour's dog barked all night, so I only slept for three hours.\nPoor you. Go to bed early tonight.","The museum opens at ten and closes at five. Tickets are eight pounds for adults, but children get in free. Please don't take photos inside."])],
+["Changes of plan",(X=>[
+{...qc("How will they travel?",["By car","By plane","By train","By coach"],'D',"Araba tamirde, tren pahalı. Coach şehirler arası otobüstür."),l:'kl4-1',tr:X[0],h:'Dinle, sonra doğru cevabı seç.'},
+{...qf("The coach is faster than the train.",0,"The coach is slower: daha yavaş ama yarı fiyatına."),l:'kl4-1',tr:X[0],h:'Dinle, sonra cümle doğru mu yanlış mı seç.'},
+{...qc("What time will the train leave now?",["At twenty-five to five","At twenty past four","At quarter to five","At quarter past four"],'A',"Dördü çeyrek geçe treni yirmi dakika gecikmeli: beşe yirmi beş kala."),l:'kl4-2',tr:X[1],h:'Dinle, sonra doğru cevabı seç.'},
+{...qc("Which platform should passengers go to?",["Platform five","Platform twenty","Platform two","Platform four"],'C',"Platform two, not platform five: iki numaralı peron."),l:'kl4-2',tr:X[1],h:'Dinle, sonra doğru cevabı seç.'},
+{...qc("What did Lucy make in the class?",["Some soup","Some bread","A cake","A salad"],'D',"Fırın çalışmadığı için kek yerine salata yaptılar."),l:'kl4-3',tr:X[2],h:'Dinle, sonra doğru cevabı seç.'},
+{...qf("Lucy was unhappy with the class.",0,"I really enjoyed it diyor: çok hoşuna gitmiş."),l:'kl4-3',tr:X[2],h:'Dinle, sonra cümle doğru mu yanlış mı seç.'},
+{...qc("What does Mert still have to do?",["Add the photos","Print the report","Call the manager","Write the report"],'A',"Raporu yazdı, sadece fotoğrafları ekleyecek."),l:'kl4-4',tr:X[3],h:'Dinle, sonra doğru cevabı seç.'},
+{...qc("What is the latest time for the report?",["Before lunch","Before three o'clock","Tomorrow morning","After five o'clock"],'B',"The manager needs it before three: üçten önce lazım."),l:'kl4-4',tr:X[3],h:'Dinle, sonra doğru cevabı seç.'}])(["Shall we drive to Elif's house on Saturday?\nI wanted to, but the car is still at the garage.\nWe could take the train.\nIt's expensive. The coach is slower, but it's half the price. Let's do that.","Attention, please. The quarter past four train to York is running twenty minutes late. It will now leave from platform two, not platform five. We are sorry for any problems.","How was your cooking class, Lucy?\nI thought we were going to make a cake, but the oven wasn't working, so we made a salad instead. Actually, I really enjoyed it.","Mert, have you finished the report?\nNearly. I've written it, but I still need to add the photos. I'll send it after lunch.\nFine, but the manager needs it before three."])]]
+};
+const TT=Object.entries(TOPTEST).flatMap(([k,l])=>l.map(([name,qs],n)=>({id:`K${k.toUpperCase()}${n+1}`,key:`en-test-k${k}${n+1}`,name,art:'steps',info:`${TOPIC[k][0]} · Test ${n+1} · ${qs.length} soru`,fun:true,tt:k,no:n+1,chunk:8,rules:TOPIC[k].slice(1),
+Q:qs.map(q=>({...q,k})),K:qs.map(q=>[q.a,q.e,q.alt])}))),ALL=[...T,...TT];
+for(const x of TT)LEVEL[x.id]=('kfhitdy'.includes(x.tt)?[[0,1],[1,1],[1,1],[1,2]]:[[0,0],[0,0],[0,1],[0,1]])[x.no-1];
+// Ferhat Yıldız'ın (Master Of Language Hacking | Türkçe) dersleri: [video, konusu, dakikası, başlayacağı saniye].
+// Konular videoların kendi başlık ve bölüm listesinden alındı.
+const SERIES='https://www.youtube.com/watch?v=53YVr-eCOFo&list=PLgSitscnM0qvwnfy9WvI0ESchi1LnZ2jw',VIDEO={
+b:[['rtaTx-Juoz4','Am, is, are: cümle, soru, olumsuz',7,303],['4tJ2jA8hbIQ','Olmak fiili ve sıfatlar',16,124]],
+g:[['rtaTx-Juoz4','Geniş zaman: -s, do / does, sıklık kelimeleri',7,0],['4tJ2jA8hbIQ','Geniş zaman, soru ve olumsuz cümle',16,0]],
+n:[['hj7RBEGWZWs','Şimdiki zaman ve -ing almayan fiiller',5,0]],
+z:[['4tJ2jA8hbIQ','I, you, he, she',16,50],['PphJsOwCJ-8','Me, you, him, her',5,0]],
+q:[['Fypgp8Cwwq8','What, where, when, how',95,3039],['8w0HQ0JbE7U','Why ve what ile soru',12,479]],
+e:[['PphJsOwCJ-8','With, for, without',5,0],['TaDFzBfbPvE','To ile yön: -e, -a',15,213]],
+p:[['0P50-19VEjI','Geçmiş zaman: did, was / were, düzensiz fiiller',15,0],['H6WEFMPvLJA','Geçmiş zaman, kısa anlatım',6,0]],
+m:[['Fypgp8Cwwq8','Can: yapabilmek, izin',95,5342],['Fypgp8Cwwq8','Have to: zorunda olmak',95,4467]],
+f:[['Fypgp8Cwwq8','Will ile gelecek zaman',95,4944]],
+t:[['8w0HQ0JbE7U','Want ve want to',12,63],['Fypgp8Cwwq8','Want to ile soru ve cevap',95,3387]],
+w:[['nkB8FGZ4LMw','100 kelimeyle İngilizce',38,0],['Ej55z4Amqa0','35 kelimeyle cümle kurma',33,300]],
+y:[['QBzpri8ZU_8','Günlük kalıplar: selamlaşma, hal hatır, tanışma',127,142]]};
 
 const isSV=x=>/^SV/.test(x.id),SKILL=['Dilbilgisi','Kelime','Okuma','Dinleme'];
 // Seviye sonucu: by seviyelere, sk becerilere göre [doğru, sorulan]. Z: test erken bittiği için sorulmadı.
@@ -1329,19 +2055,19 @@ const legacy=()=>[...T.filter(x=>{const o=raw(x.key);return Array.isArray(o?.a)&
 const hash=x=>{let h=0;for(const c of x)h=h*31+c.codePointAt(0)|0;return h};
 const isNew=x=>seen.m[x.k]!==hash(x.text);
 const ago=ts=>{if(!ts)return'henüz yok';const d=x=>new Date(x).setHours(0,0,0,0),n=Math.round((d(Date.now())-d(ts))/864e5);return n<1?'bugün':n===1?'dün':n+' gün önce'};
-const about=(id,kind,i)=>{const x=T.find(x=>x.id===id);return x?.Q[i]?`<small><span lang="en">${x.name}</span>, soru ${i+1}${kind==='u'?' · anlamadı':' · düşüncesi'}</small><b lang="en">${esc(x.Q[i].q.replace('___','_____'))}</b>`:''};
+const about=(id,kind,i)=>{const x=ALL.find(x=>x.id===id);return x?.Q[i]?`<small><span lang="en">${x.name}</span>, soru ${i+1}${kind==='u'?' · anlamadı':' · düşüncesi'}</small><b lang="en">${esc(x.Q[i].q.replace('___','_____'))}</b>`:''};
 let shown=[],duoSeen=false;
 function answersToMe(){
   return Object.entries(pa.rep||{}).filter(e=>String(e[1]).trim()).map(([k,text])=>{
     const[id,kind,i]=k.split(':');let mine;
     if(id==='b'){const n=b.notes.find(n=>n.id===kind);mine=n?.sh?n.t:undefined}
-    else{const x=T.find(x=>x.id===id),o=x&&load(x);mine=o?.sh?.[kind]?.[i]&&o[kind]?.[i]!==undefined?o[kind][i]:undefined}
+    else{const x=ALL.find(x=>x.id===id),o=x&&load(x);mine=o?.sh?.[kind]?.[i]&&o[kind]?.[i]!==undefined?o[kind][i]:undefined}
     return mine===undefined?null:{k:'r:'+k,text:String(text),mine,head:id==='b'?'<small>Defterindeki not</small>':about(id,kind,+i).replace(' · anlamadı',' · anlamadığın yer').replace(' · düşüncesi',' · düşüncen')}}).filter(Boolean);
 }
 function duo(){
   shown=[];$('bduo').hidden=true;if(!pa)return;
   const cell=(o,x)=>!o||!o.f&&!o.n?'başlamadı':o.f?x.ch?`✓ ${o.r} puan`:`✓ ${o.r} / ${x.Q.length}`:`${o.n} / ${x.Q.length} çözdü`;
-  const last=Math.max(b.ts,...T.map(x=>read(x.key)?.ts||0));
+  const last=Math.max(b.ts,...ALL.map(x=>read(x.key)?.ts||0));
   $('duo').querySelector('thead').innerHTML=`<tr><th></th><th>Sen</th><th>${esc(pa.name)}</th></tr>`;
   $('duo').querySelector('tbody').innerHTML=T.filter(x=>!x.ch&&(load(x).a.some(has)||load(x).f||pa.tests[x.id]?.n||pa.tests[x.id]?.f)).map(x=>{const o=load(x);return`<tr><th lang="en">${x.name}</th><td>${cell({f:o.f,n:o.a.filter(has).length,r:total(x,o)},x)}</td><td>${cell(pa.tests[x.id],x)}</td></tr>`}).join('')+`<tr><th>Son çalışma</th><td>${ago(last)}</td><td>${ago(pa.last)}</td></tr>`;
   const back=answersToMe(),badge=x=>isNew(x)?'<span class="new">Yeni</span>':'';
@@ -1367,9 +2093,10 @@ function status(){
   if(KEY)$('priv').textContent=me.notice||'Cevapların ve notların kaydedilir.';
 }
 function adopt(d){
-  let ch=false;
-  for(const x of T){const o=d.tests?.[x.id];if(o&&o.ts>(read(x.key)?.ts||0)){write(x.key,o);if(x===t&&!hub){s=load(t);ch=true}}}
+  let ch=false,got=false;
+  for(const x of ALL){const o=d.tests?.[x.id];if(o&&o.ts>(read(x.key)?.ts||0)){write(x.key,o);got=true;if(x===t&&!hub){s=load(t);ch=true}}}
   {const o=d.tests?.TK1;if(o&&o.ts>tkGet().ts){write(TKEY,o);if(hub)coach()}}
+  if(got&&hub)setTimeout(()=>{if(hub)cards()});
   if(d.book?.ts>b.ts){b=toBook({...d.book,name:b.name});write(BOOK,b)}
   if(d.rep?.ts>rep.ts){rep={ts:d.rep.ts,m:d.rep.m||{}};write('en-rep',rep)}
   if(d.seen?.ts>seen.ts){seen={ts:d.seen.ts,m:d.seen.m||{}};write('en-seen',seen)}
@@ -1442,13 +2169,13 @@ const liveLog=L=>{const g=L.game;if(g&&g.phase!=='count'){const x=T.find(x=>x.id
 // Her sorunun son hali. Yarım seviye testi ve challenge sayılmaz, yoksa sonucu önceden belli olur.
 function facts(){
   const h=tkLog(),l=[];
-  for(const x of [...T,...XT]){const o=load(x);x.Q.forEach((q,i)=>{const e=h[`${x.id}:${i}`],a=o.a[i],see=has(a)&&a!=='Z'&&(o.f||x.fun&&o.c[i]);if(e||see)l.push({x,i,k:topicOf(x,i),ok:e?!!e[0]:right(x,o,i)})})}
+  for(const x of [...ALL,...XT]){const o=load(x);x.Q.forEach((q,i)=>{const e=h[`${x.id}:${i}`],a=o.a[i],see=has(a)&&a!=='Z'&&(o.f||x.fun&&o.c[i]);if(e||see)l.push({x,i,k:topicOf(x,i),ok:e?!!e[0]:right(x,o,i)})})}
   return l;
 }
 const topics=l=>Object.keys(TOPIC).map((k,j)=>{const m=l.filter(y=>y.k===k);return{k,j,n:m.length,ok:m.filter(y=>y.ok).length}});
 function coach(){
   const l=facts(),S=topics(l),rate=y=>(y.ok+1)/(y.n+2),weak=S.filter(y=>y.ok<y.n&&y.ok/y.n<.8).sort((p,q)=>rate(p)-rate(q)||p.j-q.j).slice(0,4),good=S.filter(y=>y.n>2&&y.ok/y.n>=.8);
-  const row=y=>`<button data-k="${y.k}"><b>${TOPIC[y.k][0]}</b><span>${y.n?`${y.n} sorudan ${y.ok} doğru`:'Henüz soru çözmedin'}</span><em>Aç</em></button>`;
+  const row=y=>`<button data-k="${y.k}"><b>${TOPIC[y.k][0]}</b><span>${y.n?`${y.n} sorudan ${y.ok} doğru`:'Henüz soru çözmedin'} · ${ttDone(y.k)} / 4 test</span><em>Aç</em></button>`;
   $('ctext').textContent=weak.length?`Son cevaplarına göre önce ${weak.length>1?'bunlara':'buna'} çalış. Dokun, anlatımı ve örnekleri aç.`:l.length?'Şimdilik zayıf görünen bir konun yok, böyle devam!':'Birkaç soru çöz, sana hangi konuya çalışman gerektiğini söyleyeyim.';
   $('cweak').innerHTML=weak.map(row).join('');
   $('cnote').textContent=[good.length?`İyi gidenler: ${good.map(y=>TOPIC[y.k][0]).join(' · ')}.`:'',l.length&&l.length<25?`Öneri şimdilik ${l.length} cevaba dayanıyor. Level Test 2'yi çözersen daha isabetli olur.`:''].filter(Boolean).join(' ');
@@ -1456,10 +2183,10 @@ function coach(){
 }
 function practice(k){
   const l=facts(),h=tkLog(),st=new Map(l.map(y=>[y.x.id+y.i,y.ok])),top=Math.max(1,(lastLevel()?.lv??0)+1),txt=new Set(),P=[[],[],[]];
-  for(const x of [...T,...XT]){const o=load(x),lv=LEVEL[x.id];x.Q.forEach((q,i)=>{
+  for(const x of [...ALL,...XT]){const o=load(x),lv=LEVEL[x.id];x.Q.forEach((q,i)=>{
     if(topicOf(x,i)!==k)return;const ok=st.get(x.id+i);
-    // Çözülmemiş hikâye, seviye testi ve challenge soruları burada açık edilmez
-    if(ok===undefined&&(x.ch||isSV(x)||/^OK/.test(x.id)||lv[0]>top))return;
+    // Çözülmemiş hikâye, konu testi, seviye testi ve challenge soruları burada açık edilmez
+    if(ok===undefined&&(x.ch||x.tt||isSV(x)||/^OK/.test(x.id)||lv[0]>top))return;
     P[ok===undefined?1:ok?2:0].push({x,i,q})})}
   const pick=[...mix(P[0]),...mix(P[1]).sort((a,b)=>LEVEL[a.x.id][0]-LEVEL[b.x.id][0]),...mix(P[2])].filter(({q})=>{const id=q.q+(q.x||q.l||q.o||'');return!txt.has(id)&&txt.add(id)}).slice(0,8);
   if(!pick.length){$('tnone').textContent='Bu konunun soruları hikâyelerin ve seviye testinin içinde. Önce birini çöz, sonra burada tekrar edelim.';return}
@@ -1470,24 +2197,36 @@ function practice(k){
   write(t.key,null);s=load(t);hub=false;nav();show(true);
 }
 // Konu sayfası: anlatım, tablo, örnekler, sık hatalar, sonra alıştırma
-function lesson(k){
+const ttOpen=x=>{t=x;s=load(t);if(s.f)s.v='done';else if(s.a.some(has))s.v='test';hub=false;nav();show(true)};
+const ttDone=k=>TT.filter(x=>x.tt===k&&load(x).f).length;
+function ttRows(k){
+  return TT.filter(x=>x.tt===k).map(x=>{const o=load(x),n=o.a.filter(has).length,p=pa?.tests[x.id];
+    return`<button data-t="${x.id}"><b>Test ${x.no}: <i lang="en">${x.name}</i></b><span>${o.f?`✓ ${score(x,o)} / ${x.Q.length} doğru`:n?`Yarım kaldı: ${n} / ${x.Q.length}`:`${x.Q.length} soru, ${levelOf(x).w.toLocaleLowerCase('tr')}`}${p?.f?` · ${esc(pa.name)}: ${p.r||0}`:''}</span><em>${o.f?'Bak':n?'Devam':'Başla'}</em></button>`}).join('');
+}
+const vidRow=(url,a,b)=>`<a href="${url}" target="_blank" rel="noopener"><b>▶ ${a}</b><span>${b}</span></a>`;
+const clockOf=n=>[n/3600|0,(n/60|0)%60,n%60].filter((x,i)=>i||x).map((x,i)=>i?String(x).padStart(2,'0'):x).join(':');
+function lesson(k,at){
   const[d,tab,ex,bad]=LESSON[k],m=facts().filter(y=>y.k===k),ok=m.filter(y=>y.ok).length;
   $('thead').textContent=TOPIC[k][0];
-  $('tbox').innerHTML=`<p>${d}</p><table><thead><tr>${tab[0].map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${tab.slice(1).map(l=>`<tr>${l.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>
+  $('tbox').innerHTML=`<div class="two"><button class="ghost" data-go="ttests">Testler ${ttDone(k)}/4</button><button class="ghost" data-go="tvids">Videolar</button></div><p>${d}</p><table><thead><tr>${tab[0].map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${tab.slice(1).map(l=>`<tr>${l.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>
 <h3>Aklında kalsın</h3><ul>${TOPIC[k].slice(1).map(x=>`<li>${x}</li>`).join('')}</ul>
 <h3>Örnekler</h3><ul class="ex">${ex.map(x=>`<li><b lang="en" class="en">${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ul>
 <h3>Sık yapılan hatalar</h3><ul class="ex">${bad.map(x=>`<li><div>✗ <s>${x[0]}</s></div><div>✓ <b>${x[1]}</b></div><span>${x[2]}</span></li>`).join('')}</ul>
-<p class="soft" id="tnone" role="status">${m.length?`Bu konuda ${m.length} sorudan ${ok} doğrun var.`:''}</p><button class="go" id="tgo">Alıştırma çöz</button>`;
+<h3 id="ttests" tabindex="-1">Testler</h3><div class="topics">${ttRows(k)}</div>
+<p class="soft" id="tnone" role="status">${m.length?`Bu konuda ${m.length} sorudan ${ok} doğrun var.`:''}</p><button class="go" id="tgo">Karışık alıştırma çöz</button>
+<h3 id="tvids" tabindex="-1">Video dersler</h3><p class="soft">Ferhat Yıldız anlatıyor, YouTube'da açılır.${VIDEO[k]?'':' Bu konuya özel bir dersi bulunamadı, genel serisi burada.'}</p><div class="vids">${(VIDEO[k]||[]).map(([id,a,n,at])=>vidRow(`https://www.youtube.com/watch?v=${id}${at?`&t=${at}s`:''}`,a,at?`${clockOf(at)} anından başlar, videonun tamamı ${n} dakika`:`${n} dakika`)).join('')}${vidRow(SERIES,'5 Günde B1 İngilizce','Genel seri, 11 ders')}</div>`;
   $('tgo').onclick=()=>practice(k);
-  $('dtopic').showModal();$('dtopic').scrollTop=0;
+  $('dtopic').showModal();$('dtopic').scrollTop=0;if(at)toPart(at);
 }
+const toPart=id=>{$(id).scrollIntoView({block:'start'});$(id).focus({preventScroll:true})};
+$('tbox').onclick=e=>{const c=e.target.closest('[data-t],[data-go]');if(!c)return;if(c.dataset.go)toPart(c.dataset.go);else ttOpen(TT.find(x=>x.id===c.dataset.t))};
 $('coach').onclick=e=>{const c=e.target.closest('[data-k]');if(c)lesson(c.dataset.k)};
 $('bookpart').onclick=e=>{const c=e.target.closest('button');if(!c)return;for(const x of $('bookpart').children)x.setAttribute('aria-pressed',x===c);$('coach').hidden=c.dataset.b!=='k';$('mynotes').hidden=c.dataset.b==='k'};
 async function sync(){
   if(!KEY)return;if(busy){again=true;return}
   clearTimeout(timer);busy=true;dirty=false;status();
   const tests={},was=JSON.stringify([me,pa,b,rep,seen,fail,canLive]);let ch=false;
-  for(const x of T){const o=read(x.key);if(o?.ts)tests[x.id]=o}
+  for(const x of ALL){const o=read(x.key);if(o?.ts)tests[x.id]=o}
   {const o=read(TKEY);if(o?.ts)tests.TK1=o}
   const body=JSON.stringify({tests,book:{ts:b.ts,notes:b.notes},rep,seen});
   try{
@@ -1551,6 +2290,7 @@ function done(){
   $('plres').hidden=!isSV(t);if(isSV(t)){$('plres').innerHTML=levelResult();const z=s.a.filter(x=>x==='Z').length;if(z)$('sum').textContent=`${all-z} sorudan ${n} doğru. Sonraki bölüm şimdilik zor geleceği için test burada bitti. Açıklamalar aşağıda.`}
   if(t.tk)$('sum').textContent=`${all} sorudan ${n} doğru.${t.won?' Bugünkü çalışman için +5 ⭐ kazandın.':''} Yanlışların bir sonraki çalışmada yine karşına çıkacak.`;
   if(t.ch)duelDone();
+  {const x=ttNext();$('tnext').hidden=!x;if(x)$('tnext').textContent=`Sıradaki: Test ${x.no}`;$('home').textContent=t.tt?'Konuya dön':'Ana ekrana dön'}
   $('code').textContent=code();status();links();
 }
 const flat=x=>String(x||'').trim().replace(/\s*\n\s*/g,' / ');
@@ -1762,7 +2502,9 @@ setInterval(async()=>{
 },10000);
 $('cards').onclick=$('lcards').onclick=$('oldcards').onclick=$('chcards').onclick=e=>{const c=e.target.closest('button');if(!c)return;if('live'in c.dataset){liveStart();return}t=T[+c.dataset.i];s=load(t);if(s.f)s.v='done';else if(s.a.some(has))s.v='test';hub=false;nav();show(true)};
 $('start').onclick=()=>{s.v='test';save();show(true)};
-for(const i of['leave','quit','home'])$(i).onclick=toHub;
+for(const i of['leave','quit','home'])$(i).onclick=()=>{toHub();if(t.tt)lesson(t.tt,'ttests')};
+const ttNext=()=>t.tt&&TT.find(x=>x.tt===t.tt&&x!==t&&!load(x).f);
+$('tnext').onclick=()=>{const x=ttNext();if(x)ttOpen(x)};
 $('hear').onclick=()=>{
   if(!au.paused){au.pause();return}
   // audio/<hikâye>-a.mp3 ilk paragraf, -b.mp3 ikinci paragraf
@@ -1897,7 +2639,7 @@ const structuredCopy=o=>JSON.parse(JSON.stringify(o));
 const testStars=(x,f,r)=>!f?0:x.ch?5+Math.round((r||0)/10):(isSV(x)?10:5)+(r||0);
 function stars(){
   const A=mb(),B=pb();let n=0;
-  for(const x of T){const o=load(x),p=pa?.tests[x.id];n+=testStars(x,o.f,total(x,o))+testStars(x,p?.f,p?.r)+(o.f&&p?.f?5:0)}
+  for(const x of ALL){const o=load(x),p=pa?.tests[x.id];n+=testStars(x,o.f,total(x,o))+testStars(x,p?.f,p?.r)+(o.f&&p?.f?5:0)}
   for(const D of[A,B])for(const d of Object.values(D.days))n+=(d.v||0)+Math.min(GMAX,d.g||0)+(d.c||0)+(d.p||0)+Math.min(FMAX,d.f||0);
   for(const d in A.days)if(B.days[d])n+=10; // ikisi de aynı gün uğradıysa
   return Math.max(0,n-(A.sp||0)-(B.sp||0));
@@ -2673,7 +3415,7 @@ const gamesFresh=()=>{if($('dgames').open&&!st.ink&&!st.lock&&!st.o?.length&&!st
 $('play').onclick=()=>{$('dgames').close();gameStart()};$('gquit').onclick=()=>{gm=null;toHub()};
 
 // Kaldığı yer. İlk sürümde tek test vardı: yarım kalan ya da biten seviye testi doğrudan açılır.
-const at=read(NAV),old=T.find(x=>x.id==='SV1'),cur=at?T.find(x=>x.id===at.id):load(old).v!=='intro'?old:null;
+const at=read(NAV),old=T.find(x=>x.id==='SV1'),cur=at?ALL.find(x=>x.id===at.id):load(old).v!=='intro'?old:null;
 if(cur){t=cur;s=load(t);hub=false}
 show(false);sync();renew();
 }
