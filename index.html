@@ -236,6 +236,7 @@ label{display:block;font-weight:600;margin:22px 0 6px}
 .ply{position:absolute;right:8px;top:50%;translate:0 -50%;min-height:44px;width:44px;padding:0}.says{display:grid;gap:10px}.why{padding-left:24px;font-size:15px}.twist{justify-self:start;background:var(--sun);color:#111a3a;font-weight:700;border-radius:10px;padding:2px 12px}
 .ropt{text-align:left;font-weight:400;overflow-wrap:anywhere}#rwhy p{border-left:4px solid var(--sun);padding-left:12px}#rend ul{padding-left:20px}
 #iform{display:grid;gap:6px}#iform label,.lab{font-weight:600;margin:12px 0 2px!important}#iform select{width:100%;min-height:52px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:inherit;padding:10px 14px;font:inherit;font-size:18px}#iform details{border:2px solid var(--line);border-radius:14px}#iform summary{min-height:52px;padding:12px 14px;font-weight:700;cursor:pointer}#iform details>div{display:grid;gap:6px;padding:0 14px 16px}#iform h4{margin:18px 0 0;font-size:18px}.lab .soft{font-weight:400}#iout{display:grid;gap:12px}.ians{display:grid;gap:4px;border:2px solid var(--line);border-radius:14px;padding:12px 14px}.ians .en{font-weight:600}.ians .soft{margin-bottom:6px}.iq{border-left:4px solid var(--sun);padding-left:12px;font-weight:700}.long{font-size:19px;line-height:1.55;font-weight:600}#iah{scroll-margin-top:12px;outline:0}
+#bookpart button{padding:6px 8px}#srch{width:100%;min-height:52px;border:2px solid var(--line);border-radius:14px;background:none;color:inherit;padding:10px 14px;font:inherit;font-size:18px}#mynotes h3{margin:4px 0 0}#sres{display:grid;gap:8px}.hit{display:flex;align-items:center;gap:12px;background:var(--pick);border-radius:14px;padding:10px 14px}.hit p{margin:0;flex:1;min-width:0;display:grid;overflow-wrap:anywhere}.hit b{font-size:18px}.hit span{color:var(--soft);font-size:16px}.hit i{font-style:normal;font-weight:600}.hit small{color:var(--soft)}.hit button{min-height:44px;padding:6px 12px;font-size:15px;flex:none}.lnk{display:grid;place-items:center;min-height:52px;border-radius:14px;color:inherit;text-decoration:none;font-weight:600;text-align:center;padding:6px 10px}.src{font-size:14px}.src a{color:inherit}
 .vids{display:grid;gap:8px}.vids a{display:grid;gap:2px;background:var(--pick);color:inherit;text-decoration:none;border-radius:14px;padding:12px 14px;min-height:52px}.vids b{color:var(--act)}.vids span{font-size:15px;color:var(--soft)}#ttests,#tvids{scroll-margin-top:12px;outline:0}.topics i{font-style:normal}
 .topics{display:grid;gap:8px}.topics button{display:grid;grid-template-columns:1fr auto;gap:0 12px;text-align:left;align-items:center;background:var(--pick);border:0;padding:10px 14px}.topics span{font-size:15px;color:var(--soft);font-weight:400;grid-row:2}.topics em{grid-column:2;grid-row:1/3;font-style:normal;font-weight:700;color:var(--act)}
 #place{border:2px solid var(--line);border-radius:18px;padding:0 12px;margin-bottom:18px}
@@ -286,9 +287,13 @@ label{display:block;font-weight:600;margin:22px 0 6px}
 <section id="coach" hidden><p class="soft" id="ctext"></p><div id="cweak" class="topics"></div><p class="soft" id="cnote"></p><h3>Bütün konular</h3><div id="call" class="topics"></div></section>
 <div id="mynotes">
 <div class="two"><button class="go" id="addword">+ Kelime</button><button class="ghost" id="addnote">+ Not</button></div>
-<button class="ghost" id="study" hidden></button>
+<input type="search" id="srch" placeholder="Kelime ara: İngilizce ya da Türkçe" aria-label="Defterde ve sözlükte ara" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" maxlength="40">
+<div id="sres" role="status" hidden></div>
+<h3 id="nlabel" hidden></h3>
+<button class="ghost" id="study"></button>
 <div class="chips" id="chips"></div>
 <div id="notes"></div>
+<button class="ghost" id="nmore" hidden></button>
 <a class="go" id="bookwa" target="_blank" rel="noopener">Defterimi WhatsApp ile gönder</a>
 <button class="ghost" id="bookcopy">Defterimi kopyala</button></div></div></section></main>
 <nav id="tabs" aria-label="Bölümler">
@@ -2261,7 +2266,7 @@ async function sync(){
     const d=await r.json();ch=adopt(d.me);
     me={name:d.name,notice:d.notice};pa=d.pa;if(keep&&Date.now()<keep.until)pa.tests[keep.id]=keep.v;canLive=!!d.live;write('en-live',canLive);write('en-me',me);write('en-pa',pa);fail='';
   }catch{fail=fail==='link'?'link':'ag';dirty=true;if(fail!=='link'){clearTimeout(timer);timer=setTimeout(sync,20000)}}
-  busy=false;status();
+  busy=false;if(!fail)tidy();status();
   if(again){again=false;queue(500)}
   // Yazı yazarken ekran yenilenmez, yoksa imleç kaybolur
   if(ch)show(false);
@@ -2592,16 +2597,18 @@ $('back').onclick=()=>{s.i--;save();show(true)};
 $('copy').onclick=e=>copy(e.target,message());
 // --- Defter: kelime (k:'w', w İngilizce, m Türkçe, x örnek, ok kaç kez bilindi) ve serbest not. t her zaman düz metin halidir. ---
 const LEARN=3;
-let filt='all',editing='';
+let filt='all',editing='',allNotes=false;
 const isW=n=>n.k==='w',noteOf=id=>b.notes.find(n=>n.id===id),wordsOf=()=>b.notes.filter(n=>isW(n)&&n.w?.trim()&&n.m?.trim());
 function notes(){
   const all=b.notes.filter(n=>n.t.trim()),w=all.filter(isW).length,know=all.filter(n=>n.ok>=LEARN).length;
   const F=[['all','Hepsi',all.length],['w','Kelimeler',w],['n','Notlar',all.length-w],['ok','Öğrendiklerim',know]].filter(f=>f[2]||f[0]==='all');
   if(!F.some(f=>f[0]===filt))filt='all';
   $('chips').hidden=F.length<3;$('chips').innerHTML=F.map(f=>`<button data-f="${f[0]}" aria-pressed="${f[0]===filt}">${f[1]} ${f[2]}</button>`).join('');
-  $('study').hidden=!wordsOf().length;$('study').textContent=`Kelimelerimi çalış${dueW().length?` · ${dueW().length} tekrar`:''}${pa&&!mb().days[day()]?.c?' (+3 ⭐)':''}`;
-  const l=all.filter(n=>filt==='all'||(filt==='w'?isW(n):filt==='n'?!isW(n):n.ok>=LEARN)).reverse();
-  $('notes').innerHTML=l.map(n=>`<button data-id="${esc(n.id)}">${isW(n)?`<b lang="en">${esc(n.w)}</b><span>${esc(n.m)}</span>`:`<span>${esc(n.t)}</span>`}${n.sh||n.ok?`<small>${[n.sh?'Paylaşıldı ✓':'',n.ok>=LEARN?'Öğrendim ✓':n.ok?`${n.ok} / ${LEARN} kez bildin`:''].filter(Boolean).join(' · ')}</small>`:''}</button>`).join('')||'<p class="soft">Defterin boş. Yeni duyduğun bir kelimeyi ya da aklına takılan bir kuralı ekle. Eklediğin kelimeler tavşanın oyununda da karşına çıkar.</p>';
+  $('study').textContent=`${dueW().length?`Kelimelerimi çalış · ${dueW().length} tekrar`:'Yeni 5 kelime öğren'}${pa&&!mb().days[day()]?.c?' (+3 ⭐)':''}`;
+  const q=find.trim().length>1?fold(find.trim()):'',l=all.filter(n=>q?fold(n.t).includes(q):filt==='all'||(filt==='w'?isW(n):filt==='n'?!isW(n):n.ok>=LEARN)).reverse(),SHOW=12;
+  if(q)$('chips').hidden=true;$('nlabel').hidden=!q;$('nlabel').textContent=l.length?`Defterinde (${l.length})`:'Defterinde yok';
+  $('nmore').hidden=l.length<=SHOW;$('nmore').textContent=allNotes?'Daha az göster':`Hepsini göster (${l.length})`;
+  $('notes').innerHTML=(allNotes?l:l.slice(0,SHOW)).map(n=>`<button data-id="${esc(n.id)}">${isW(n)?`<b lang="en">${esc(n.w)}</b><span>${esc(n.m)}</span>`:`<span>${esc(n.t)}</span>`}${n.sh||n.ok?`<small>${[n.sh?'Paylaşıldı ✓':'',n.ok>=LEARN?'Öğrendim ✓':n.ok?`${n.ok} / ${LEARN} kez bildin`:''].filter(Boolean).join(' · ')}</small>`:''}</button>`).join('')||(q?'':'<p class="soft">Defterin boş. Yeni duyduğun bir kelimeyi ya da aklına takılan bir kuralı ekle. Eklediğin kelimeler tavşanın oyununda da karşına çıkar.</p>');
 }
 function noteOpen(n){
   editing=n.id;const w=isW(n);
@@ -2638,7 +2645,7 @@ const mix=l=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=Math.random()*(i+1)
 
 // --- Tavşan: ikisinin ortak tavşanı. Herkes kendi yaptığını kendi kaydına yazar (rep.m.bun), görünen hal ikisinin birleşimidir. ---
 const day=(d=new Date())=>d.toLocaleDateString('sv'),GMAX=30;
-const bunOf=o=>({days:{},own:{},food:[],sp:0,wear:{},best:0,wish:[],wr:{},sc:{},...(o&&typeof o==='object'?o:{})});
+const bunOf=o=>({days:{},own:{},food:[],sp:0,wear:{},best:0,wish:[],wr:{},sc:{},kn:[],...(o&&typeof o==='object'?o:{})});
 const mb=()=>bunOf(rep.m.bun),pb=()=>bunOf(pa?.rep?.bun);
 const today=x=>x.days[day()]??={};
 function bunSave(f){const x=structuredCopy(mb());f(x);rep.m.bun=x;rep.ts=Date.now();write('en-rep',rep);queue()}
@@ -3449,7 +3456,8 @@ const tapOff=()=>{const e=$('tapw');if(e)e.remove()};
 let tapT;
 async function tapShow(hit){
   await loadDict();tapOff();clearTimeout(tapT);
-  const e=lookUp(hit.w),d=document.createElement('div');d.id='tapw';d.setAttribute('role','status');
+  let e=lookUp(hit.w);if(!e){await loadBig();e=bigUp(hit.w);tapOff()}
+  const d=document.createElement('div');d.id='tapw';d.setAttribute('role','status');
   let add=null;
   if(!e)d.innerHTML=`<p><b lang="en">${esc(hit.w)}</b><span>${dict?'Bu kelime sözlükte yok.':'Sözlük açılamadı, bağlantını kontrol et.'}</span></p>`;
   else{
@@ -3474,13 +3482,55 @@ function missWord(i){
 }
 // --- Aralıklı tekrar: bilinen kelime 1, 3, 7, 21, 60 gün sonra yine sorulur, bilinemeyen ertesi gün. du: sıradaki tarih ---
 const GAP=[1,1,3,7,21,60],dueW=()=>wordsOf().filter(n=>!(n.du>Date.now())).sort((p,q)=>(p.du||0)-(q.du||0));
-const freshW=n=>{const l=BK1.slice(0,8).flat().filter(x=>!x.w.includes(' ')&&!inBook(x.w));return mix(l).slice(0,n)};
-let deck=[],di=0,good=0,flip=false,plan5=false,asked=new Set();
+// Yeni kelime listeleri: B1 ve B2. Sıra: BK1 (kolay) > BK2 > NW1 > BK3 > NW2. Bir listenin çoğu biliniyorsa sonrakine geçilir.
+const NW1=`agree:aynı fikirde olmak,arrive:varmak,ashamed:utanmış,avoid:kaçınmak,behave:davranmak,blame:suçlamak,bored:sıkılmış,busy:meşgul,cancel:iptal etmek,careful:dikkatli,complain:şikâyet etmek,confused:kafası karışmış,cough:öksürmek,crowded:kalabalık,customer:müşteri,decide:karar vermek,delay:gecikme,deliver:teslim etmek,describe:tarif etmek,disappointed:hayal kırıklığına uğramış,discuss:tartışmak (konuşmak),embarrassed:mahcup,encourage:cesaretlendirmek,enough:yeterli,environment:çevre,experience:deneyim,explain:açıklamak,fail:başarısız olmak,familiar:tanıdık,flat:daire (ev),foreign:yabancı,forgive:affetmek,generous:cömert,gentle:nazik,guess:tahmin etmek,habit:alışkanlık,healthy:sağlıklı,honest:dürüst,ignore:görmezden gelmek,improve:geliştirmek,increase:artmak,instead:onun yerine,invite:davet etmek,jealous:kıskanç,journey:yolculuk,knowledge:bilgi,lonely:yalnız,luggage:bavul,mistake:hata,narrow:dar,necessary:gerekli,noisy:gürültülü,opinion:fikir,opportunity:fırsat,patient:sabırlı,polite:kibar,prefer:tercih etmek,pretend:-mış gibi yapmak,prevent:önlemek,promise:söz vermek,proud:gururlu,reach:ulaşmak,receive:almak (teslim),recommend:tavsiye etmek,refuse:reddetmek,relationship:ilişki,relative:akraba,rent:kiralamak,repair:tamir etmek,responsible:sorumlu,reward:ödül,rude:kaba,scared:korkmuş,selfish:bencil,shy:utangaç,similar:benzer,skill:beceri,spend:harcamak,stranger:yabancı kişi,succeed:başarmak,suddenly:aniden,surprised:şaşırmış,sweat:terlemek,trust:güvenmek,ugly:çirkin,useful:faydalı,valuable:değerli,warn:uyarmak,waste:israf etmek,wet:ıslak,whole:bütün,wide:geniş,worried:endişeli,wound:yara`;
+const NW2=`accomplish:başarmak,accurate:kesin (doğru),acknowledge:kabul etmek,adapt:uyum sağlamak,adequate:yeterli,admit:itiraf etmek,ambitious:hırslı,annoying:sinir bozucu,anxious:kaygılı,appreciate:takdir etmek,approach:yaklaşmak,approve:onaylamak,argue:tartışmak (kavga),assume:varsaymak,attitude:tutum,attempt:girişim,awkward:tuhaf (garip durum),aware:farkında,barely:zar zor,betray:ihanet etmek,burden:yük,capable:yetenekli (yapabilen),challenging:zorlayıcı,cheat:hile yapmak,clumsy:sakar,commit:işlemek (suç),compromise:uzlaşma,confess:itiraf etmek,consequence:sonuç (etki),considerate:düşünceli,convince:ikna etmek,crucial:çok önemli,curious:meraklı,deadline:son teslim tarihi,deny:inkâr etmek,desperate:çaresiz,determined:kararlı,distract:dikkatini dağıtmak,doubt:şüphe,eager:hevesli,emphasize:vurgulamak,enhance:iyileştirmek,ensure:sağlamak (garanti),essential:şart (olmazsa olmaz),eventually:sonunda,evidence:kanıt,exaggerate:abartmak,exhausted:bitkin,flexible:esnek,frustrated:canı sıkılmış,genuine:gerçek (samimi),grateful:minnettar,grief:keder,gossip:dedikodu,hesitate:tereddüt etmek,hilarious:çok komik,humble:alçak gönüllü,imply:ima etmek,inevitable:kaçınılmaz,insist:ısrar etmek,intend:niyet etmek,interrupt:sözünü kesmek,maintain:sürdürmek,negotiate:pazarlık etmek,nightmare:kâbus,obvious:apaçık,occasionally:ara sıra,overcome:üstesinden gelmek,overwhelmed:bunalmış,persuade:ikna etmek,postpone:ertelemek,pregnant:hamile,purpose:amaç,realize:farkına varmak,reluctant:isteksiz,rely:güvenmek (bel bağlamak),remarkable:dikkat çekici,remind:hatırlatmak,resign:istifa etmek,reveal:ortaya çıkarmak,ridiculous:gülünç,ruin:mahvetmek,sarcastic:iğneleyici,scold:azarlamak,seek:aramak,severe:şiddetli,significant:önemli,sincere:içten,struggle:mücadele etmek,stubborn:inatçı,suffer:acı çekmek,suspicious:şüpheli,thorough:titiz (ayrıntılı),threaten:tehdit etmek,tolerate:katlanmak,treat:davranmak,unbearable:dayanılmaz,upset:üzgün,urge:dürtü,vague:belirsiz,whisper:fısıldamak,withdraw:geri çekmek,witness:tanık,worthwhile:zahmetine değer,yell:bağırmak`;
+const wl=x=>x.split(',').map(p=>{const[w,m]=p.split(':');return{w,m}}),FRESH=[BK1.flat(),BK2.flat(),wl(NW1),BK3.flat(),wl(NW2)].map(l=>[...new Map(l.filter(x=>/^[a-z]+$/.test(x.w)).map(x=>[x.w,x])).values()]);
+// Yeni kelime: ilk 8 kelimesinin çoğu bilinen liste geçilir, zorlaşarak ilerler
+function freshW(n,not=[]){
+  const K=known(),no=new Set(not),out=[],later=[];
+  for(const l of FRESH){
+    const seen=l.filter(x=>K.has(x.w)||inBook(x.w)),ok=seen.filter(x=>K.has(x.w)||inBook(x.w).ok>=LEARN).length,rest=mix(l.filter(x=>!K.has(x.w)&&!inBook(x.w)&&!no.has(x.w)));
+    if(seen.length>=8&&ok/seen.length>=.8)later.unshift(...rest);else out.push(...rest);
+    if(out.length>=n)break;
+  }
+  return[...new Map([...out,...later].map(x=>[x.w,x])).values()].slice(0,n);
+}
+let skipN=0,deck=[],di=0,good=0,flip=false,plan5=false,asked=new Set();
 function study(five){
-  let l=dueW(),all=wordsOf();plan5=!!five;asked=new Set();good=di=0;flip=false;
-  if(five){l=l.slice(0,5);deck=l.map(n=>({id:n.id}));for(const x of freshW(5-l.length))deck.push({nw:x})}
-  else deck=(l.length?l.slice(0,10):mix(all).slice(0,10)).map(n=>({id:n.id}));
+  let l=dueW();plan5=!!five;skipN=0;asked=new Set();good=di=0;flip=false;
+  l=l.slice(0,five?5:10);deck=l.map(n=>({id:n.id}));if(five||!l.length)for(const x of freshW(5-l.length))deck.push({nw:x});
   cardDraw();$('dcard').showModal();
+}
+// --- Büyük sözlük: sozluk.txt satırları "kelime|yalın hali|anlam", önce elle kontrol edilenler, sonra Vikisözlük (CC BY-SA 4.0). Arama açılınca iner ---
+let big=null,bigOn=null,find='',bigMap=null;
+const fold=x=>x.toLowerCase().replace(/[ışçğöüâîû]|i̇/g,c=>({'ı':'i','ş':'s','ç':'c','ğ':'g','ö':'o','ü':'u','â':'a','î':'i','û':'u'})[c]||'i');
+const loadBig=()=>big?Promise.resolve():bigOn??=fetch('sozluk.txt').then(r=>{if(!r.ok)throw 0;return r.text()}).then(x=>{big=x.trim().split('\n').map(l=>{const[w,b,m]=l.split('|');return{w,b,m,f:fold(w),g:m.split(', ').map(fold)}});bigMap=new Map(big.map(o=>[o.w.toLowerCase(),o]))}).catch(()=>{}).finally(()=>{bigOn=null});
+const stems=w=>[w,w.replace(/'s$/,''),w.replace(/ies$/,'y'),w.replace(/ied$/,'y'),w.replace(/es$/,''),w.replace(/s$/,''),w.replace(/ed$/,''),w.replace(/d$/,''),w.replace(/(.)\1(ed|ing)$/,'$1'),w.replace(/ing$/,''),w.replace(/ing$/,'e'),w.replace(/ly$/,'')];
+// Anlamı olan kayıt: çekimli kelimede yalın hali döner
+function bigUp(w){w=w.toLowerCase().replace(/[‘’]/g,"'");for(const x of stems(w)){let o=x.length>1&&bigMap?.get(x);if(o&&!o.m)o=bigMap.get(o.b);if(o?.m)return{w:o.w,b:o.w,m:o.m}}return null}
+function bigFind(q){
+  const f=fold(q),t=q.toLocaleLowerCase('tr'),l=[];
+  big.forEach((o,i)=>{const g=o.g,S=o.m.split(', '),r=o.f===f?0:S[0]===t?1:S.includes(t)?2:o.f.startsWith(f)?3:g.includes(f)?3.5:g.some(x=>x.startsWith(f+' '))?4:f.length>2&&g.some(x=>x.startsWith(f))?5:-1;if(r>=0)l.push({o,r,i})});
+  l.sort((a,z)=>a.r-z.r||(a.r===3?a.o.f.length-z.o.f.length:0)||a.i-z.i);
+  if(!l.some(x=>x.r<3||x.r===3.5)){const e=bigUp(q);if(e)l.unshift({o:e})}
+  return[...new Set(l.map(x=>x.o))].slice(0,12);
+}
+function findDraw(){
+  const q=find.trim(),B=$('sres');B.hidden=q.length<2;if(B.hidden){B.innerHTML='';return}
+  if(!big){B.innerHTML='<p class="soft">Sözlük yükleniyor…</p>';loadBig().then(()=>{if(big)findDraw();else B.innerHTML='<p class="soft">Sözlük açılamadı, bağlantını kontrol et.</p>'});return}
+  const l=bigFind(q),u=encodeURIComponent(q.toLowerCase());
+  B.innerHTML=`<h3>Sözlük</h3>`+(l.map(o=>{const base=!o.m&&bigMap.get(o.b);return`<div class="hit"><p><b class="en" lang="en">${esc(o.w)}</b><span>${base?`<i lang="en">${esc(o.b)}</i> kelimesinin başka hali: ${esc(base.m)}`:esc(o.m)}</span></p>${inBook(o.w)?'<small>Defterinde ✓</small>':`<button class="ghost" data-w="${esc(o.w)}" aria-label="${esc(o.w)} kelimesini deftere ekle">+ Ekle</button>`}</div>`}).join('')||'<p class="soft">Bulamadım. Yazımı kontrol et ya da aşağıdaki sözlüklerde ara.</p>')
+   +`<div class="two"><a class="ghost lnk" href="https://dictionary.cambridge.org/dictionary/english-turkish/${u}" target="_blank" rel="noopener">Cambridge'de aç</a><a class="ghost lnk" href="https://tureng.com/tr/turkce-ingilizce/${u}" target="_blank" rel="noopener">Tureng'de aç</a></div><p class="soft src">Anlamlar: ders kelimeleri ve <a href="https://tr.wiktionary.org" target="_blank" rel="noopener">Vikisözlük</a> (CC BY-SA 4.0). Cambridge'de okunuşu da dinleyebilirsin.</p>`;
+}
+let findT;$('srch').oninput=e=>{find=e.target.value;clearTimeout(findT);findT=setTimeout(()=>{findDraw();notes()},180)};
+$('sres').onclick=e=>{const w=e.target.closest('[data-w]')?.dataset.w,o=w&&bigMap.get(w.toLowerCase());if(!o)return;wordAdd(o.w,o.m||bigMap.get(o.b).m);findDraw();notes()};
+$('nmore').onclick=()=>{allNotes=!allNotes;notes()};
+// "Zaten biliyorum" denen kelimeler deftere yazılmaz, bun.kn listesinde durur. Eskiden deftere girmiş olanlar da oraya taşınır
+const known=()=>new Set(mb().kn),knAdd=l=>bunSave(x=>{x.kn=[...new Set([...(x.kn||[]),...l.map(w=>w.toLowerCase())])]});
+function tidy(){
+  const old=b.notes.filter(n=>isW(n)&&n.a&&!n.sh&&!n.no&&!n.x&&n.ok===LEARN&&n.du-(parseInt(n.id.slice(0,8),36)||n.du)>50*DAY);
+  if(!old.length)return;knAdd(old.map(n=>n.w));b.notes=b.notes.filter(n=>!old.includes(n));saveBook();
 }
 $('study').onclick=()=>study();
 function cardDraw(){
@@ -3489,7 +3539,7 @@ function cardDraw(){
   if(!c){
     const first=pa&&deck.length&&!mb().days[day()]?.c;if(first)bunSave(x=>{today(x).c=3});
     const next=wordsOf().map(n=>n.du||0).filter(x=>x>Date.now()).sort((p,q)=>p-q)[0];
-    $('chead').textContent='Bitti!';$('cbox').innerHTML=`<p>${asked.size?`${asked.size} kelimeden ${good} tanesini ilk seferde bildin.`:'Bugünlük bu kadar.'}${first?' +3 ⭐ kazandın.':''}</p>${next?`<p class="soft">Sıradaki tekrar: ${next<=mid(1)?'yarın':`${Math.round((next-mid())/DAY)} gün sonra`}.</p>`:''}<div class="row" style="margin-top:14px"><button class="go" data-x>Tamam</button></div>`;return;
+    $('chead').textContent='Bitti!';$('cbox').innerHTML=`<p>${asked.size?`${asked.size} kelimeden ${good} tanesini ilk seferde bildin.`:skipN?'Bu kelimeleri zaten biliyormuşsun. Bir dahaki sefere daha zorları gelir.':'Bugünlük bu kadar.'}${first?' +3 ⭐ kazandın.':''}</p>${next?`<p class="soft">Sıradaki tekrar: ${next<=mid(1)?'yarın':`${Math.round((next-mid())/DAY)} gün sonra`}.</p>`:''}<div class="row" style="margin-top:14px"><button class="go" data-x>Tamam</button></div>`;return;
   }
   $('chead').textContent=`${di+1} / ${deck.length}`;
   if(c.nw){$('cbox').innerHTML=`<p class="soft">Yeni kelime</p><div class="face"><div lang="en">${esc(c.nw.w)}<span lang="tr">${esc(c.nw.m)}</span></div></div><div class="two"><button class="ghost" data-c="k">Zaten biliyorum</button><button class="go" data-c="n">Öğreneceğim</button></div>`;return}
@@ -3498,7 +3548,10 @@ function cardDraw(){
 $('cbox').onclick=e=>{
   const c=e.target.closest('[data-c]')?.dataset.c,k=deck[di];if(!c)return;
   if(c==='f'){flip=true;cardDraw();return}
-  if(k.nw){const n=wordAdd(k.nw.w,k.nw.m);if(n&&c==='k'){n.ok=LEARN;n.du=mid(60);saveBook()}else if(n)deck.push({id:n.id})}
+  if(k.nw){
+    // Bilinen kelime deftere girmez, yerine yenisi gelir (bir turda en fazla 15 kez)
+    if(c==='k'){knAdd([k.nw.w]);const x=skipN++<15&&freshW(1,deck.map(y=>y.nw?.w))[0];if(x){deck[di]={nw:x};cardDraw();return}}
+    else{const n=wordAdd(k.nw.w,k.nw.m);if(n)deck.push({id:n.id})}}
   else{
     // Aynı turda ikinci kez sorulan kartın takvimi değişmez, sadece pekiştirir
     const n=noteOf(k.id),again=asked.has(k.id);

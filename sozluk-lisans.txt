@@ -1,0 +1,10 @@
+sozluk.txt
+
+Kelime anlamları iki kaynaktan gelir:
+1. Bu sayfanın ders kelimeleri (elle hazırlandı).
+2. Vikisözlük (tr.wiktionary.org) katkıda bulunanları. Veri kaikki.org (wiktextract) çıktısından alındı,
+   kısaltıldı ve süzüldü.
+
+Lisans: Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)
+https://creativecommons.org/licenses/by-sa/4.0/
+Kaynak: https://tr.wiktionary.org ve https://kaikki.org
