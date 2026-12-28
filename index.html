@@ -42,8 +42,7 @@ button,.go{min-height:52px;border-radius:14px;border:0;padding:12px 20px;font-we
 #opts button{text-align:left;background:none;border:2px solid var(--line);width:100%}
 #opts button[aria-pressed=true]{border-color:var(--blue);background:var(--pick);box-shadow:inset 0 0 0 1px var(--blue)}
 #opts.tf{grid-template-columns:1fr 1fr}#opts.tf button{text-align:center;font-weight:700}#opts.tf .dk{grid-column:1/-1;font-weight:inherit}
-#opts.multi button:not(.dk){display:flex;gap:12px;align-items:center}#opts.multi button:not(.dk)::before{content:"";flex:none;width:24px;height:24px;border:2px solid var(--soft);border-radius:7px;text-align:center;line-height:20px;font-weight:700}
-#opts.multi button[aria-pressed=true]::before{content:"✓";background:var(--blue);border-color:var(--blue);color:#fff}
+
 .match{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:52px;-webkit-user-select:none;user-select:none}.match>div{display:grid;gap:10px;grid-auto-rows:1fr}
 .match svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.match path{fill:none;stroke:var(--good);stroke-width:4;stroke-linecap:round}.match path.bad{stroke:var(--soft);stroke-dasharray:3 9}
 #opts .match button{touch-action:none;-webkit-touch-callout:none;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:10px 12px;min-width:0;overflow-wrap:anywhere;line-height:1.25}#opts .match .tied{border-color:var(--good)}.match small{flex:none;font-weight:700;color:var(--good)}
@@ -1012,12 +1011,41 @@ const POOL=[
 // ch: süreli ve puanlı, sadece profille görünür. lv: canlı oynanır, sonucu normal test gibi saklanır.
 const duel=(n,qs,lv)=>({id:(lv?'LV':'CH')+n,key:`en-test-${lv?'lv':'ch'}${n}`,name:`${lv?'Live ':''}Challenge ${n}`,art:lv?'live':'cup',info:lv?'Canlı oynandı, sonucu gör':'10 soru, her soru 30 saniye',ch:true,lv,lim:lv?20000:30000,chunk:5,Q:qs,K:qs.map(q=>[q.a,q.e]),
 rules:['İkiniz de aynı 10 soruyu çözersiniz, istediğiniz saatte.','Her soru için 30 saniyen var. Doğru cevap 10 puan, hızlı doğruya en fazla 5 puan ek.','Bir şıkka dokunduğun an cevabın verilmiş olur, geri dönüş yok.','Başlayınca ara verme: çıksan bile açık sorunun süresi işler.','Karşılaştırma ikiniz de bitirince açılır.']});
-// Düz testler: her testte 10 soru, sırayla seçmeli (c), yazmalı (w), doğru-yanlış (f), çok seçmeli (m), eşleştirme (p) ve bir tur daha.
+// Düz testler: her testte 10 soru, sırayla seçmeli (c), yazmalı (w), doğru-yanlış (f), eskiden çok seçmeli olan tek cevaplı (m), eşleştirme (p) ve bir tur daha.
 // p: çiftler doğru sırada yazılır, son metin her çiftin sağ sütunda kaçıncı satırda duracağını söyler.
+const ONE={
+'Which sentences are correct?':['Which sentence is correct?','Which sentence is wrong?'],
+'Which questions are correct?':['Which question is correct?','Which question is wrong?'],
+'Which ones are correct?':['Which one is correct?','Which one is wrong?'],
+'Which words are days of the week?':['Which word is a day of the week?','Which word is not a day of the week?'],
+'Which of these can you drink?':['Which of these can you drink?','Which of these can you not drink?'],
+'Which are family members?':['Which is a family member?','Which is not a family member?'],
+'Which words can follow "How many"?':['Which word can follow "How many"?','Which word cannot follow "How many"?'],
+'Which of these have wheels?':['Which of these has wheels?','Which of these has no wheels?'],
+'Which directions are correct?':['Which direction is correct?','Which direction is wrong?'],
+'Which are past forms?':['Which is a past form?','Which is not a past form?'],
+'Which time words need the past simple?':['Which time word needs the past simple?','Which time word does not need the past simple?'],
+'Which words describe a person\'s character?':['Which word describes a person\'s character?','Which word does not describe a person\'s character?'],
+'Which verbs are followed by -ing?':['Which verb is followed by -ing?','Which verb is not followed by -ing?'],
+'Which pairs sound the same?':['Which pair sounds the same?','Which pair does not sound the same?'],
+'Which words mean almost the same as "important"?':['Which word means almost the same as "important"?','Which word does not mean "important"?'],
+'Which words are spelled correctly?':['Which word is spelled correctly?','Which word is spelled wrong?'],
+'Which sentences are about now?':['Which sentence is about now?','Which sentence is not about now?'],
+"Which words can come after 'many'?":["Which word can come after 'many'?","Which word cannot come after 'many'?"],
+'Which questions can you answer with a place?':['Which question can you answer with a place?','Which question can you not answer with a place?'],
+'Which past forms are correct?':['Which past form is correct?','Which past form is wrong?'],
+"Which sentences mean 'maybe'?":["Which sentence means 'maybe'?","Which sentence does not mean 'maybe'?"],
+'Which sentences are about the future?':['Which sentence is about the future?','Which sentence is not about the future?'],
+'Which sentences are passive?':['Which sentence is passive?','Which sentence is not passive?'],
+'Which words are parts of the face?':['Which word is a part of the face?','Which word is not a part of the face?']};
 const qc=(q,o,a,e)=>({q,o,a,e,h:q.includes('___')?C:'Doğru cevabı seç.'}),
 qw=(h,q,a,e,alt=[])=>({q,a,e,alt,h}),
 qf=(q,a,e,x)=>({q,o:['True','False'],a:a?'A':'B',e,tf:true,h:x?'Metne göre cümle doğru mu, yanlış mı?':'Cümle doğru mu, yanlış mı?',...(x?{x}:{})}),
-qm=(q,o,a,e)=>({q,o,a,e,multi:true,h:'Birden fazla doğru cevap var. Hepsini seç.'}),
+// Eskiden birden çok doğrulu sorulardı (old: o zamanki tam cevap). Tek cevaba çevrildi: harfler aynı kalır, bir şık gizlenir (hide).
+// İki doğru varsa biri gizlenir. Üç doğru varsa soru tersine döner, yanlış olan sorulur.
+qm=(q,o,old,e)=>{
+  const no=[...'ABCDE'].filter(c=>!old.includes(c)),neg=old.length>2,l=neg?no:[...old],n=(o.join('').length+q.length)%2,w=ONE[q];
+  return{q:w[+neg],o,a:l[n],e,old,neg,hide:'ABCDE'.indexOf(l[1-n]),h:neg?'Dikkat: bu sefer uymayanı seç.':'Doğru cevabı seç.'}},
 qp=(q,p,a,e)=>({q,a,e,m:[p.map(x=>x[0]),p.map((_,i)=>p[a.indexOf(i+1)][1])],h:'Eşleştir: soldan sağa parmağınla çizgi çek ya da sırayla ikisine dokun.'});
 const ST=[
 ['Warm Up',[
@@ -1140,6 +1168,8 @@ for(const x of T)if(x.ch)LEVEL[x.id]=!x.lv||liveNo(x)<3?[0,2]:easy(x)?[0,1]:[1,2
 // Sıra öğrenme sırasıdır; eşit durumda önce temel konu önerilir.
 const TOPIC={
 b:['Am, is, are','"Olmak" fiili özneye göre değişir: I <b>am</b>, he / she / it <b>is</b>, we / you / they <b>are</b>.','Tek şey <b>is</b>, birden çok şey <b>are</b>: This is my shoe. These are my shoes.','Soruda başa geçer: <b>Are</b> these your shoes? "Var" derken there is / there are denir.'],
+u:['There is, there are','Bir yerde bir şey <b>var</b> demektir. Tek şey ya da sayılmayan şey: there <b>is</b>. Çoğul: there <b>are</b>.','Geçmişte <b>vardı</b>: tek şey there <b>was</b>, çoğul there <b>were</b>.','Yok: there <b>isn\'t</b>, <b>aren\'t</b>, <b>wasn\'t</b>, <b>weren\'t</b>. Soruda başa geçer: <b>Is there</b> a bank here?'],
+s:['This, that, these, those','Yakında: tek şey <b>this</b>, çoğul <b>these</b>.','Uzakta: tek şey <b>that</b>, çoğul <b>those</b>.','Fiil de uyar: this / that <b>is</b>, these / those <b>are</b>. Cevapta it ya da they: Are these yours? Yes, <b>they</b> are.'],
 g:['Geniş zaman','Her zaman ya da sık yapılan işler: I <b>drink</b> tea every day.','He, she, it olunca fiile <b>-s</b> gelir: She <b>drinks</b> tea.','Soru ve olumsuzda do / does yardım eder, fiil yalın kalır: <b>Does</b> she <b>drink</b> tea? She <b>doesn\'t drink</b> tea.'],
 n:['Şu an yapılan iş','Tam şu anda olan iş için <b>am / is / are + -ing</b>: He <b>is playing</b> football now.','İpucu kelimeler: <b>now</b>, <b>right now</b>, <b>Look!</b>, <b>Listen!</b>','Karıştırma: He <b>plays</b> football her zaman oynar, he <b>is playing</b> şu an oynuyor.'],
 z:['Zamirler: I, me, my','Özne: I, you, he, she, it, we, they. İşi yapan kişi: <b>She</b> is my friend.','Fiilden ya da edattan sonra: me, him, her, us, them. Look at <b>him</b>.','Kimin olduğu: my, your, his, her, its, our, their. Arkasından isim gelir: <b>their</b> house. Kimin: <b>Whose</b> bag?'],
@@ -1164,6 +1194,48 @@ SV2:'bgewwrllpkawwrllhizywrllitiywrll',SV3:'bgzwwrllfmkwwrlldtpywrllhiiwyrll',ST
 const topicOf=(x,i)=>x.Q[i].k||TAGS[x.id]?.[i]||'r';
 // Konu çalışması için ek sorular; testlerde görünmez. Yeni soru listenin SONUNA eklenir, sıra değişirse kayıtlı sonuçlar kayar.
 const EXTRA={
+u:[
+["There ___ a book on the desk.",["are", "were", "is", "be"],"C","Tek kitap: there is."],
+["There ___ seven days in a week.",["is", "are", "be", "was"],"B","Yedi gün çoğul: there are."],
+["There ___ some cheese in the sandwich.",["were", "is", "have", "are"],"B","Cheese sayılmaz: there is."],
+["___ there a problem?",["Is", "Do", "Were", "Are"],"A","Tek sorun: Is there a problem?"],
+["___ there any students in the classroom now?",["Were", "Was", "Are", "Is"],"C","Students çoğul, now şu an: Are there?"],
+["There ___ any tomatoes, so I can't make salad.",["wasn't", "isn't", "don't", "aren't"],"D","Tomatoes çoğul ve olumsuz: there aren't."],
+["There ___ a storm last night.",["are", "is", "was", "were"],"C","Last night geçmiş, tek fırtına: there was."],
+["There ___ five of us at dinner yesterday.",["was", "were", "are", "is"],"B","Beş kişi çoğul, yesterday geçmiş: there were."],
+["___ there a phone call for me this morning? It's evening now.",["Was", "Were", "Are", "Have"],"A","Sabah geçti, tek arama: Was there?"],
+["There ___ any food at the party. We were so hungry!",["aren't", "didn't", "weren't", "wasn't"],"D","Food sayılmaz, parti geçmişte: there wasn't."],
+["Is there a museum in your town? No, ___.",["it isn't", "there wasn't", "there aren't", "there isn't"],"D","Is there sorusuna there isn't ile cevap verilir."],
+["How many people ___ at the meeting yesterday?",["are there", "there were", "were there", "was there"],"C","Soruda were başa geçer ve people çoğuldur: were there."],
+["There ___ a supermarket behind our school.",["are", "is", "be", "were"],"B","Tek süpermarket: there is. Okulumuzun arkasında bir süpermarket var."],
+["There ___ no milk, so I drank my tea without it.",["was", "are", "is", "were"],"A","Drank geçmişi gösterir, milk sayılmaz: there was no milk."],
+["___ is a new teacher at our school.",["There", "They", "This", "It"],"A","\"Var\" anlamı için there gerekir: Okulumuzda yeni bir öğretmen var."],
+["Were there any letters? Yes, ___.",["they were", "there was", "there are", "there were"],"D","Were there sorusuna there were ile cevap verilir."],
+["There ___ children in the garden. Can you hear them?",["was", "are", "were", "is"],"B","Şu an duyuluyorlar ve çoğul: there are."],
+["There ___ a lot of traffic this morning, so I was late.",["are", "were", "was", "have"],"C","Traffic sayılmaz, olay geçmişte: there was."],
+["There ___ only one ticket left. Buy it now!",["is", "were", "be", "are"],"A","Tek bilet ve şu an: there is."],
+["There ___ many cars on the road in 1920.",["wasn't", "weren't", "aren't", "isn't"],"B","1920 geçmiş, cars çoğul: there weren't many cars."]],
+s:[
+["___ is my desk. I'm sitting at it.",["They", "These", "Those", "This"],"D","Yakında ve tek: this."],
+["___ are your books here on my table.",["This", "It", "These", "That"],"C","Yakında ve çoğul: these."],
+["Look at ___ plane in the sky!",["these", "they", "those", "that"],"D","Uzakta ve tek: that."],
+["___ children in the park over there are very loud.",["Those", "That", "It", "This"],"A","Uzakta ve çoğul: those."],
+["___ my brothers.",["These is", "This is", "These are", "That is"],"C","Brothers çoğul: These are."],
+["___ earrings I'm wearing are from my mother.",["That", "These", "It", "This"],"B","Earrings çoğul ve kulağımda: these."],
+["Do you know ___ woman over there?",["they", "those", "that", "these"],"C","Tek kadın ve orada: that."],
+["Is ___ seat next to me free? Yes, you can sit here.",["those", "these", "they", "this"],"D","Yanımdaki tek koltuk: this seat."],
+["What are ___? They look like eggs.",["it", "these", "that", "this"],"B","Are ve they çoğulu gösterir: these."],
+["___ biscuits here are delicious. Try one!",["These", "That", "It", "This"],"A","Biscuits çoğul ve burada: these."],
+["___ houses on the hill are very expensive.",["That", "This", "Those", "It"],"C","Tepedeki (uzak) evler, çoğul: those."],
+["I'm going to the dentist ___ afternoon.",["these", "those", "they", "this"],"D","Bugün öğleden sonra: this afternoon."],
+["Are those your bags? Yes, ___.",["they are", "that is", "this is", "it is"],"A","Those sorusuna they ile cevap verilir."],
+["Is that your car? Yes, ___.",["those are", "it is", "these are", "they are"],"B","That sorusuna it ile cevap verilir."],
+["___ is my grandmother in this photo.",["They", "This", "Those", "These"],"B","Fotoğrafı gösterirken tek kişi: this is."],
+["Put ___ boxes here in my hands over there, please.",["that", "this", "these", "it"],"C","Boxes çoğul ve elimde: these boxes."],
+["___ men near the bus stop are waiting for a taxi.",["Those", "It", "This", "That"],"A","Men (adamlar) çoğul ve uzakta: those men."],
+["I love ___ song! Turn up the radio.",["they", "these", "those", "this"],"D","Şu an çalan tek şarkı: this song."],
+["___ was a great film! We saw it last night.",["That", "They", "Those", "These"],"A","Bitmiş tek bir şey için that: That was a great film!"],
+["___ trousers are too long. I'm wearing them now.",["This", "These", "That", "It"],"B","Trousers (pantolon) hep çoğuldur: these."]],
 b:[
 ["This ___ my phone.",["are","am","is","be"],"C","Tek bir şey: is. Kısaca: This is my phone."],
 ["These ___ my books.",["be","are","is","am"],"B","These bunlar demektir, birden çok şey: are."],
@@ -1259,6 +1331,80 @@ for(const x of XT)LEVEL[x.id]='kfd'.includes(x.Q[0].k)?[0,1]:[0,0];
 // Konu testleri: Defter > Konular'da açılır, her konuda 4 test. Kaydı normal test gibi tutulur (KB1: b konusunun 1. testi).
 // Soru sırası ve şıklar değişirse eski cevaplar kayar: sadece sona test eklenir.
 const TOPTEST={
+u:[
+["There is a cat",[
+qc("There ___ a cat on the sofa.",["were", "are", "is", "be"],"C","Tek kedi: there is. Kanepede bir kedi var."),
+qc("There ___ four chairs in the kitchen.",["are", "was", "be", "is"],"A","Dört sandalye çoğul: there are."),
+qw("Boşluğa is ya da are yaz.","There ___ a good café near my house.","is","Tek kafe: there is. Evimin yakınında güzel bir kafe var."),
+qf("\"There are a lamp in my room.\" is correct.",0,"Tek lamba için is gerekir: There is a lamp in my room."),
+qc("There ___ some milk in the fridge.",["have", "is", "are", "were"],"B","Milk sayılmaz, tekil gibi davranır: there is some milk."),
+qp("Match the two halves.",[["There is", "an apple on the table."], ["There are", "six eggs in the box."], ["There isn't", "any sugar left."], ["There aren't", "any buses today."]],"4312","Is ve isn't tek ya da sayılmayan şeyle, are ve aren't çoğulla gelir."),
+qc("___ two bathrooms in this house.",["There is", "It is", "They are", "There are"],"D","Var demek için there gerekir, iki banyo çoğul: There are."),
+qw("Boşluğa is ya da are yaz.","There ___ many people in the park today.","are","People (insanlar) çoğuldur: there are many people.")]],
+["Is there? Are there?",[
+qc("___ there a bank near here?",["Is", "Are", "Do", "Has"],"A","Soruda is başa geçer: Is there a bank? Yakında banka var mı?"),
+qc("___ there any eggs in the fridge?",["Does", "Have", "Is", "Are"],"D","Eggs çoğul: Are there any eggs?"),
+qc("Is there a lift in the building? Yes, ___.",["there are", "is there", "there is", "it is"],"C","Is there ile sorulana there is ile cevap verilir."),
+qw("Boşluğa isn't ya da aren't yaz.","There ___ any chairs in this room.","aren't","Chairs çoğul ve cümle olumsuz: there aren't any chairs.",["are_not"]),
+qc("There ___ any water in the bottle.",["aren't", "isn't", "don't", "hasn't"],"B","Water sayılmaz: there isn't any water. Şişede hiç su yok."),
+qp("Match the question and the answer.",[["Is there a park here?", "Yes, there is."], ["Are there any shops?", "Yes, there are."], ["Is there any bread?", "No, there isn't."], ["Are there any taxis?", "No, there aren't."]],"2341","Cevap sorudaki is ya da are ile verilir."),
+qf("\"Are there any good films this week?\" is correct.",1,"Doğru. Films çoğul, soruda are başa geçer."),
+qc("How many rooms ___ in your flat?",["is there", "are there", "there is", "there are"],"B","How many çoğul ister, soruda are there'dan önce gelir: are there.")]],
+["There was, there were",[
+qc("There ___ a big tree here when I was a child.",["were", "is", "are", "was"],"D","Geçmişte tek ağaç: there was. Ben çocukken burada büyük bir ağaç vardı."),
+qc("There ___ a lot of people at the concert last night.",["are", "was", "were", "is"],"C","Last night geçmiş, people çoğul: there were."),
+qw("Boşluğa was ya da were yaz.","There ___ two cakes on the table yesterday.","were","Yesterday geçmiş, iki pasta çoğul: there were."),
+qc("There ___ any snow last winter.",["wasn't", "isn't", "aren't", "weren't"],"A","Snow sayılmaz, last winter geçmiş: there wasn't any snow."),
+qc("___ there many questions in the exam yesterday?",["Are", "Was", "Were", "Is"],"C","Questions çoğul, yesterday geçmiş: Were there?"),
+qf("\"There was three messages on my phone this morning.\" is correct.",0,"Üç mesaj çoğul: There were three messages."),
+qp("Match the two halves.",[["There was", "a loud noise last night."], ["There were", "forty students in my old class."], ["There is", "a letter for you now."], ["There are", "ten people in the queue now."]],"1342","Was ve were geçmişi, is ve are şu anı anlatır. Tek şeyde was / is, çoğulda were / are."),
+qw("Boşluğa was ya da were yaz.","There ___ a problem with my computer last week.","was","Tek sorun ve last week: there was.")]],
+["Now or then?",[
+qc("Yesterday there ___ no internet at the office.",["was", "is", "are", "were"],"A","Yesterday geçmiş, internet tekil: there was no internet."),
+qw("Boşluğa is, are, was ya da were yaz.","Look! There ___ a rainbow in the sky.","is","Look! şu anı gösterir, tek gökkuşağı: there is."),
+qw("Boşluğa is, are, was ya da were yaz.","There ___ no cars in this street a hundred years ago.","were","A hundred years ago geçmiş, cars çoğul: there were."),
+qc("In 1990 there ___ one school here. Now there are three.",["were", "is", "are", "was"],"D","1990 geçmiş ve tek okul: there was one school."),
+qc("___ a meeting tomorrow at ten.",["There are", "There is", "It has", "There was"],"B","Tek toplantı ve gelecek. Programlı işlerde there is kullanılır: Yarın onda toplantı var."),
+qf("\"There weren't any tickets, so we went home.\" is correct.",1,"Doğru. Tickets çoğul, olay geçmişte: there weren't any tickets."),
+qp("Match the sentences.",[["There is a dog in the garden.", "Bahçede bir köpek var."], ["There was a dog in the garden.", "Bahçede bir köpek vardı."], ["There are dogs in the garden.", "Bahçede köpekler var."], ["There were dogs in the garden.", "Bahçede köpekler vardı."]],"4312","Is / are \"var\", was / were \"vardı\" demektir."),
+qc("I'm hungry, but there ___ nothing to eat in the house.",["is", "are", "were", "have"],"A","Nothing (hiçbir şey) tekil sayılır: there is nothing.")]]],
+s:[
+["Here: this, these",[
+qc("___ is my new phone. Look at it in my hand!",["These", "They", "This", "Those"],"C","Elimde, yani yakında ve tek: this."),
+qc("___ are my keys here.",["It", "These", "This", "That"],"B","Yakında ve çoğul: these."),
+qw("Boşluğa this ya da these yaz.","___ shoes are too small for me. I'm wearing them now.","these","Shoes çoğul ve ayağımda, yani yakında: these shoes."),
+qf("\"These is my sister.\" is correct.",0,"Tek kişi: This is my sister. Birini tanıtırken de this is denir."),
+qc("Come here and try ___ soup.",["they", "those", "these", "this"],"D","Soup tekil gibi davranır ve yakında: this soup."),
+qp("Match the two halves.",[["This", "book is mine."], ["These", "books are mine."], ["This is", "my best friend."], ["These are", "my best friends."]],"3142","This tek şeyle, these çoğulla gelir. Fiil de ona uyar: is, are."),
+qc("Mum, ___ is Emma. Emma, meet my mum.",["those", "these", "she", "this"],"D","Birini tanıştırırken this is denir."),
+qw("Boşluğa is ya da are yaz.","These flowers ___ for you.","are","These çoğuldur, fiil are olur: Bu çiçekler senin için.")]],
+["There: that, those",[
+qc("Look at ___ bird up there!",["those", "that", "these", "this"],"B","Tek kuş ve uzakta (up there): that."),
+qc("Can you see ___ mountains far away?",["those", "that", "these", "this"],"A","Mountains çoğul ve uzakta: those."),
+qw("Boşluğa that ya da those yaz.","Who is ___ man over there?","that","Tek adam ve orada (over there): that man."),
+qf("\"That houses over there are very old.\" is correct.",0,"Houses çoğul: Those houses over there are very old."),
+qc("___ are my parents, over there by the door.",["That", "This", "Those", "It"],"C","İki kişi ve uzakta: Those are my parents."),
+qc("What's ___ in the sky? Is it a plane?",["those", "they", "these", "that"],"D","Tek şey ve uzakta: What's that?"),
+qp("Match the two halves.",[["That car", "is my uncle's."], ["Those cars", "are very expensive."], ["That is", "a nice hat you have."], ["Those are", "nice shoes you have."]],"3241","That tek, those çoğuldur. Karşındakinin giydiği şey için de that ve those denir."),
+qw("Boşluğa that ya da those yaz.","___ stars are beautiful tonight.","those","Stars çoğul ve uzakta: those stars.")]],
+["Near or far?",[
+qc("I don't like this bag here. I prefer ___ one over there.",["that", "those", "these", "this"],"A","Uzaktaki tek çanta: that one."),
+qw("Boşluğa this, that, these ya da those yaz.","___ grapes in my hand are sweet.","these","Elimde (yakın) ve çoğul: these grapes."),
+qw("Boşluğa this, that, these ya da those yaz.","Can you bring me ___ chair from the other room?","that","Tek sandalye ve öbür odada: that chair."),
+qc("How much are ___ jeans here?",["this", "it", "these", "that"],"C","Jeans hep çoğuldur ve burada: these jeans."),
+qc("How much is ___ jacket in the window over there?",["those", "that", "these", "they"],"B","Tek ceket ve uzakta: that jacket."),
+qp("Match the sentences.",[["This is my dog.", "Bu benim köpeğim."], ["That is my dog.", "Şu benim köpeğim."], ["These are my dogs.", "Bunlar benim köpeklerim."], ["Those are my dogs.", "Şunlar benim köpeklerim."]],"4321","Yakın: this (tek), these (çoğul). Uzak: that (tek), those (çoğul)."),
+qf("\"Are those your children over there?\" is correct.",1,"Doğru. Children çoğul, over there uzak: those."),
+qc("Take ___ medicine now. Here you are.",["they", "this", "these", "those"],"B","Medicine tekil ve elimde veriyorum: this medicine.")]],
+["Real life",[
+qc("On the phone: \"Hello, ___ is Emma speaking.\"",["those", "I", "this", "these"],"C","Telefonda kendini this is ile tanıtırsın."),
+qc("Are these your gloves? Yes, ___ are.",["they", "it", "this", "that"],"A","These ile sorulana they ile cevap verilir: Yes, they are."),
+qc("Is this your umbrella? No, ___ isn't.",["those", "these", "they", "it"],"D","This ile sorulana it ile cevap verilir: No, it isn't."),
+qw("Boşluğa this, that, these ya da those yaz.","I'm very busy ___ week.","this","İçinde olduğumuz hafta: this week. Bu hafta çok meşgulüm."),
+qc("We had no phones in ___ days.",["these", "this", "that", "those"],"D","O günlerde (geçmişte): in those days."),
+qf("\"This people are my friends.\" is correct.",0,"People çoğul: These people are my friends."),
+qp("Match the question and the answer.",[["What's this?", "It's a map."], ["What are these?", "They're my notes."], ["Who's that?", "She's my boss."], ["Who are those boys?", "They're my cousins."]],"4213","Tek şey: it. Çoğul: they. What bir şeyi, who bir kişiyi sorar."),
+qc("I passed my exam! ___ great news!",["That's", "Those are", "These are", "They're"],"A","Az önce duyduğun şeye that's ile tepki verirsin. News tekildir.")]]],
 b:[
 ["Hello, I am...",[
 qc("Hello! I ___ Elif.",["is","are","am","be"],'C',"I ile am gelir: Ben Elif'im."),
@@ -2034,7 +2180,9 @@ const save=()=>{s.ts=Date.now();s.r=total(t,s);write(t.key,s);queue()},nav=()=>w
   b.ts=now;write(BOOK,b);queue()};
 const word=x=>x&&x.w?x.w.trim().toLowerCase().replace(/[‘’`]/g,"'").replace(/[.!?]+$/,'').replace(/[\s-]+/g,'_'):'';
 const has=x=>typeof x==='string'?!!x&&!x.includes('0'):!!word(x);
-const right=(T,S,i)=>{const[k,,alt]=T.K[i];return T.Q[i].o||T.Q[i].m?S.a[i]===k:[k,...(alt||[])].includes(word(S.a[i]))};
+// Eski biçimde verilmiş cevap: tam cevap ya da (iki doğrulu soruda) doğru şıklardan biri doğru sayılır
+const oldOk=(q,a)=>!!q.old&&!!a&&(a===q.old||!q.neg&&a.length===1&&q.old.includes(a));
+const right=(T,S,i)=>{const[k,,alt]=T.K[i];return T.Q[i].o||T.Q[i].m?S.a[i]===k||oldOk(T.Q[i],S.a[i]):[k,...(alt||[])].includes(word(S.a[i]))};
 const say=(q,c)=>q.m?q.m[0].map((l,i)=>`${l} → ${q.m[1][c[i]-1]||'?'}`).join(', '):q.o?[...c].map(x=>q.o['ABCDEF'.indexOf(x)]).join(', '):c.replace(/_/g,' ');
 const ansText=(q,x)=>typeof x==='string'?say(q,x):x.w.trim();
 const score=(T,S)=>T.Q.filter((q,i)=>right(T,S,i)).length;
@@ -2177,6 +2325,12 @@ function adopt(d){
 // Çalışmada ve yarım kalan canlı oyunda verilen cevaplar ayrı tutulur: h['GR1:3']=[1 doğru | 0 yanlış, zaman]. Sunucuya TK1 adıyla gider.
 // Konu anlatımları (Defter > Konular): [giriş, tablo başlığı ve satırları, örnekler [İngilizce, Türkçe], sık hatalar [yanlış, doğru, neden]]
 const LESSON={
+u:['Türkçede "masada bir kitap var" deriz. İngilizcede bu "var" kelimesi there ile kurulur: There is a book on the table. Önce kaç tane olduğuna, sonra şimdi mi geçmişte mi olduğuna bak.',[['','Tek şey / sayılmayan','Çoğul'],['Var','there is','there are'],['Yok','there isn\'t','there aren\'t'],['Var mı?','Is there?','Are there?'],['Vardı','there was','there were'],['Yoktu','there wasn\'t','there weren\'t'],['Var mıydı?','Was there?','Were there?']],
+[['There <b>is</b> a bank near here.','Buraya yakın bir banka var.'],['There <b>are</b> two parks in my town.','Kasabamda iki park var.'],['There <b>isn\'t</b> any milk.','Hiç süt yok.'],['<b>Are there</b> any questions?','Soru var mı?'],['There <b>was</b> a party last night.','Dün gece bir parti vardı.'],['There <b>were</b> many people at the party.','Partide çok insan vardı.']],
+[['There is two cats.','There are two cats.','İki kedi çoğul, are gerekir.'],['There was many people.','There were many people.','People çoğuldur, geçmişte were gelir.'],['Has a book on the table.','There is a book on the table.','"Var" derken have / has değil there is kullanılır.'],['It is a bank near here.','There is a bank near here.','Bir şeyin varlığını it is ile söylemeyiz.']]],
+s:['Bir şeyi gösterirken iki soru sor: Yakında mı, uzakta mı? Tek mi, çok mu? Bu iki cevap doğru kelimeyi verir.',[['','Tek','Çoğul'],['Yakın (bu, bunlar)','this','these'],['Uzak (şu / o, şunlar / onlar)','that','those'],['Fiil','is','are'],['Cevapta','it','they']],
+[['<b>This</b> is my phone.','Bu benim telefonum.'],['<b>These</b> are my friends.','Bunlar benim arkadaşlarım.'],['Look at <b>that</b> bird!','Şu kuşa bak!'],['<b>Those</b> shoes are nice.','Şu ayakkabılar güzel.'],['Are <b>these</b> your keys? Yes, they are.','Bunlar senin anahtarların mı? Evet.'],['Mum, <b>this</b> is Emma.','Anne, bu Emma. (tanıştırırken)']],
+[['This shoes are new.','These shoes are new.','Shoes çoğul, these gerekir.'],['These is my book.','This is my book.','Tek kitap: this is.'],['Those man is my uncle.','That man is my uncle.','Tek adam: that. Çoğulu those men.'],['Are these yours? Yes, these are.','Are these yours? Yes, they are.','Kısa cevapta they kullanılır.']]],
 b:['Türkçede "ben yorgunum" derken sona -um ekleriz. İngilizcede bu işi ayrı bir kelime yapar: am, is ya da are. Unutulursa cümle eksik kalır.',[['Kim','Ne gelir'],['I','am'],['he, she, it, tek kişi ya da şey','is'],['we, you, they, birden çok şey','are']],
 [['I <b>am</b> tired.','Yorgunum.'],['My mother <b>is</b> at home.','Annem evde.'],['The shoes <b>are</b> new.','Ayakkabılar yeni.'],['She <b>isn\'t</b> a teacher.','O öğretmen değil.'],['<b>Are</b> you hungry?','Aç mısın?'],['There <b>are</b> two cats in the garden.','Bahçede iki kedi var.']],
 [['Is these your shoes?','Are these your shoes?','These birden çok şeyi gösterir, o yüzden are.'],['I hungry.','I am hungry.','Am unutulmuş.']]],
@@ -2399,7 +2553,7 @@ function review(){
   $('list').innerHTML=t.Q.map((q,i)=>{
     if(s.a[i]==='Z')return'';
     const x=s.a[i],[k,why]=t.K[i],ok=right(t,s,i),mine=x==='X'?'':ansText(q,x),first=q.x&&q.x!==t.Q[i-1]?.x;
-    return `<li><small>Soru ${i+1}</small>${first?`<span lang="en">${esc(q.x)}</span>`:''}${q.tr?`<small>Dinlediğin</small><span lang="en">${esc(q.tr)}</span>`:''}<h3 lang="en">${esc(q.q.replace('___','_____'))}</h3><span class="${ok?'ok':'no'}">${ok?'✓ Doğru: ':x==='X'?'? Bilmiyorum dedin':'✗ Yanlış: '}<span lang="en">${esc(mine)}</span></span>${ok?'':`<span>Doğru cevap: <b lang="en">${esc(say(q,k))}</b></span>`}<span>${esc(why)}</span>${theirs(q,i)}${flat(s.n[i])?`<p class="mine">Düşüncen: ${esc(flat(s.n[i]))}</p>${shBtn('n',i,s.sh.n[i],true)}`:''}${t.tk?'':`<button class="ghost un" data-i="${i}" aria-pressed="${i in s.u}">${i in s.u?'? Anlamadım, işaretli':'Burayı anlamadım'}</button><textarea data-i="${i}" rows="2" aria-label="Soru ${i+1}: neyi anlamadın?" placeholder="Neyi anlamadın? Türkçe yaz (isteğe bağlı)" ${i in s.u?'':'hidden'}>${esc(s.u[i]||'')}</textarea>${shBtn('u',i,s.sh.u[i],i in s.u)}`}</li>`}).join('');
+    return `<li><small>Soru ${i+1}</small>${first?`<span lang="en">${esc(q.x)}</span>`:''}${q.tr?`<small>Dinlediğin</small><span lang="en">${esc(q.tr)}</span>`:''}<h3 lang="en">${esc(q.q.replace('___','_____'))}</h3>${q.old&&x?.length>1?'<small>Bu soruyu eski halinde çözdün: doğru olanların hepsi isteniyordu.</small>':''}<span class="${ok?'ok':'no'}">${ok?(q.neg&&x.length<2?'✓ Bildin, uymayan: ':'✓ Doğru: '):x==='X'?'? Bilmiyorum dedin':'✗ Yanlış: '}<span lang="en">${esc(mine)}</span></span>${ok?'':`<span>${q.neg?'Uymayan':'Doğru cevap'}: <b lang="en">${esc(say(q,k))}</b></span>`}<span>${esc(why)}</span>${theirs(q,i)}${flat(s.n[i])?`<p class="mine">Düşüncen: ${esc(flat(s.n[i]))}</p>${shBtn('n',i,s.sh.n[i],true)}`:''}${t.tk?'':`<button class="ghost un" data-i="${i}" aria-pressed="${i in s.u}">${i in s.u?'? Anlamadım, işaretli':'Burayı anlamadım'}</button><textarea data-i="${i}" rows="2" aria-label="Soru ${i+1}: neyi anlamadın?" placeholder="Neyi anlamadın? Türkçe yaz (isteğe bağlı)" ${i in s.u?'':'hidden'}>${esc(s.u[i]||'')}</textarea>${shBtn('u',i,s.sh.u[i],i in s.u)}`}</li>`}).join('');
 }
 // Karşı tarafın cevabı: sunucu bunu ancak ikisi de testi bitirince gönderir
 function theirs(q,i){
@@ -2437,8 +2591,10 @@ function ask(focus){
   $('aid').hidden=!q.v&&!q.l;$('words').hidden=!q.v;$('words').open=false;$('hear').textContent='Dinle';
   $('words').querySelector('ul').innerHTML=(q.v||[]).map(([e,r])=>`<li><b lang="en">${esc(e)}</b>: ${esc(r)}</li>`).join('');
   $('hint').textContent=q.h;$('q').textContent=q.q.replace('___','_____');
-  $('opts').className=q.tf?'tf':q.multi?'multi':'';
-  $('opts').innerHTML=(q.m?matchBox(q):q.o?q.o.map((o,i)=>`<button lang="en" data-o="${'ABCDEF'[i]}">${esc(o)}</button>`).join(''):'<input id="word" lang="en" maxlength="30" aria-label="Cevabın" placeholder="Cevabını yaz" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next">')+'<button class="dk" data-o="X">Bilmiyorum</button>';
+  $('opts').className=q.tf?'tf':'';
+  // Eski çok seçmeliden yarım kalan işaret silinir
+  if(q.old&&s.a[s.i]?.length>1&&!s.c[s.i])s.a[s.i]=undefined;
+  $('opts').innerHTML=(q.m?matchBox(q):q.o?q.o.map((o,i)=>i===q.hide?'':`<button lang="en" data-o="${'ABCDEF'[i]}">${esc(o)}</button>`).join(''):'<input id="word" lang="en" maxlength="30" aria-label="Cevabın" placeholder="Cevabını yaz" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next">')+'<button class="dk" data-o="X">Bilmiyorum</button>';
   if($('word'))$('word').value=s.a[s.i]?.w||'';
   $('note').value=s.n[s.i]||'';nshare();
   $('back').hidden=s.i===0;
@@ -2447,12 +2603,12 @@ function ask(focus){
 }
 function mark(){
   const q=t.Q[s.i],open=t.fun&&!!s.c[s.i];
-  document.querySelectorAll('#opts button').forEach(e=>{e.setAttribute('aria-pressed',q.multi&&s.a[s.i]!=='X'?!!s.a[s.i]?.includes(e.dataset.o):e.dataset.o===s.a[s.i]);e.disabled=open});
+  document.querySelectorAll('#opts button').forEach(e=>{e.setAttribute('aria-pressed',e.dataset.o===s.a[s.i]);e.disabled=open});
   if($('word'))$('word').readOnly=open;if(q.m)lines(open);
   $('next').disabled=!has(s.a[s.i]);
   $('next').textContent=t.fun&&!open?'Kontrol et':s.i===t.Q.length-1?'Testi bitir':'Sonraki';
   $('fb').hidden=!open;
-  if(open){const ok=right(t,s,s.i);$('fb').innerHTML=`<b class="${ok?'ok':'no'}">${ok?'✓ Doğru!':`${s.a[s.i]==='X'?'Sorun değil.':'✗ Olmadı.'} Doğru cevap: <span lang="en">${esc(say(q,t.K[s.i][0]))}</span>`}</b>${esc(t.K[s.i][1])}${t.pics?`<img class="pic" src="${t.pics[s.i]}" alt="">`:''}`}
+  if(open){const ok=right(t,s,s.i);$('fb').innerHTML=`<b class="${ok?'ok':'no'}">${ok?'✓ Doğru!':`${s.a[s.i]==='X'?'Sorun değil.':'✗ Olmadı.'} ${q.neg?'Uymayan':'Doğru cevap'}: <span lang="en">${esc(say(q,t.K[s.i][0]))}</span>`}</b>${esc(t.K[s.i][1])}${t.pics?`<img class="pic" src="${t.pics[s.i]}" alt="">`:''}`}
 }
 // --- Eşleştirme: parmakla çizgi çekilir ya da önce bir taraftaki, sonra öbür taraftaki kutuya dokunulur ---
 let pickd=null,drag=null,dragged=0;
@@ -2640,7 +2796,6 @@ $('opts').onclick=e=>{const x=e.target.closest('button');if(!x||x.disabled)retur
   if(t.ch){if(Date.now()-born>400)duelAnswer(x.dataset.o);return}
 const q=t.Q[s.i];
 if(x.dataset.d){if(Date.now()-dragged<400)return;const a=spot(x);if(pickd&&pickd.d!==a.d)tie(pickd,a);else{pickd=pickd&&pickd.n===a.n?null:a;lines()}return}
-if(q.multi&&x.dataset.o!=='X'){const v=s.a[s.i]&&s.a[s.i]!=='X'?s.a[s.i]:'',o=x.dataset.o;s.a[s.i]=v.includes(o)?v.replace(o,''):[...v,o].sort().join('');save();mark();return}
 s.a[s.i]=x.dataset.o;if($('word'))$('word').value='';save();mark()};
 $('opts').oninput=e=>{s.a[s.i]={w:e.target.value};save();mark()};
 $('opts').onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='word'){e.target.blur();e.preventDefault();go()}};
@@ -3589,7 +3744,7 @@ document.addEventListener('click',e=>{
 // Kelime ve kalıp sorusunda yanlış yapılan kelime deftere kendiliğinden düşer
 function missWord(i){
   const q=t.Q[i],k=topicOf(t,i);if(!dict||k!=='w'||t.ch)return'';
-  const L=q.m?q.m[0].filter((_,j)=>s.a[i]?.[j]!==t.K[i][0][j]):q.multi||q.tf?[]:[say(q,t.K[i][0])],add=[];
+  const L=q.m?q.m[0].filter((_,j)=>s.a[i]?.[j]!==t.K[i][0][j]):q.old||q.tf?[]:[say(q,t.K[i][0])],add=[];
   for(const w of L){const e=!/\s/.test(w)&&lookUp(w.replace(/[.!?]$/,''));if(!e||SMALL.has(e.w)||SMALL.has(e.b))continue;const c=baseOf(e);if(wordAdd(c.w,c.m,q.o&&q.q.includes('___')?q.q.replace('___',w):''))add.push(c.w)}
   return add.length?`<small class="added">Defterine eklendi: <b lang="en">${add.map(esc).join(', ')}</b></small>`:'';
 }
@@ -3681,7 +3836,7 @@ function planTest(){
   const half=TT.filter(x=>!load(x).f&&load(x).a.some(has)).sort((p,q)=>(load(q).ts||0)-(load(p).ts||0))[0];if(half)return half;
   const S=topics(facts()),open=k=>TT.find(x=>x.tt===k&&!load(x).f),top=Math.max(1,(lastLevel()?.lv??0)+1),rate=y=>(y.ok+1)/(y.n+2);
   // Önce zorlandığı konular, sonra seviyesine uygun konular sırayla
-  const l=[...S.filter(y=>y.ok<y.n&&y.ok/y.n<.8).sort((p,q)=>rate(p)-rate(q)),...S];
+  const l=[...S.filter(y=>y.ok<y.n&&y.ok/y.n<.8).sort((p,q)=>rate(p)-rate(q)),...((lastLevel()?.lv??0)<2?S.filter(y=>'us'.includes(y.k)):[]),...S];
   return l.map(y=>open(y.k)).find(x=>x&&LEVEL[x.id][0]<=top)||l.map(y=>open(y.k)).find(Boolean);
 }
 const planOf=d=>[!!d.c,!!(d.t||d.p),!!(d.w||d.f)],planDone=()=>planOf(mb().days[day()]||{});
@@ -3988,6 +4143,8 @@ $('rbox').addEventListener('click',e=>{const x=e.target.closest('[data-m],[data-
 // Kaldığı yer. İlk sürümde tek test vardı: yarım kalan ya da biten seviye testi doğrudan açılır.
 const at=read(NAV),old=T.find(x=>x.id==='SV1'),cur=at?ALL.find(x=>x.id===at.id):load(old).v!=='intro'?old:null;
 if(cur){t=cur;s=load(t);hub=false}
+// Soru biçimi değişince bitmiş testin kayıtlı puanı yeniden hesaplanır, iki telefonda aynı yıldız görünsün
+for(const x of ALL){const o=read(x.key);if(o?.v!=='done'||o.r===undefined||!x.Q.some(q=>q.old))continue;const r=total(x,load(x));if(r!==o.r)write(x.key,{...o,r,end:endOf(o),ts:Date.now()})}
 show(false);sync();renew();
 }
 </script></body></html>
