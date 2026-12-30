@@ -218,7 +218,7 @@ label{display:block;font-weight:600;margin:22px 0 6px}
 #scene>#survey{right:72px;overflow:visible}#tell svg,#survey svg{fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
 #mbox .go{width:100%;margin-top:10px}#mbox h3{margin:18px 0 8px}
 #mbox li{display:flex;align-items:center;justify-content:space-between;gap:10px}#mbox li span{overflow-wrap:anywhere}#mbox li small{display:block;color:var(--soft)}#mbox li button{min-height:44px;padding:4px 14px;width:auto;flex:none}
-#mynotes{display:grid;gap:12px}#coach #cnote{margin-top:12px}#coach p{margin:4px 0 10px}#coach p:empty{display:none}#coach h3{margin:20px 0 10px}#bookpart{margin-bottom:14px}#bookpart button{flex:1}
+#mynotes{display:grid;gap:12px}#coach p{margin:4px 0 10px}#coach p:empty{display:none}#coach h3{margin:20px 0 10px}#bookpart{margin-bottom:14px}#bookpart button{flex:1}
 #tbox{display:grid;gap:12px}#tbox p,#tbox h3,#tbox ul{margin:0}#tbox h3{margin-top:8px}#tbox table{width:100%;border-collapse:collapse;font-size:16px}#tbox th{text-align:left;color:var(--soft);font-size:14px}#tbox th,#tbox td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
 .sheet header h2{flex:1}#ghome{display:grid;gap:8px}#gmbox{display:grid;gap:12px}#gmbox p,#gmbox h3{margin:0}.big{font-size:22px;line-height:1.4;font-weight:600;overflow-wrap:anywhere}.big b{color:var(--act)}.gap{text-align:center;font-size:26px}
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pick button{background:var(--pick);padding:10px 12px;text-align:left;min-width:0;overflow-wrap:anywhere;line-height:1.25}.pick span{display:block;font-weight:400;font-size:14px;color:var(--soft)}.story small{color:var(--soft);font-size:13px}
@@ -286,7 +286,7 @@ label{display:block;font-weight:600;margin:22px 0 6px}
 <div class="chips" id="bookpart" role="group" aria-label="Defter bölümü"><button data-b="n" aria-pressed="true">Notlarım</button><button data-b="k" aria-pressed="false">Konular</button><button data-b="r" aria-pressed="false">Rapor</button><button data-b="s" aria-pressed="false">Senaryolar</button></div>
 <section id="report" hidden></section>
 <section id="scen" hidden><p class="soft">Gerçek hayattan konuşmalar: önce kalıplar, sonra örnek, sonra sıra sende. Günde ilk biten senaryo +5 ⭐.</p><div id="slist" class="topics"></div></section>
-<section id="coach" hidden><p class="soft" id="ctext"></p><div id="cweak" class="topics"></div><p class="soft" id="cnote"></p><h3>Bütün konular</h3><div id="call" class="topics"></div></section>
+<section id="coach" hidden><p class="soft">Bütün konular burada: anlatım, örnekler, testler ve videolar. Hangisinden başlayacağını Rapor söyler.</p><button class="ghost" id="crep">Raporuma bak</button><h3>Bütün konular</h3><div id="call" class="topics"></div></section>
 <div id="mynotes">
 <div class="two"><button class="go" id="addword">+ Kelime</button><button class="ghost" id="addnote">+ Not</button></div>
 <input type="search" id="srch" placeholder="Kelime ara: İngilizce ya da Türkçe" aria-label="Defterde ve sözlükte ara" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" maxlength="40">
@@ -2443,12 +2443,17 @@ function facts(){
   return l;
 }
 const topics=l=>Object.keys(TOPIC).map((k,j)=>{const m=l.filter(y=>y.k===k);return{k,j,n:m.length,ok:m.filter(y=>y.ok).length}});
+// "Önce neye çalışayım" tek yerde hesaplanır: Rapor ve günün planı bunu kullanır, Konular sadece liste gösterir.
+// Zayıf: en az 3 soru ve %80'in altı. Sonra başlanmamış temel konular, sonra az soruda yanlışı olanlar.
+function advice(S){
+  const lv=lastLevel()?.lv??0,top=Math.max(1,lv+1),rate=y=>(y.ok+1)/(y.n+2),fit=y=>LEVEL[TT.find(x=>x.tt===y.k)?.id]?.[0]<=top;
+  const weak=S.filter(y=>y.n>2&&y.ok/y.n<.8).sort((p,q)=>rate(p)-rate(q)),base=lv<2?S.filter(y=>!y.n&&'us'.includes(y.k)):[];
+  const few=S.filter(y=>y.n<3&&!base.includes(y)&&fit(y)).sort((p,q)=>(p.ok-p.n)-(q.ok-q.n));
+  return{weak,base,few};
+}
 function coach(){
-  const l=facts(),S=topics(l),rate=y=>(y.ok+1)/(y.n+2),weak=S.filter(y=>y.ok<y.n&&y.ok/y.n<.8).sort((p,q)=>rate(p)-rate(q)||p.j-q.j).slice(0,4),good=S.filter(y=>y.n>2&&y.ok/y.n>=.8);
+  const S=topics(facts());
   const row=y=>`<button data-k="${y.k}"><b>${TOPIC[y.k][0]}</b><span>${y.n?`${y.n} sorudan ${y.ok} doğru`:'Henüz soru çözmedin'} · ${ttDone(y.k)} / 4 test</span><em>Aç</em></button>`;
-  $('ctext').textContent=weak.length?`Son cevaplarına göre önce ${weak.length>1?'bunlara':'buna'} çalış. Dokun, anlatımı ve örnekleri aç.`:l.length?'Şimdilik zayıf görünen bir konun yok, böyle devam!':'Birkaç soru çöz, sana hangi konuya çalışman gerektiğini söyleyeyim.';
-  $('cweak').innerHTML=weak.map(row).join('');
-  $('cnote').textContent=[good.length?`İyi gidenler: ${good.map(y=>TOPIC[y.k][0]).join(' · ')}.`:'',l.length&&l.length<25?`Öneri şimdilik ${l.length} cevaba dayanıyor. Level Test 2'yi çözersen daha isabetli olur.`:''].filter(Boolean).join(' ');
   $('call').innerHTML=S.map(row).join('');
   if(!$('report').hidden)reportDraw();
 }
@@ -2504,13 +2509,13 @@ const MIXUP=[
   {k:'g',t:'He, she, it ile gelen -s',d:'He, she, it olunca fiile <b>-s</b> gelir. Sonu -ch, -sh, -s, -x, -o ise <b>-es</b> gelir. Sonu sessiz harf + y ise <b>-ies</b> olur.',ex:['She works here.','He watches TV.','She studies.'],f:(a,b,k)=>k==='g'&&!isBe(b)&&!isDo(b)&&kokler(a).some(w=>w.length>2&&kokler(b).includes(w))},
   {k:'b',t:'Tek mi, çoğul mu?',d:'Tek kişi ya da şey: <b>is / was</b>. Birden çok ve you: <b>are / were</b>.',ex:['The book is new.','The books are new.'],f:(a,b)=>isBe(a)&&isBe(b)&&/^(is|was)/.test(a)!==/^(is|was)/.test(b)}];
 function reportDraw(){
-  const l=facts(),S=topics(l),ok=l.filter(y=>y.ok).length,lv=lastLevel(),sv=T.find(x=>isSV(x)&&!load(x).f),low=(lv?.lv??0)<2;
+  const l=facts(),S=topics(l),ok=l.filter(y=>y.ok).length,lv=lastLevel(),sv=T.find(x=>isSV(x)&&!load(x).f),{weak,base,few:less}=advice(S);
   if(!l.length){$('report').innerHTML='<p>Raporun için önce birkaç test çöz. Çözdükçe hangi konuda iyi olduğun, hangisine çalışman gerektiği burada görünür.</p>';return}
-  const pc=y=>Math.round(100*y.ok/y.n),rate=y=>(y.ok+1)/(y.n+2),weak=S.filter(y=>y.n>2&&y.ok/y.n<.8).sort((p,q)=>rate(p)-rate(q)),good=S.filter(y=>y.n>2&&y.ok/y.n>=.8).sort((p,q)=>rate(q)-rate(p)),few=S.filter(y=>y.n&&y.n<3),none=S.filter(y=>!y.n);
+  const pc=y=>Math.round(100*y.ok/y.n),rate=y=>(y.ok+1)/(y.n+2),good=S.filter(y=>y.n>2&&y.ok/y.n>=.8).sort((p,q)=>rate(q)-rate(p)),few=S.filter(y=>y.n&&y.n<3),none=S.filter(y=>!y.n);
   const wrong=l.filter(y=>!y.ok).map(({x,i,k})=>{const q=x.Q[i],a=load(x).a[i];return has(a)&&a!=='X'&&a!=='Z'&&!q.m&&!q.old&&!q.tf?{q,k,a:ansText(q,a).trim(),b:q.o?say(q,x.K[i][0]):x.K[i][0].replace(/_/g,' ')}:0}).filter(y=>y&&y.a!==y.b);
   const n=w=>w.toLowerCase().replace(/[’‘]/g,"'"),mixups=MIXUP.map(m=>({...m,l:wrong.filter(y=>m.f(n(y.a),n(y.b),y.k))})).filter(m=>m.l.length).sort((p,q)=>q.l.length-p.l.length);
-  const plan=[...weak.slice(0,2).map(y=>[y.k,`${y.n} sorudan ${y.ok} doğru. Önce anlatımı oku, sonra testlerini çöz.`]),...(low?none.filter(y=>'us'.includes(y.k)).map(y=>[y.k,'Henüz başlamadın. Temel bir konu, 4 kısa testi var.']):[])];
-  if(plan.length<3)plan.push(...S.filter(y=>y.n<3&&!plan.some(p=>p[0]===y.k)&&LEVEL[TT.find(x=>x.tt===y.k)?.id]?.[0]<=Math.max(1,(lv?.lv??0)+1)).sort((p,q)=>(p.ok-p.n)-(q.ok-q.n)).slice(0,3-plan.length).map(y=>[y.k,'Burada az soru çözdün. Testlerini çözersen durumun belli olur.']));
+  const plan=[...weak.slice(0,2).map(y=>[y.k,`${y.n} sorudan ${y.ok} doğru. Önce anlatımı oku, sonra testlerini çöz.`]),...base.map(y=>[y.k,'Henüz başlamadın. Temel bir konu, 4 kısa testi var.'])];
+  if(plan.length<3)plan.push(...less.slice(0,3-plan.length).map(y=>[y.k,'Burada az soru çözdün. Testlerini çözersen durumun belli olur.']));
   const row=y=>`<button class="rtop" data-k="${y.k}"><b>${TOPIC[y.k][0]}</b><em>${y.n} sorudan ${y.ok} doğru</em><i style="--w:${pc(y)}%"></i></button>`,sec=(h,p,m)=>m.length?`<h3>${h}</h3>${p?`<p class="soft">${p}</p>`:''}${m.map(row).join('')}`:'';
   $('report').innerHTML=`<div class="rsum"><div><b>${ALL.filter(x=>load(x).f).length}</b><span>biten test</span></div><div><b>${ok} / ${l.length}</b><span>doğru cevap</span></div><div><b>${lv?lvName(lv.lv):'?'}</b><span>${lv?'tahmini seviye':'seviye ölçülmedi'}</span></div></div>
 <h3>Sırayla bunlara çalış</h3><div class="topics">${plan.map(([k,d],i)=>`<button data-k="${k}"><b>${i+1}. ${TOPIC[k][0]}</b><span>${d}</span><em>Aç</em></button>`).join('')}${sv&&!lv?`<button data-sv="${sv.id}"><b>${plan.length+1}. Seviye testi</b><span>Gerçek seviyeni gösterir, rapor da daha isabetli olur.</span><em>Başla</em></button>`:''}</div>
@@ -2520,6 +2525,7 @@ ${none.length?`<h3>Hiç başlamadıkların</h3><p class="soft">${none.map(y=>TOP
 <p class="soft">Rapor her sorudaki son cevabına bakar, test çözdükçe kendisi yenilenir.</p>`;
 }
 $('report').onclick=e=>{const c=e.target.closest('[data-k],[data-sv]');if(!c)return;if(c.dataset.k)lesson(c.dataset.k);else ttOpen(T.find(x=>x.id===c.dataset.sv))};
+$('crep').onclick=()=>$('bookpart').querySelector('[data-b=r]').click();
 $('coach').onclick=e=>{const c=e.target.closest('[data-k]');if(c)lesson(c.dataset.k)};
 $('bookpart').onclick=e=>{const c=e.target.closest('button');if(!c)return;for(const x of $('bookpart').children)x.setAttribute('aria-pressed',x===c);$('coach').hidden=c.dataset.b!=='k';$('mynotes').hidden=c.dataset.b!=='n';$('scen').hidden=c.dataset.b!=='s';$('report').hidden=c.dataset.b!=='r';if(c.dataset.b==='r')reportDraw();if(c.dataset.b==='s')scDraw()};
 async function sync(){
@@ -3908,9 +3914,9 @@ const count=(n,ok)=>{if(pa)bunSave(x=>{const d=today(x);d.q=(d.q||0)+n;d.r=(d.r|
 const testEnd=()=>{if(pa&&!mb().days[day()]?.t)bunSave(x=>{today(x).t=1})};
 function planTest(){
   const half=TT.filter(x=>!load(x).f&&load(x).a.some(has)).sort((p,q)=>(load(q).ts||0)-(load(p).ts||0))[0];if(half)return half;
-  const S=topics(facts()),open=k=>TT.find(x=>x.tt===k&&!load(x).f),top=Math.max(1,(lastLevel()?.lv??0)+1),rate=y=>(y.ok+1)/(y.n+2);
-  // Önce zorlandığı konular, sonra seviyesine uygun konular sırayla
-  const l=[...S.filter(y=>y.ok<y.n&&y.ok/y.n<.8).sort((p,q)=>rate(p)-rate(q)),...((lastLevel()?.lv??0)<2?S.filter(y=>'us'.includes(y.k)):[]),...S];
+  const S=topics(facts()),A=advice(S),open=k=>TT.find(x=>x.tt===k&&!load(x).f),top=Math.max(1,(lastLevel()?.lv??0)+1);
+  // Raporla aynı sıra, sonra seviyesine uygun konular
+  const l=[...A.weak.slice(0,2),...A.base,...A.weak.slice(2),...A.few,...S];
   return l.map(y=>open(y.k)).find(x=>x&&LEVEL[x.id][0]<=top)||l.map(y=>open(y.k)).find(Boolean);
 }
 const planOf=d=>[!!d.c,!!(d.t||d.p),!!(d.w||d.f)],planDone=()=>planOf(mb().days[day()]||{});
